@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090e19">
+<title>Jurnal Harian Energi</title>
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090e19;--card:#111a2c;--line:#22304a;--tx:#f1f4fa;--mut:#8996ae;--ac:#a8ff1f;--ink:#0a0f1a;--pan:#fff;--pt:#0d1422;--pm:#6a7489;--chip:#eef1f6;--dc:#141d30;--dl:#26334d;--warn:#ffd166;--err:#ff6b6b;--r:26px;--rs:999px}
+@media(prefers-color-scheme:light){:root{--bg:#e8ecf3;--card:#fff;--line:#d6dde9;--tx:#0d1422;--mut:#5f6a82}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font:15px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;padding:max(16px,env(safe-area-inset-top)) 16px 40px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.wrap{max-width:1180px;margin:auto}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+.logo{font-weight:700;font-size:18px;display:flex;align-items:center;gap:8px;margin-right:auto;text-decoration:none;color:inherit}
+.logo i{width:26px;height:26px;border-radius:9px;background:var(--ac);display:block}
+nav{display:flex;gap:4px;background:#fff;border-radius:var(--rs);padding:5px;color:#0d1422;order:3;max-width:100%;overflow:auto}
+nav a,nav button{padding:8px 16px;border-radius:var(--rs);font-size:14px;font-weight:500;white-space:nowrap;text-decoration:none;color:inherit;display:inline-block}
+nav .on{background:var(--ac);font-weight:700;color:var(--ink)}
+.streak{border:1px solid var(--line);border-radius:var(--rs);padding:8px 14px;font-size:14px;display:flex;align-items:center;gap:6px}
+.av{width:38px;height:38px;border-radius:50%;background:var(--ac);color:var(--ink);display:grid;place-items:center;font-weight:700}
+@media(min-width:900px){nav{order:0}}
+h1{font-size:clamp(30px,5vw,50px);font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+.top .date-tag{color:var(--mut);font-size:14px;margin-top:4px}
+.top .act-top{margin-left:auto;display:flex;gap:8px}
+.btn{border:1px solid var(--line);border-radius:var(--rs);padding:10px 18px;font-size:14px;transition:.15s;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{filter:brightness(1.1)}
+.btn.ac{background:var(--ac);color:var(--ink);border-color:var(--ac);font-weight:700}
+.btn.sm{padding:6px 12px;font-size:12px}
+a.btn{color:inherit}
+a.btn.ac{color:var(--ink)}
+.body a{color:var(--ac);overflow-wrap:anywhere}
+.grid{display:grid;gap:16px;grid-template-columns:1.5fr 1fr}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stats small,.k{color:var(--mut);font-size:13px}
+.big{font-size:clamp(24px,3.5vw,34px);font-weight:500;letter-spacing:-.01em}
+.big em{font-style:normal;font-size:.5em;color:var(--mut);margin-left:6px}
+.week{display:flex;gap:8px;margin-top:20px;align-items:flex-end}
+.week div{flex:1;text-align:center;font-size:12px;color:var(--mut)}
+.week b{display:block;height:8px;border-radius:var(--rs);background:var(--line);margin-bottom:6px}
+.week .d b{background:var(--ac)}
+.tabs3{display:flex;gap:8px;align-items:stretch;margin-top:14px;overflow-x:auto}
+.tabs3 button{flex:1;min-width:90px;padding:12px 10px;border-radius:18px 18px 0 0;background:var(--line);text-align:left;font-size:13px;color:var(--mut)}
+.tabs3 .on{background:var(--ac);color:var(--ink);font-weight:700;padding-top:20px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 14px;align-items:center}
+.filters span.n{background:var(--tx);color:var(--bg);border-radius:50%;width:22px;height:22px;display:inline-grid;place-items:center;font-size:12px;margin-left:6px;font-weight:700}
+select,input.s{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:var(--rs);padding:10px 16px;font-size:14px}
+input.s{flex:1;min-width:180px}
+.panel{background:var(--pan);color:var(--pt);border-radius:30px;padding:56px 20px 20px;position:relative;display:grid;grid-template-columns:minmax(280px,1fr) 1.6fr;gap:16px}
+@media(max-width:860px){.panel{grid-template-columns:1fr}}
+.seg{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--bg);border-radius:0 0 22px 22px;padding:14px 12px 10px;display:flex;gap:6px}
+.seg button{padding:8px 16px;border-radius:var(--rs);background:#1b2538;color:#dfe6f2;font-size:13px}
+.seg .on{background:var(--ac);color:var(--ink);font-weight:700}
+.list{display:flex;flex-direction:column;gap:6px;max-height:850px;overflow-y:auto;padding-right:4px}
+.item{display:grid;grid-template-columns:1fr auto;gap:4px 10px;text-align:left;padding:14px 16px;border-radius:22px;background:#f6f8fb;color:var(--pt);transition:.15s}
+.item:hover{background:#eaeff7}
+.item b{font-weight:600;font-size:14px;line-height:1.35}
+.item small{color:var(--pm);font-size:12px;grid-column:1 / -1}
+.item .tag{font-size:11px;background:var(--chip);border-radius:var(--rs);padding:3px 10px;align-self:start;white-space:nowrap}
+.item.on{background:var(--pt);color:#fff}
+.item.on small{color:#a9b4c9}
+.item.on .tag{background:var(--ac);color:var(--ink);font-weight:700}
+.item.read b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ac);margin-right:7px;border:1px solid #0d1422}
+.det{background:var(--dc);color:#f1f4fa;border-radius:26px;padding:24px;min-width:0}
+.det h2{font-size:clamp(20px,2.8vw,26px);font-weight:600;line-height:1.25;letter-spacing:-.01em;margin:6px 0 6px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px}
+.meta span{background:var(--dl);border-radius:var(--rs);padding:4px 12px;font-size:12px;color:#c5cfe2}
+.meta .badge-mode{background:var(--ac);color:var(--ink);font-weight:700}
+.notice-box{background:rgba(255,209,102,.12);border:1px solid var(--warn);border-radius:16px;padding:12px 16px;color:#ffeaa7;font-size:13px;margin-bottom:16px}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.act .btn{border-color:var(--dl)}
+.tb{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;scrollbar-width:thin}
+.tb button{background:var(--dl);padding:8px 14px;border-radius:var(--rs);font-size:13px;white-space:nowrap;color:#c5cfe2}
+.tb .on{background:var(--ac);color:var(--ink);font-weight:700}
+.body{max-width:68ch}
+.body h3{font-size:14px;font-weight:700;margin:18px 0 6px;color:var(--ac);letter-spacing:.02em;text-transform:uppercase}
+.body h3:first-child{margin-top:0}
+.body ul{padding-left:18px}.body li{margin:6px 0}
+.body p{color:#d6deec;margin:6px 0 12px}
+.note{font-size:12px;color:#9eabc4;margin-top:22px;border-top:1px solid var(--dl);padding-top:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.q{background:var(--dl);border-radius:18px;padding:16px;margin-bottom:14px}
+.q p{font-weight:600;margin-bottom:10px}
+.q button{display:block;width:100%;text-align:left;padding:10px 14px;border-radius:12px;background:#1b2740;margin:6px 0;font-size:14px;transition:.15s}
+.q button:hover{background:#243455}
+.q .ok{background:var(--ac) !important;color:var(--ink) !important;font-weight:700}
+.q .no{background:var(--err) !important;color:#fff !important}
+.q .ex{margin-top:10px;font-size:13px;color:#e2e8f5;background:#121a2c;padding:10px 14px;border-radius:12px;border-left:3px solid var(--ac)}
+.q .quote-tag{font-size:11px;color:var(--mut);display:block;margin-top:4px;font-style:italic}
+textarea{width:100%;min-height:160px;background:#0f1626;color:#f1f4fa;border:1px solid var(--dl);border-radius:16px;padding:14px;font:inherit}
+.gl dt{font-weight:700;color:var(--ac);margin-top:12px}.gl dd{margin:0 0 10px 0;color:#d6deec}
+.box-cite{background:#0e1525;border:1px dashed var(--dl);border-radius:14px;padding:14px;margin-top:8px;position:relative}
+.box-cite p{margin:0;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:13px;line-height:1.45;color:#ccd6ea;word-break:break-all}
+.sr-banner{background:#18233a;border:1px solid var(--dl);border-radius:14px;padding:12px;margin-bottom:14px;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.next-reads-grid{display:grid;gap:10px;margin-top:8px}
+.read-card{background:#11192a;border:1px solid var(--dl);border-radius:14px;padding:12px 14px;text-decoration:none;color:inherit;display:block;transition:.15s}
+.read-card:hover{border-color:var(--ac)}
+.read-card b{display:block;font-size:13px;color:#fff;margin-bottom:4px}
+.read-card small{color:var(--mut);font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a href="index.html" class="logo"><i></i>Jurnal Harian</a>
+  <nav aria-label="Menu">
+    <button class="nav-btn on" data-nav="today">Hari ini</button>
+    <a href="archive.html" class="nav-btn">Arsip Lengkap</a>
+    <button class="nav-btn" data-nav="fav">Favorit</button>
+    <button class="nav-btn" data-nav="notes">Catatan</button>
+    <button class="nav-btn" data-nav="quiz">Kuis Review</button>
+  </nav>
+  <div class="streak" id="streak">⚡ Streak <span id="st-num">1</span> hari</div>
+  <div class="av" id="av">A</div>
+</header>
+
+<div class="top">
+  <div>
+    <h1>Jurnal Hari Ini</h1>
+    <div class="date-tag" id="cur-date">Memuat naskah harian...</div>
+  </div>
+  <div class="act-top">
+    <a href="archive.html" class="btn">Jelajahi Arsip</a>
+    <button class="btn ac" id="btn-export-all">Ekspor Catatan</button>
+  </div>
+</div>
+
+<div class="grid">
+  <section class="card" aria-label="Ringkasan belajar">
+    <div class="stats">
+      <div><small>Streak Belajar</small><div class="big" id="stat-streak">1<em>hari</em></div></div>
+      <div><small>Paper Dibaca</small><div class="big" id="stat-read">0<em>paper</em></div></div>
+      <div><small>Akurasi Kuis</small><div class="big" id="stat-quiz">100<em>%</em></div></div>
+    </div>
+    <div class="week" id="week"></div>
+  </section>
+
+  <section class="card" aria-label="Topik harian">
+    <small class="k">Jadwal Topik Harian</small>
+    <div class="tabs3" id="week-topics">
+      <button data-day="1">Renewable<br>Senin</button>
+      <button data-day="2">Migas & LNG<br>Selasa</button>
+      <button data-day="3">Pembangkit<br>Rabu</button>
+      <button data-day="4" class="on">ML Energi<br>Kamis</button>
+      <button data-day="5">Tekno-Eko<br>Jumat</button>
+      <button data-day="6">Offshore<br>Sabtu</button>
+      <button data-day="0">Bebas<br>Minggu</button>
+    </div>
+  </section>
+</div>
+
+<div class="filters">
+  <span>Filter<span class="n" id="filter-count">0</span></span>
+  <select id="sel-topic" aria-label="Topik">
+    <option value="">Semua topik</option>
+    <option value="Renewable">Renewable</option>
+    <option value="Migas & LNG">Migas & LNG</option>
+    <option value="Pembangkit & Termal">Pembangkit & Termal</option>
+    <option value="ML untuk energi">ML untuk energi</option>
+    <option value="Tekno-Ekonomi">Tekno-Ekonomi</option>
+    <option value="Offshore">Offshore</option>
+    <option value="Bebas">Bebas</option>
+  </select>
+  <select id="sel-lvl" aria-label="Tingkat">
+    <option value="">Semua tingkat</option>
+    <option value="Pemula">Pemula</option>
+    <option value="Menengah">Menengah</option>
+    <option value="Lanjut">Lanjut</option>
+  </select>
+  <input class="s" id="q" type="search" placeholder="Cari judul paper atau penulis..." aria-label="Cari paper">
+</div>
+
+<main class="panel">
+  <div class="seg" id="seg-filter">
+    <button class="on" data-seg="all">Semua</button>
+    <button data-seg="unread">Belum dibaca</button>
+    <button data-seg="fav">Favorit</button>
+  </div>
+  <div class="list" id="list">
+    <p style="padding:20px;color:var(--pm)">Memuat koleksi paper...</p>
+  </div>
+  <article class="det" id="det"></article>
+</main>
+</div>
+
+<script>
+// Data cadangan / bawaan jika dibuka secara lokal tanpa web-server
+const FALLBACK_PAPERS = [
+{id:1,date:"2026-11-15",t:"Surrogate Model Berbasis Machine Learning untuk Optimasi Komposisi Refrigeran LNG",t_original:"Machine Learning Surrogate Model for LNG Refrigerant",a:"Penulis Contoh dkk.",y:2025,v:"Jurnal Contoh Energi",lic:"CC BY 4.0",lvl:"Menengah",min:14,topic:"ML untuk energi",doi:"10.0000/contoh.2025.001",url:"https://doi.org/10.0000/contoh.2025.001",source_mode:"full_text",
+ one:"Studi ini menunjukkan bahwa model pembelajaran mesin yang dilatih dari data operasi dapat menggantikan simulasi proses yang lambat untuk menyaring ribuan kandidat komposisi refrigeran. Kandidat terbaik menurunkan daya kompresor dan tetap berada dalam batas yang pernah dijalani pabrik, lalu dikonfirmasi ulang di simulator termodinamika.",
+ prob:"Daya kompresor refrigeran adalah salah satu pengguna energi terbesar di unit pencairan LNG, dan komposisi campuran refrigeran sangat memengaruhinya. Komposisi biasanya dijalankan mengikuti resep tetap, padahal beban dan kondisi umpan terus berubah. Mencari komposisi yang lebih baik dengan simulasi proses penuh memakan waktu berjam-jam per kandidat, sehingga ruang pencarian hampir mustahil dijelajahi. Penulis juga menekankan risiko: komposisi yang tampak bagus di model tetapi tidak pernah dijalani pabrik dapat melanggar batas keselamatan.",
+ method:"Penulis menyusun alur tiga lapis: model data, saringan keselamatan, dan verifikasi fisika.",
+ steps:["Data operasi dibersihkan dan dipilih pada kondisi tunak, lalu komposisi diubah dengan transformasi log-rasio isometrik agar jumlah fraksi mol tetap satu.","Model gradient boosting dilatih untuk memprediksi daya kompresor dan suhu suction dari komposisi dan kondisi operasi, dengan pembagian data berdasarkan urutan waktu.","Algoritma optimasi mencari komposisi dengan prediksi daya terendah, dan kandidat yang terlalu jauh dari data historis (jarak Mahalanobis) dibuang.","Kandidat yang lolos diverifikasi di simulator termodinamika terhadap batas operasi, seperti suhu minimum suction dan selisih suhu pada penukar panas."],
+ find:["Galat prediksi daya kompresor di bawah 3% pada data uji kronologis, artinya model cukup akurat untuk menyaring kandidat sebelum simulasi penuh.","Waktu pencarian turun dari hitungan jam menjadi hitungan menit, sehingga ribuan kandidat bisa dievaluasi dalam satu hari kerja.","Komposisi terbaik tetap berada di dalam domain operasi historis dan memenuhi semua batas yang dicek di simulator.","Penghematan daya terbesar muncul saat beban pabrik rendah, ketika sirkulasi refrigeran paling tidak efisien."],
+ impl:"Pendekatan ini memungkinkan operator mengeksplorasi perubahan komposisi dengan risiko lebih kecil, karena setiap kandidat harus lolos dua pemeriksaan sebelum dipertimbangkan. Kontribusi utamanya adalah menggabungkan kecepatan model data dengan batas fisika dan batas data historis.",
+ lim:"Data hanya mencakup satu unit dan satu musim operasi, sehingga hasil belum tentu berlaku di unit lain atau pada kondisi umpan yang berbeda. Model berbasis pohon juga tidak dapat memprediksi di luar rentang data latih, jadi domain historis memang menjadi batas keras. Penghematan yang dilaporkan adalah hasil simulasi, belum diuji langsung di pabrik.",
+ why:"Pola kerja yang sama dipakai di proyek optimasi refrigeran: model data dibatasi domain, lalu divalidasi fisika. Baca bagian metode untuk melihat cara penulis membagi data berdasarkan waktu dan menghitung domain operasi, karena itu bisa langsung kamu terapkan dan bandingkan dengan pendekatanmu.",
+ d:{src:"Historian DCS satu unit",n:"Sekitar 100 ribu baris per menit",per:"Dua tahun operasi",inp:"Komposisi, beban, tekanan feed",out:"Daya kompresor, suhu suction",av:"Data: tidak tersedia, kode: tersedia"},
+ ass:["Kondisi tunak selama jendela pengukuran","Komposisi lab mewakili sirkulasi sebenarnya"],al:["Satu unit saja","Tanpa data musim berbeda"],
+ th:["Apakah galat 3% cukup aman untuk batas trip kompresor?","Bagaimana performa model di luar domain historis?","Apakah ada baseline sederhana yang hampir sama bagusnya?"],
+ gl:[["Surrogate model","Model cepat yang meniru simulator atau proses yang lambat."],["Jarak Mahalanobis","Ukuran seberapa jauh satu titik dari sebaran data historis."],["Specific energy","Energi per ton LNG yang diproduksi (kWh/t)."]],
+ qz:[{q:"Untuk apa jarak Mahalanobis dipakai di studi ini?",o:["Menghitung biaya","Menjaga kandidat dalam domain operasi historis","Mengukur suhu"],c:1,e:"Kandidat hanya diterima jika masih mirip kondisi yang pernah dijalani pabrik.",quote:"jarak Mahalanobis dibuang"}],
+ cite:"Penulis Contoh, dkk. (2025). Surrogate model berbasis machine learning untuk optimasi komposisi refrigeran LNG. Jurnal Contoh Energi.",
+ related_works:[{title:"Optimasi Siklus Refrigerasi Campuran dengan Algoritma Genetika",year:"2024",doi:"10.0000/contoh.2024.101",url:"https://doi.org/10.0000/contoh.2024.101"}]},
+{id:2,date:"2026-11-14",t:"Penyimpanan Energi Baterai untuk PLTS Skala Desa: Analisis Tekno-Ekonomi",t_original:"Techno-Economic Battery Storage",a:"Penulis Contoh dkk.",y:2024,v:"Jurnal Contoh Surya",lic:"CC BY 4.0",lvl:"Pemula",min:9,topic:"Renewable",doi:"10.0000/contoh.2024.002",url:"https://doi.org/10.0000/contoh.2024.002",source_mode:"full_text",
+ one:"Menambah baterai pada PLTS desa menurunkan biaya energi bila beban malam dominan.",prob:"PLTS tanpa penyimpanan tidak melayani beban malam.",method:"Simulasi per jam dengan tiga ukuran baterai dan dua profil beban.",steps:["Simulasi radiasi matahari per jam","Perhitungan degradasi baterai LFP","Analisis LCOE multi-skenario"],
+ find:["Biaya energi turun pada baterai ukuran menengah.","Baterai terlalu besar menaikkan biaya tanpa menaikkan keandalan."],lim:"Harga baterai diasumsikan tetap.",why:"Relevan untuk pengabdian masyarakat PLTS.",
+ d:{src:"Profil beban dan radiasi simulasi",n:"8.760 jam",per:"Satu tahun",inp:"Radiasi, beban, ukuran baterai",out:"Biaya energi, keandalan",av:"Tidak disebutkan"},
+ ass:["Harga baterai tetap"],al:["Satu lokasi"],th:["Bagaimana jika harga baterai turun 30%?"],
+ gl:[["LCOE","Biaya energi rata-rata sepanjang umur sistem."]],qz:[{q:"Kapan baterai paling menguntungkan?",o:["Beban siang dominan","Beban malam dominan"],c:1,e:"Baterai memindahkan energi surya ke malam hari.",quote:"beban malam dominan"}],cite:"Penulis Contoh, dkk. (2024). Penyimpanan energi baterai untuk PLTS skala desa. Jurnal Contoh Surya.",related_works:[]},
+{id:3,date:"2026-11-13",t:"Evaluasi Integritas Struktur Jacket Lepas Pantai Menggunakan Data Sensor",t_original:"Offshore Jacket Structural Integrity",a:"Penulis Contoh dkk.",y:2025,v:"Jurnal Contoh Lepas Pantai",lic:"CC BY",lvl:"Lanjut",min:18,topic:"Migas & LNG",doi:"10.0000/contoh.2025.003",url:"https://doi.org/10.0000/contoh.2025.003",source_mode:"full_text",
+ one:"Data sensor getaran dipakai untuk mendeteksi penurunan kekakuan struktur jacket lebih awal.",prob:"Inspeksi berkala tidak menangkap degradasi di antara jadwal.",method:"Ekstraksi frekuensi alami dari data getaran lalu pelacakan perubahannya.",steps:["Pemasangan akselerometer ambient","Pembersihan noise gelombang laut","Pelacakan deviasi frekuensi natural"],
+ find:["Penurunan frekuensi alami terdeteksi sebelum inspeksi terjadwal."],lim:"Pengaruh suhu belum dipisahkan.",why:"Selaras dengan target karier offshore.",
+ d:{src:"Sensor getaran jacket",n:"Tidak disebutkan",per:"Enam bulan",inp:"Percepatan getaran",out:"Frekuensi alami",av:"Tidak disebutkan"},
+ ass:["Beban lingkungan stasioner"],al:["Suhu belum dikoreksi"],th:["Bagaimana membedakan efek suhu dan kerusakan?"],
+ gl:[["Frekuensi alami","Frekuensi getar bebas suatu struktur."]],qz:[{q:"Apa yang dilacak untuk mendeteksi kerusakan?",o:["Frekuensi alami","Harga minyak"],c:0,e:"Kekakuan turun, frekuensi alami ikut turun.",quote:"penurunan frekuensi alami"}],cite:"Penulis Contoh, dkk. (2025). Evaluasi integritas struktur jacket lepas pantai. Jurnal Contoh Lepas Pantai.",related_works:[]}
+];
+
+let P = [...FALLBACK_PAPERS];
+let cur = P[0];
+let tab = 0;
+let currentSeg = "all";
+
+const TABS = ["Ringkasan","Data & Fitur","Baca Kritis","Glosarium","Kuis","Catatan"];
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+const ld = k => { try { return JSON.parse(localStorage.getItem(k) || "null") } catch(e) { return null } };
+const sv = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch(e) {} };
+const st = () => ld("jh_st") || {};
+const li = a => "<ul>" + (a || []).map(x => "<li>" + x + "</li>").join("") + "</ul>";
+
+// Inisialisasi Service Worker jika didukung
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => console.debug('SW reg fail:', err));
+  });
+}
+
+// Inisialisasi visual hari dalam seminggu
+function initWeekDots() {
+  const days = ["Min","Sen","Sel","Rab","Kam","Jum","Sab"];
+  const todayIdx = new Date().getDay(); // 0 = Minggu
+  const history = ld("jh_history") || [];
+  
+  $("#week").innerHTML = ["Sen","Sel","Rab","Kam","Jum","Sab","Min"].map((d, i) => {
+    const dayNum = (i + 1) % 7;
+    const isPastOrToday = (todayIdx === 0 ? 6 : todayIdx - 1) >= i;
+    const hasRead = history.some(h => {
+      const hd = new Date(h);
+      return hd.getDay() === dayNum;
+    });
+    return `<div class="${hasRead ? "d" : ""}"><b></b>${d}</div>`;
+  }).join("");
+
+  // Highlight tombol topik harian aktif
+  $$("#week-topics button").forEach(b => {
+    b.classList.toggle("on", b.dataset.day == todayIdx);
+  });
+}
+
+// Menghitung & memperbarui statistik belajar
+function updateStats() {
+  const s = st();
+  const readIds = Object.keys(s).filter(k => s[k] && s[k].r);
+  $("#stat-read").innerHTML = `${readIds.length}<em>paper</em>`;
+
+  const streak = calculateStreak();
+  $("#stat-streak").innerHTML = `${streak}<em>hari</em>`;
+  $("#st-num").textContent = streak;
+
+  const quizStats = ld("jh_quiz_stats") || { total: 0, correct: 0 };
+  const acc = quizStats.total > 0 ? Math.round((quizStats.correct / quizStats.total) * 100) : 100;
+  $("#stat-quiz").innerHTML = `${acc}<em>%</em>`;
+}
+
+function calculateStreak() {
+  const history = ld("jh_history") || [];
+  if (history.length === 0) return 1;
+  const sorted = [...new Set(history)].sort().reverse();
+  const todayStr = new Date().toISOString().slice(0, 10);
+  let streak = 0;
+  let checkDate = new Date();
+
+  // Jika hari ini belum membaca, cek mulai kemarin
+  const hasToday = sorted.includes(todayStr);
+  if (!hasToday) {
+    checkDate.setDate(checkDate.getDate() - 1);
+  }
+
+  for (let i = 0; i < 30; i++) {
+    const curStr = checkDate.toISOString().slice(0, 10);
+    if (sorted.includes(curStr)) {
+      streak++;
+      checkDate.setDate(checkDate.getDate() - 1);
+    } else {
+      break;
+    }
+  }
+  return Math.max(1, streak);
+}
+
+// Memuat data dari docs/data/index.json
+async function loadCatalog() {
+  try {
+    const res = await fetch("./data/index.json");
+    if (res.ok) {
+      const items = await res.json();
+      if (Array.isArray(items) && items.length > 0) {
+        // Ambil data lengkap untuk paper pertama atau dari file individual
+        const enriched = await Promise.all(items.map(async (item, idx) => {
+          try {
+            const fileName = item.file || `${item.date}.json`;
+            const dRes = await fetch(`./data/${fileName}`);
+            if (dRes.ok) {
+              const full = await dRes.json();
+              return { ...item, ...full };
+            }
+          } catch(e) {}
+          return item;
+        }));
+        P = enriched;
+      }
+    }
+  } catch(e) {
+    console.debug("Koneksi lokal docs/data/index.json menggunakan data fallback.");
+  }
+
+  // Cek apakah ada query param ?id=
+  const urlParams = new URLSearchParams(window.location.search);
+  const qId = urlParams.get("id");
+  if (qId) {
+    const found = P.find(p => String(p.id) === qId || p.doi === qId);
+    if (found) cur = found;
+  } else {
+    cur = P[0];
+  }
+
+  renderList();
+  renderDet();
+  updateStats();
+}
+
+function renderList() {
+  const s = st();
+  const q = $("#q").value.toLowerCase();
+  const selTopic = $("#sel-topic").value;
+  const selLvl = $("#sel-lvl").value;
+
+  const filtered = P.filter(p => {
+    const matchQ = (p.t || "").toLowerCase().includes(q) || (p.a || "").toLowerCase().includes(q);
+    const matchTopic = !selTopic || p.topic === selTopic;
+    const matchLvl = !selLvl || p.lvl === selLvl;
+    
+    let matchSeg = true;
+    if (currentSeg === "unread") matchSeg = !(s[p.id] && s[p.id].r);
+    if (currentSeg === "fav") matchSeg = !!(s[p.id] && s[p.id].b);
+
+    return matchQ && matchTopic && matchLvl && matchSeg;
+  });
+
+  let activeFilters = 0;
+  if (selTopic) activeFilters++;
+  if (selLvl) activeFilters++;
+  if (q) activeFilters++;
+  $("#filter-count").textContent = activeFilters;
+
+  if (filtered.length === 0) {
+    $("#list").innerHTML = `<div style="padding:24px;text-align:center;color:var(--pm)"><p>Tidak ada paper yang cocok dengan filter aktif.</p></div>`;
+    return;
+  }
+
+  $("#list").innerHTML = filtered.map(p => {
+    const isRead = s[p.id] && s[p.id].r;
+    const isFav = s[p.id] && s[p.id].b;
+    const isCur = String(p.id) === String(cur.id);
+    return `
+      <button class="item ${isCur ? "on" : ""} ${isRead ? "read" : ""}" data-id="${p.id}">
+        <b>${p.t}</b>
+        <span class="tag">${p.topic || "Energi"}</span>
+        <small>${p.min || 10} menit baca • ${p.lvl || "Menengah"} ${isFav ? "• ⭐ Favorit" : ""}</small>
+      </button>
+    `;
+  }).join("");
+}
+
+function content() {
+  const p = cur;
+  if (!p) return "<p>Pilih paper untuk melihat ringkasan.</p>";
+
+  // TAB 0: RINGKASAN
+  if (tab === 0) {
+    const citeEscaped = (p.cite || "").replace(/"/g, '&quot;');
+    const relatedHtml = (p.related_works && p.related_works.length > 0) ? `
+      <h3>Rekomendasi Bacaan Selanjutnya</h3>
+      <div class="next-reads-grid">
+        ${p.related_works.map(rw => `
+          <a class="read-card" href="${rw.url}" target="_blank" rel="noopener noreferrer">
+            <b>${rw.title}</b>
+            <small>${rw.year ? rw.year + " • " : ""}${rw.doi ? "DOI: " + rw.doi : "Lihat Paper"}</small>
+          </a>
+        `).join("")}
+      </div>
+    ` : "";
+
+    return `
+      <h3>Inti Gagasan</h3>
+      <p>${p.one || "Tidak disebutkan."}</p>
+      
+      <h3>Latar Belakang & Masalah</h3>
+      <p>${p.prob || "Tidak disebutkan."}</p>
+      
+      <h3>Metodologi</h3>
+      <p>${p.method || "Tidak disebutkan."}</p>
+      ${p.steps && p.steps.length ? li(p.steps) : ""}
+      
+      <h3>Temuan Utama</h3>
+      ${p.find && p.find.length ? li(p.find) : "<p>Tidak disebutkan.</p>"}
+      
+      ${p.impl ? `<h3>Mengapa Ini Penting</h3><p>${p.impl}</p>` : ""}
+      
+      <h3>Keterbatasan Studi</h3>
+      <p>${p.lim || "Tidak disebutkan."}</p>
+      
+      <h3>Relevansi untuk Mahasiswa & Praktisi Energi</h3>
+      <p>${p.why || "Tidak disebutkan."}</p>
+      
+      <h3>Sumber Asli</h3>
+      <p>
+        Tautan: <a href="${p.url}" target="_blank" rel="noopener noreferrer">${p.url}</a><br>
+        DOI: ${p.doi || "Tidak disebutkan"}<br>
+        Lisensi Akses: <strong>${p.lic || "Open Access"}</strong>
+      </p>
+
+      <h3>Sitasi Ilmiah (APA 7th Edition)</h3>
+      <div class="box-cite">
+        <p id="cite-text">${p.cite || "Sitasi belum tersedia."}</p>
+        <button class="btn sm ac" id="btn-copy-cite" style="margin-top:10px" data-cite="${citeEscaped}">Salin Sitasi</button>
+      </div>
+
+      ${relatedHtml}
+    `;
+  }
+
+  // TAB 1: DATA & FITUR
+  if (tab === 1) {
+    const d = p.d || {};
+    return `
+      <h3>Sumber Data</h3>
+      <p>${d.src || "Tidak disebutkan"}</p>
+      <h3>Ukuran Sampel & Periode</h3>
+      <p>${d.n || "Tidak disebutkan"} • ${d.per || "Kondisi tidak disebutkan"}</p>
+      <h3>Masukan (Fitur / Variabel Bebas)</h3>
+      <p>${d.inp || "Tidak disebutkan"}</p>
+      <h3>Keluaran (Target / Variabel Terikat)</h3>
+      <p>${d.out || "Tidak disebutkan"}</p>
+      <h3>Ketersediaan Data & Kode</h3>
+      <p>${d.av || "Tidak disebutkan"}</p>
+    `;
+  }
+
+  // TAB 2: BACA KRITIS
+  if (tab === 2) {
+    const stated = (p.ass || []).concat(p.al || []);
+    const thinking = p.th || [];
+    return `
+      <h3>Dinyatakan Penulis (Asumsi & Keterbatasan)</h3>
+      ${stated.length ? li(stated) : "<p>Penulis tidak menyatakan asumsi/keterbatasan secara eksplisit.</p>"}
+      
+      <h3>Bahan Berpikir dari AI (Pendapat, Bukan Fakta)</h3>
+      ${thinking.length ? li(thinking) : "<p>Belum ada catatan pemikiran kritis.</p>"}
+    `;
+  }
+
+  // TAB 3: GLOSARIUM
+  if (tab === 3) {
+    const gl = p.gl || [];
+    if (!gl.length) return "<p>Belum ada daftar istilah teknis untuk paper ini.</p>";
+    return `<dl class="gl">${gl.map(g => `<dt>${g[0]}</dt><dd>${g[1]}</dd>`).join("")}</dl>`;
+  }
+
+  // TAB 4: KUIS INTERAKTIF & SPACED REPETITION
+  if (tab === 4) {
+    const qz = p.qz || [];
+    const wrongList = ld("jh_wrong_reviews") || [];
+    const dueReviews = wrongList.filter(item => new Date(item.dueDate) <= new Date());
+
+    const reviewBanner = dueReviews.length > 0 ? `
+      <div class="sr-banner">
+        <span>Ada <strong>${dueReviews.length}</strong> pertanyaan kuis salah yang perlu kamu tinjau ulang hari ini!</span>
+        <button class="btn sm ac" id="btn-review-due">Mulai Ulang</button>
+      </div>
+    ` : "";
+
+    if (!qz.length) return reviewBanner + "<p>Tidak ada soal kuis untuk naskah ini.</p>";
+
+    return reviewBanner + qz.map((z, i) => `
+      <div class="q" data-i="${i}">
+        <p>${i + 1}. ${z.q}</p>
+        ${z.o.map((opt, j) => `<button data-j="${j}">${opt}</button>`).join("")}
+        <div class="ex" hidden>
+          <div class="ex-body">${z.e}</div>
+          ${z.quote ? `<span class="quote-tag">Bukti teks: "${z.quote}"</span>` : ""}
+        </div>
+      </div>
+    `).join("");
+  }
+
+  // TAB 5: CATATAN & EKSPOR
+  if (tab === 5) {
+    const noteKey = "jh_nt_" + p.id;
+    const currentNote = ld(noteKey) || "";
+    return `
+      <h3>Catatan Pribadi untuk Paper Ini</h3>
+      <p style="font-size:13px;color:var(--mut)">Catatan otomatis tersimpan ke penyimpanan peramban lokalmu (localStorage).</p>
+      <textarea id="nt" placeholder="Tuliskan intisari, ide skripsi/riset, atau kaitan dengan proyek energimu di sini...">${currentNote}</textarea>
+      
+      <div class="act" style="margin-top:14px">
+        <button class="btn ac" id="btn-export-single">Ekspor Catatan Paper (.md)</button>
+        <button class="btn" id="btn-export-md">Ekspor Semua Catatan (.md)</button>
+        <button class="btn" id="btn-export-json">Ekspor Semua Catatan (.json)</button>
+      </div>
+    `;
+  }
+
+  return "";
+}
+
+function renderDet() {
+  const p = cur;
+  if (!p) return;
+  const s = st()[p.id] || {};
+
+  $("#cur-date").textContent = `Terbitan ${p.date || "Harian"} • Topik: ${p.topic || "Energi"}`;
+
+  // Mode badge
+  let modeBadge = "Teks Lengkap";
+  if (p.source_mode === "abstract_only") modeBadge = "Abstrak Saja";
+  if (p.source_mode === "no_ai") modeBadge = "Tanpa AI";
+  if (p.source_mode === "mock") modeBadge = "Data Contoh";
+
+  // Notice jika tanpa AI
+  const aiNoticeHtml = p.ai_notice ? `
+    <div class="notice-box">
+      <strong>Pemberitahuan:</strong> ${p.ai_notice}
+    </div>
+  ` : "";
+
+  $("#det").innerHTML = `
+    <small style="color:#9eabc4">${p.a || "Penulis"}, ${p.y || 2025} — <em>${p.v || "Jurnal Ilmiah"}</em></small>
+    <h2>${p.t}</h2>
+    ${p.t_original && p.t_original !== p.t ? `<p style="font-size:13px;color:var(--mut);margin-bottom:8px">Judul asli: <em>${p.t_original}</em></p>` : ""}
+    
+    <div class="meta">
+      <span>${p.lic || "Open Access"}</span>
+      <span>${p.lvl || "Menengah"}</span>
+      <span>${p.min || 10} menit baca</span>
+      <span class="badge-mode">${modeBadge}</span>
+    </div>
+
+    ${aiNoticeHtml}
+
+    <div class="act">
+      <a class="btn ac" href="${p.url}" target="_blank" rel="noopener noreferrer">Baca paper asli ↗</a>
+      <button class="btn" id="bm">${s.b ? "⭐ Tersimpan" : "☆ Simpan"}</button>
+      <button class="btn" id="rd">${s.r ? "✓ Sudah dibaca" : "○ Tandai dibaca"}</button>
+    </div>
+
+    <div class="tb" role="tablist">
+      ${TABS.map((t, i) => `<button role="tab" class="${i === tab ? "on" : ""}" data-t="${i}">${t}</button>`).join("")}
+    </div>
+
+    <div class="body">${content()}</div>
+    
+    <div class="note">
+      <span>Ringkasan otomatis, cek ke artikel asli.</span>
+      <span>Mode Sumber: <code>${p.source_mode || "standar"}</code></span>
+    </div>
+  `;
+}
+
+function all() {
+  renderList();
+  renderDet();
+  updateStats();
+}
+
+// Event Delegation
+document.addEventListener("click", e => {
+  // Ganti paper terpilih
+  const it = e.target.closest(".item");
+  if (it) {
+    const selId = it.dataset.id;
+    const target = P.find(p => String(p.id) === String(selId));
+    if (target) {
+      cur = target;
+      tab = 0;
+      all();
+      // Tandai otomatis dibaca saat dibuka jika belum
+      const s = st();
+      s[cur.id] = s[cur.id] || {};
+      if (!s[cur.id].r) {
+        s[cur.id].r = true;
+        sv("jh_st", s);
+        recordHistory();
+        all();
+      }
+    }
+    return;
+  }
+
+  // Ganti tab detail
+  const t = e.target.closest("[data-t]");
+  if (t) {
+    tab = +t.dataset.t;
+    renderDet();
+    return;
+  }
+
+  // Interaksi Kuis
+  const o = e.target.closest(".q button");
+  if (o) {
+    const qBox = o.closest(".q");
+    const qIdx = +qBox.dataset.i;
+    const optIdx = +o.dataset.j;
+    const question = cur.qz[qIdx];
+    const isCorrect = (optIdx === question.c);
+
+    // Kunci semua tombol pada soal ini
+    qBox.querySelectorAll("button").forEach((b, j) => {
+      b.disabled = true;
+      b.classList.toggle("ok", j === question.c);
+      if (b === o && !isCorrect) b.classList.add("no");
+    });
+    qBox.querySelector(".ex").hidden = false;
+
+    // Catat statistik kuis
+    const stats = ld("jh_quiz_stats") || { total: 0, correct: 0 };
+    stats.total++;
+    if (isCorrect) stats.correct++;
+    sv("jh_quiz_stats", stats);
+
+    // Simpan spaced repetition jika salah (jadwal H+1, H+3, H+7)
+    if (!isCorrect) {
+      scheduleSpacedRepetition(cur.id, question);
+    }
+    updateStats();
+    return;
+  }
+
+  // Tombol bookmark & read
+  const k = e.target.id;
+  if (k === "bm" || k === "rd") {
+    const s = st();
+    s[cur.id] = s[cur.id] || {};
+    if (k === "bm") {
+      s[cur.id].b = !s[cur.id].b;
+    } else {
+      s[cur.id].r = !s[cur.id].r;
+      if (s[cur.id].r) recordHistory();
+    }
+    sv("jh_st", s);
+    all();
+    return;
+  }
+
+  // Tombol salin sitasi
+  if (k === "btn-copy-cite") {
+    const cite = e.target.dataset.cite || $("#cite-text").textContent;
+    navigator.clipboard.writeText(cite).then(() => {
+      e.target.textContent = "✓ Sitasi Tersalin!";
+      setTimeout(() => { e.target.textContent = "Salin Sitasi"; }, 2000);
+    });
+    return;
+  }
+
+  // Ekspor Catatan
+  if (k === "btn-export-single") {
+    exportSingleNote();
+    return;
+  }
+  if (k === "btn-export-md" || k === "btn-export-all") {
+    exportAllNotesMd();
+    return;
+  }
+  if (k === "btn-export-json") {
+    exportAllNotesJson();
+    return;
+  }
+
+  // Filter Segment
+  const segBtn = e.target.closest("#seg-filter button");
+  if (segBtn) {
+    $$("#seg-filter button").forEach(b => b.classList.remove("on"));
+    segBtn.classList.add("on");
+    currentSeg = segBtn.dataset.seg;
+    renderList();
+    return;
+  }
+
+  // Nav menu filter
+  const navBtn = e.target.closest(".nav-btn");
+  if (navBtn && navBtn.dataset.nav) {
+    $$(".nav-btn").forEach(b => b.classList.remove("on"));
+    navBtn.classList.add("on");
+    const n = navBtn.dataset.nav;
+    if (n === "fav") {
+      currentSeg = "fav";
+      $$("#seg-filter button").forEach(b => b.classList.toggle("on", b.dataset.seg === "fav"));
+    } else if (n === "today") {
+      currentSeg = "all";
+      cur = P[0];
+      tab = 0;
+      $$("#seg-filter button").forEach(b => b.classList.toggle("on", b.dataset.seg === "all"));
+    } else if (n === "notes") {
+      tab = 5;
+    } else if (n === "quiz") {
+      tab = 4;
+    }
+    renderList();
+    renderDet();
+    return;
+  }
+
+  // Tombol ulas review kuis yang jatuh tempo
+  if (k === "btn-review-due") {
+    tab = 4;
+    renderDet();
+    return;
+  }
+});
+
+// Input event listener
+document.addEventListener("input", e => {
+  if (e.target.id === "nt") {
+    sv("jh_nt_" + cur.id, e.target.value);
+  }
+  if (e.target.id === "q" || e.target.id === "sel-topic" || e.target.id === "sel-lvl") {
+    renderList();
+  }
+});
+
+function recordHistory() {
+  const history = ld("jh_history") || [];
+  const todayStr = new Date().toISOString().slice(0, 10);
+  if (!history.includes(todayStr)) {
+    history.push(todayStr);
+    sv("jh_history", history);
+  }
+  initWeekDots();
+  updateStats();
+}
+
+function scheduleSpacedRepetition(paperId, question) {
+  const reviews = ld("jh_wrong_reviews") || [];
+  // Jadwalkan H+1
+  const dueDate = new Date();
+  dueDate.setDate(dueDate.getDate() + 1);
+  reviews.push({
+    paperId,
+    questionText: question.q,
+    options: question.options || question.o,
+    correctAnswer: question.c,
+    explanation: question.explanation || question.e,
+    addedAt: new Date().toISOString(),
+    dueDate: dueDate.toISOString(),
+    stage: 1 // 1 hari -> 3 hari -> 7 hari
+  });
+  sv("jh_wrong_reviews", reviews);
+}
+
+// Fungsi Ekspor
+function downloadFile(content, filename, type) {
+  const blob = new Blob([content], { type });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+}
+
+function exportSingleNote() {
+  const note = ld("jh_nt_" + cur.id) || "Tidak ada catatan.";
+  const md = `# Catatan Paper: ${cur.t}\nPenulis: ${cur.a} (${cur.y})\nDOI: ${cur.doi}\nURL: ${cur.url}\nTanggal: ${cur.date}\n\n---\n\n## Catatan Mahasiswa\n${note}\n`;
+  downloadFile(md, `catatan-${cur.id}.md`, "text/markdown");
+}
+
+function exportAllNotesMd() {
+  let md = `# Koleksi Catatan Jurnal Harian Energi\nDiekspor pada: ${new Date().toLocaleString("id-ID")}\n\n---\n\n`;
+  let hasNotes = false;
+  P.forEach(p => {
+    const note = ld("jh_nt_" + p.id);
+    if (note && note.trim()) {
+      hasNotes = true;
+      md += `## ${p.t}\n- **Penulis**: ${p.a} (${p.y})\n- **Topik**: ${p.topic}\n- **Sitasi**: ${p.cite || "-"}\n- **Tautan**: ${p.url}\n\n### Catatan:\n${note}\n\n---\n\n`;
+    }
+  });
+  if (!hasNotes) md += "*Belum ada catatan yang tersimpan.*";
+  downloadFile(md, "semua-catatan-jurnal-harian.md", "text/markdown");
+}
+
+function exportAllNotesJson() {
+  const bundle = {
+    exported_at: new Date().toISOString(),
+    notes: []
+  };
+  P.forEach(p => {
+    const note = ld("jh_nt_" + p.id);
+    if (note && note.trim()) {
+      bundle.notes.push({
+        paper_id: p.id,
+        title: p.t,
+        authors: p.a,
+        year: p.y,
+        topic: p.topic,
+        doi: p.doi,
+        url: p.url,
+        note: note
+      });
+    }
+  });
+  downloadFile(JSON.stringify(bundle, null, 2), "semua-catatan-jurnal-harian.json", "application/json");
+}
+
+// Inisialisasi awal
+initWeekDots();
+loadCatalog();
+</script>
+</body>
+</html>

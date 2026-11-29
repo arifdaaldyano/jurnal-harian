@@ -1,0 +1,23 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+.DS_Store
+Thumbs.db
+# file hasil uji dan PDF (tidak perlu masuk GitHub)
+data/*.pdf
+data/raw_response_*.txt
+data/preview_summary.json
+data/email_preview.html
+data/latest_paper.json

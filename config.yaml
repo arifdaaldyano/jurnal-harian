@@ -1,0 +1,162 @@
+# Konfigurasi Jurnal Harian
+# Topik harian berdasarkan hari dalam seminggu (0 = Senin, 6 = Minggu)
+# OpenAlex polite pool mewajibkan alamat email dalam header atau mailto parameter.
+
+mailto: "student@example.com"
+min_year: 2022
+
+# 5 Area Utama Minat Riset Energi (dipilih acak pada hari Minggu)
+five_areas:
+  - "renewable"
+  - "oil_gas_lng"
+  - "thermal_power"
+  - "ml_energy"
+  - "techno_economics"
+
+# Pemetaan hari ke topik energi
+topics:
+  mon:
+    id: "renewable"
+    name: "Renewable Energy (Solar PV, Wind, Storage)"
+    display_id: "Renewable"
+    required_keywords:
+      - "solar"
+      - "photovoltaic"
+      - "pv"
+      - "wind"
+      - "battery"
+      - "energy storage"
+    keywords:
+      - "solar photovoltaic cell efficiency"
+      - "photovoltaic module solar power"
+      - "wind turbine aerodynamics power"
+      - "wind farm wake energy generation"
+      - "battery energy storage system grid"
+      - "electrochemical battery energy storage"
+      - "grid-scale energy storage battery"
+
+  tue:
+    id: "oil_gas_lng"
+    name: "Oil, Gas & LNG"
+    display_id: "Migas & LNG"
+    required_keywords:
+      - "oil"
+      - "gas"
+      - "lng"
+      - "liquefied natural gas"
+      - "petroleum"
+      - "hydrocarbon"
+      - "gas condensate"
+      - "subsea"
+      - "pipeline"
+      - "reservoir"
+    keywords:
+      - "liquefied natural gas liquefaction process"
+      - "LNG mixed refrigerant cycle"
+      - "natural gas sweetening acid gas"
+      - "upstream petroleum reservoir recovery"
+      - "gas condensate reservoir wellbore"
+      - "subsea hydrocarbon pipeline flow"
+
+  wed:
+    id: "thermal_power"
+    name: "Power Plants & Thermal Systems"
+    display_id: "Pembangkit & Termal"
+    required_keywords:
+      - "power plant"
+      - "thermal power"
+      - "gas turbine"
+      - "steam turbine"
+      - "combined cycle"
+      - "rankine"
+      - "brayton"
+      - "supercritical"
+      - "waste heat recovery"
+      - "boiler"
+      - "thermal efficiency"
+      - "thermal system"
+    keywords:
+      - "combined cycle gas turbine power plant"
+      - "supercritical CO2 Brayton cycle power"
+      - "waste heat recovery organic Rankine cycle"
+      - "thermal power plant boiler efficiency"
+      - "steam turbine thermodynamic power generation"
+      - "concentrated solar thermal power plant"
+
+  thu:
+    id: "ml_energy"
+    name: "Machine Learning for Energy Systems"
+    display_id: "ML untuk energi"
+    required_keywords:
+      - "machine learning"
+      - "deep learning"
+      - "neural network"
+      - "reinforcement learning"
+      - "artificial intelligence"
+      - "surrogate model"
+      - "transformer"
+      - "lstm"
+      - "random forest"
+    keywords:
+      - "machine learning energy consumption optimization"
+      - "deep learning battery state of health charge"
+      - "neural network wind solar power forecasting"
+      - "reinforcement learning microgrid energy management"
+      - "surrogate model thermal power plant system"
+      - "physics informed neural network power grid"
+
+  fri:
+    id: "techno_economics"
+    name: "Energy Techno-Economics"
+    display_id: "Tekno-Ekonomi"
+    required_keywords:
+      - "techno-economic"
+      - "technoeconomic"
+      - "lcoe"
+      - "levelized cost"
+      - "capital expenditure"
+      - "operating expenditure"
+      - "net present value"
+      - "economic feasibility"
+      - "life cycle cost"
+      - "cost of electricity"
+      - "internal rate of return"
+    keywords:
+      - "levelized cost of electricity LCOE renewable"
+      - "techno-economic analysis clean energy transition"
+      - "green hydrogen production techno-economic assessment"
+      - "battery energy storage techno-economic feasibility"
+      - "carbon capture storage techno-economic cost"
+      - "hybrid renewable energy system techno-economic"
+
+  sat:
+    id: "offshore"
+    name: "Offshore Engineering (Oil, Gas & Marine Energy)"
+    display_id: "Offshore"
+    required_keywords:
+      - "offshore"
+      - "subsea"
+      - "riser"
+      - "fpso"
+      - "floating wind"
+      - "marine platform"
+      - "jacket platform"
+      - "mooring"
+    keywords:
+      - "offshore floating wind turbine platform dynamics"
+      - "offshore oil gas production jacket platform"
+      - "subsea pipeline riser flow assurance"
+      - "FPSO hydrodynamic mooring response"
+      - "offshore platform wave current structural integrity"
+
+  sun:
+    id: "free"
+    name: "Pilihan Acak 5 Bidang Energi Utama"
+    display_id: "Bebas"
+    areas:
+      - "renewable"
+      - "oil_gas_lng"
+      - "thermal_power"
+      - "ml_energy"
+      - "techno_economics"
+    description: "Pada hari Minggu, salah satu dari 5 bidang energi utama dipilih secara acak alih-alih pencarian terbuka."

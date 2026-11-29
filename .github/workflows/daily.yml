@@ -1,0 +1,70 @@
+name: Daily Energy Journal Pipeline
+
+on:
+  # Trigger manual dari tab Actions di GitHub
+  workflow_dispatch:
+
+  # Jadwal otomatis setiap hari pukul 06:00 WIB (23:00 UTC hari sebelumnya).
+  # CATATAN: Baris schedule di bawah ini sengaja dinonaktifkan (dikomentari)
+  # hingga Anda mengonfigurasi Secrets di pengaturan repositori GitHub.
+  # Untuk mengaktifkannya, hapus tanda '#' pada 2 baris di bawah:
+  # schedule:
+  #   - cron: "0 23 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  run-pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repositori
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install Dependensi
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: 1. Ambil Paper Harian (OpenAlex)
+        run: |
+          python scripts/fetch_paper.py --output data/latest_paper.json
+
+      - name: 2. Ringkas & Analisis Paper
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_MODEL: "claude-sonnet-5-5"
+        run: |
+          # Mode --live otomatis fallback ke --no-ai jika ANTHROPIC_API_KEY belum disetel di GitHub Secrets
+          python scripts/summarize.py --live --input data/latest_paper.json
+
+      - name: 3. Kirim Email Ringkasan
+        env:
+          EMAIL_ADDRESS: ${{ secrets.EMAIL_ADDRESS }}
+          EMAIL_APP_PASSWORD: ${{ secrets.EMAIL_APP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          SITE_URL: "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}"
+        run: |
+          # Otomatis melewati pengiriman SMTP jika secrets email belum disetel
+          python scripts/send_email.py
+
+      - name: 4. Commit & Push Data Baru ke GitHub
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add docs/data/ data/seen.json
+          # Commit hanya jika ada perubahan file
+          if git diff --staged --quiet; then
+            echo "Tidak ada perubahan data baru untuk di-commit."
+          else
+            git commit -m "chore(data): tambah publikasi paper harian [skip ci]"
+            git push
+          fi

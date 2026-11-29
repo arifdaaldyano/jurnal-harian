@@ -1,0 +1,73 @@
+{
+  "id": 2,
+  "date": "2026-11-14",
+  "t": "Penyimpanan Energi Baterai untuk PLTS Skala Desa: Analisis Tekno-Ekonomi",
+  "t_original": "Techno-Economic Analysis of Battery Energy Storage for Rural Solar Microgrids",
+  "a": "Penulis Contoh dkk.",
+  "authors_full": ["Penulis Surya", "Peneliti Baterai"],
+  "y": 2024,
+  "v": "Jurnal Contoh Surya",
+  "lic": "CC BY 4.0",
+  "lvl": "Pemula",
+  "min": 9,
+  "topic": "Renewable",
+  "topic_id": "renewable",
+  "doi": "10.0000/contoh.2024.002",
+  "url": "https://doi.org/10.0000/contoh.2024.002",
+  "source_mode": "full_text",
+  "one": "Menambah baterai pada PLTS desa menurunkan biaya energi bila beban malam dominan. Studi ini mengevaluasi konfigurasi baterai optimal untuk mencapai biaya pokok pembangkitan terendah.",
+  "prob": "PLTS tanpa penyimpanan tidak melayani beban malam sehingga ketergantungan pada genset diesel tetap tinggi.",
+  "method": "Simulasi per jam selama satu tahun kalender penuh dengan tiga ukuran kapasitas baterai dan dua profil beban masyarakat.",
+  "steps": [
+    "Pengumpulan profil radiasi matahari tahunan lokal dan profil beban listrik harian.",
+    "Pemodelan degradasi baterai lithium iron phosphate (LFP) terhadap siklus pengisian.",
+    "Perhitungan LCOE dan Net Present Value (NPV) untuk berbagai skenario ukuran baterai."
+  ],
+  "find": [
+    "Biaya energi LCOE turun 22% pada baterai ukuran menengah dibandingkan skenario genset diesel.",
+    "Baterai yang terlalu besar menaikkan biaya investasi awal sebesar 45% tanpa menaikkan keandalan pasokan malam."
+  ],
+  "impl": "Memberikan panduan ukuran kapasitas baterai bagi pengambil kebijakan elektrifikasi pedesaan di daerah terisolasi.",
+  "lim": "Harga baterai diasumsikan tetap sepanjang 10 tahun dan belum memperhitungkan inflasi lokal.",
+  "why": "Relevan untuk proyek perancangan PLTS komunitas dan analisis kelayakan tekno-ekonomi pedesaan.",
+  "d": {
+    "src": "Profil beban dan radiasi simulasi PVGIS",
+    "n": "8.760 jam",
+    "per": "Satu tahun operasi",
+    "inp": "Radiasi matahari, beban desa, kapasitas baterai (kWh)",
+    "out": "LCOE ($/kWh), Loss of Power Supply Probability (LPSP)",
+    "av": "Data: tersedia, kode: tidak disebutkan"
+  },
+  "ass": ["Harga penggantian baterai pada tahun ke-8 diasumsikan konstan."],
+  "al": ["Data hanya untuk satu wilayah iklim tropis spesifik."],
+  "th": [
+    "Bagaimana jika harga baterai turun 30% dalam 5 tahun mendatang?",
+    "Apakah baterai natrium-ion dapat menjadi alternatif yang lebih ekonomis?"
+  ],
+  "gl": [
+    ["LCOE", "Levelized Cost of Energy; biaya pembangkitan rata-rata per kWh selama umur teknis proyek."],
+    ["DoD", "Depth of Discharge; persentase kapasitas baterai yang telah dikosongkan."]
+  ],
+  "qz": [
+    {
+      "q": "Kapan penambahan sistem baterai memberikan penurunan biaya energi paling signifikan?",
+      "o": [
+        "Ketika profil beban malam hari dominan",
+        "Ketika konsumsi energi hanya terjadi di siang hari",
+        "Ketika harga solar turun drastis"
+      ],
+      "c": 0,
+      "e": "Baterai memindahkan kelebihan energi surya siang hari untuk melayani beban malam hari.",
+      "quote": "menurunkan biaya energi bila beban malam dominan"
+    }
+  ],
+  "cite": "Penulis Surya, & Peneliti Baterai. (2024). Penyimpanan energi baterai untuk PLTS skala desa: Analisis tekno-ekonomi. *Jurnal Contoh Surya*. https://doi.org/10.0000/contoh.2024.002",
+  "related_works": [
+    {
+      "title": "Optimasi Microgrid Hibrida PV-Diesel di Pulau Terluar",
+      "year": "2024",
+      "doi": "10.0000/contoh.2024.103",
+      "url": "https://doi.org/10.0000/contoh.2024.103"
+    }
+  ]
+}
