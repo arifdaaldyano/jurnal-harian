@@ -1,0 +1,190 @@
+{
+  "id": "10.62441/nano-ntp.vi.5088",
+  "date": "2026-12-01",
+  "t": "Nanoteknologi dalam Teknik Perminyakan: Persepsi Praktisi terhadap Peningkatan Perolehan Minyak dan Manajemen Reservoir",
+  "t_original": "Nanotechnology In Petroleum Engineering: Improving Oil Recovery and Reservoir Management",
+  "a": "Hussan Zakir dkk.",
+  "authors_full": [
+    "Hussan Zakir",
+    "Syed Bukhari",
+    "Md Mojahidul Islam",
+    "Sajid Ali Khan",
+    "Muhammad Naveed Khalil"
+  ],
+  "y": 2024,
+  "v": "Nanotechnology Perceptions",
+  "lic": "CC-BY",
+  "lvl": "Menengah",
+  "min": 14,
+  "topic": "Migas & LNG",
+  "topic_id": "oil_gas_lng",
+  "doi": "10.62441/nano-ntp.vi.5088",
+  "url": "https://nano-ntp.com/index.php/nano/article/download/5088/4033",
+  "landing_page_url": "https://doi.org/10.62441/nano-ntp.vi.5088",
+  "pdf_url": "https://nano-ntp.com/index.php/nano/article/download/5088/4033",
+  "source_mode": "full_text",
+  "one": "Studi survei terhadap 200 profesional industri perminyakan ini menguji apakah awareness, familiarity, dan pengalaman memakai nanoteknologi memengaruhi penilaian mereka atas efektivitasnya dalam enhanced oil recovery (EOR) dan manajemen reservoir. Keempat uji statistik (chi-square, Mann-Whitney U, ordinal logistic regression, Spearman) tidak menemukan hubungan signifikan (semua p > 0,05). Implikasinya, edukasi saja tidak cukup; industri butuh bukti uji lapangan skala besar, penurunan biaya, dan kajian dampak lingkungan.",
+  "prob": "Permintaan energi global terus naik, sementara metode konvensional seperti water flooding, steam injection, dan chemical treatment belum mampu membuka seluruh potensi minyak yang terperangkap di reservoir. Nanopartikel dinilai menjanjikan karena dapat masuk ke struktur pori yang tidak terjangkau metode biasa, mengubah wettability batuan, menurunkan interfacial tension minyak-air, dan meningkatkan mobilitas minyak. Nanoteknologi juga berpotensi untuk smart fluids dan nanosensor pemantau reservoir secara real-time. Namun literatur masih didominasi eksperimen laboratorium dan pilot kecil, dengan sedikit uji lapangan. Isu retensi dan agglomeration nanopartikel, toksisitas, biaya produksi tinggi, dan regulasi yang belum matang juga belum terjawab. Masalah spesifik studi ini adalah minimnya bukti empiris tentang seberapa paham praktisi terhadap nanoteknologi, bagaimana mereka menilai efektivitasnya, dan apa hambatan adopsinya.",
+  "method": "Penelitian memakai desain deskriptif kuantitatif (mono-method) dengan filosofi positivist dan kerangka research onion. Strategi yang dipakai adalah survei cross-sectional melalui kuesioner terstruktur berpertanyaan tertutup dengan opsi ordinal (misalnya Strongly agree, Agree, Neutral). Kuesioner dikirim lewat email ke 200 profesional (engineering, riset, manajemen) yang dipilih dengan purposive sampling non-probabilitas. Data dibersihkan, nilai hilang dibuang dengan list-wise deletion, lalu respons dikodekan numerik. Analisis mencakup statistik deskriptif dan empat uji inferensial: chi-square, Mann-Whitney U, ordinal logistic regression, dan korelasi Spearman. Persetujuan partisipasi bersifat sukarela, data anonim dan rahasia.",
+  "steps": [
+    "Menyusun kerangka research onion dengan pendekatan positivist, kuantitatif mono-method, strategi survei, dan horizon waktu cross-sectional.",
+    "Merancang kuesioner terstruktur berpertanyaan tertutup tentang awareness, familiarity, penggunaan nanoteknologi di organisasi, serta persepsi efektivitas pada oil recovery dan manajemen reservoir.",
+    "Mengirim kuesioner via email ke 200 profesional petroleum (purposive sampling) dari Amerika Utara, Timur Tengah, dan Asia.",
+    "Membersihkan data (list-wise deletion untuk missing values) dan mengodekan jawaban ordinal menjadi angka (Strongly agree = 4, Agree = 3, Neutral = 2).",
+    "Menghitung statistik deskriptif (frekuensi, rerata, standar deviasi).",
+    "Menjalankan chi-square (awareness vs persepsi oil recovery), Mann-Whitney U (pengguna vs bukan pengguna terhadap persepsi manajemen reservoir), ordinal logistic regression (awareness dan familiarity terhadap persepsi oil recovery), dan Spearman (awareness vs efektivitas)."
+  ],
+  "find": [
+    "Chi-square awareness vs persepsi efektivitas oil recovery: statistik 2,34, df = 4, p = 0,674. Tidak ada hubungan signifikan, artinya tahu tentang nanoteknologi tidak membuat responden menilainya lebih atau kurang efektif.",
+    "Mann-Whitney U untuk persepsi efektivitas manajemen reservoir: U = 5133,00, p = 0,647. Pengguna dan bukan pengguna nanoteknologi menilai serupa, sehingga pengalaman pemakaian belum mengubah persepsi.",
+    "Ordinal logistic regression (log-likelihood -319,24): koefisien awareness +0,2 dan familiarity -0,5, dengan p = 0,330 dan keduanya tidak signifikan. Tanda negatif familiarity hanya mengisyaratkan bahwa orang yang lebih paham mungkin lebih sadar akan keterbatasan, tetapi tidak terbukti secara statistik.",
+    "Korelasi Spearman awareness vs efektivitas oil recovery: r = -0,063, p = 0,372, lemah, negatif, dan tidak signifikan. Scatter plot menunjukkan titik data tersebar tanpa tren jelas.",
+    "Penulis menyimpulkan faktor lain (teknis, operasional, ekonomi) kemungkinan lebih menentukan persepsi daripada awareness atau familiarity. Faktor ini tidak diukur dalam model.",
+    "Profil sampel: 59% pria, 41% wanita, usia rerata 42 tahun; pengalaman kerja <5 tahun 30%, 5-15 tahun 45%, >15 tahun 25%."
+  ],
+  "impl": "Temuan ini menunjukkan bahwa hambatan adopsi nanoteknologi di sektor migas tidak otomatis selesai lewat kampanye edukasi. Pengambil keputusan membutuhkan bukti kinerja nyata dari uji lapangan skala besar, bukan hanya hasil laboratorium. Studi ini juga menegaskan bahwa biaya produksi nanomaterial masih tinggi, dampak lingkungan dan toksisitas perlu dievaluasi, dan pedoman regulasi diperlukan. Perspektif praktisi ini mengisi celah antara riset akademik dan implementasi industri.",
+  "lim": "Sampel purposive non-probabilitas dikirim via email, sehingga generalisasi ke seluruh profesi petroleum terbatas meski klaimnya beragam secara geografis. Desain cross-sectional hanya menangkap satu titik waktu, dan data berupa persepsi subjektif, bukan pengukuran recovery factor aktual. Faktor penjelas lain seperti biaya, kelayakan teknis, dan lingkungan tidak dimodelkan. Ukuran tiap kelompok Mann-Whitney, perangkat lunak statistik, dan kejelasan butir kuesioner tidak disebutkan. Ada inkonsistensi dalam teks: bagian Results memuat pertanyaan riset tentang kecelakaan kerja di divisi geothermal yang tidak relevan; nilai p yang sama (0,330) dilaporkan untuk dua koefisien; interpretasi box plot menyebut pengguna menilai lebih rendah padahal hasil tidak signifikan; dan teks Discussion terpotong di akhir. Tidak ada hasil terkait hambatan biaya, teknis, dan lingkungan secara kuantitatif meski ditetapkan sebagai tujuan.",
+  "why": "Bagi mahasiswa teknik perminyakan dan ekonomi energi, makalah ini menunjukkan bahwa teknologi EOR yang menjanjikan di laboratorium (wettability alteration, penurunan interfacial tension, nanofluid SiO2, Al2O3, TiO2, nanosensor) menghadapi hambatan adopsi nyata: kurangnya uji lapangan, biaya, risiko lingkungan, dan regulasi. Makalah ini juga contoh penggunaan uji nonparametrik (Mann-Whitney, Spearman, ordinal regression) pada data survei ordinal, sekaligus pengingat untuk membaca kritis konsistensi pelaporan statistik. Di lapangan, hasilnya mendorong perancangan pilot dan field trial dengan analisis tekno-ekonomi dan lingkungan sebelum skala komersial.",
+  "d": {
+    "src": "Kuesioner terstruktur tertutup yang dikirim via email ke profesional industri perminyakan (engineering, riset, manajemen) dari Amerika Utara, Timur Tengah, dan Asia.",
+    "n": "200 responden (purposive sampling); sebagian kecil data hilang dihapus dengan list-wise deletion, jumlah pastinya tidak disebutkan.",
+    "per": "Cross-sectional (satu titik waktu); tanggal atau periode pengumpulan data tidak disebutkan.",
+    "inp": "Awareness nanoteknologi, familiarity dengan nanotechnology-enhanced oil recovery, penggunaan nanoteknologi di tempat kerja (pengguna vs bukan pengguna), serta data demografi (jenis kelamin, usia, pengalaman kerja).",
+    "out": "Persepsi efektivitas nanoteknologi dalam oil recovery (skala ordinal) dan persepsi efektivitas dalam manajemen reservoir (skala ordinal).",
+    "av": "Data: tidak disebutkan, kode: tidak disebutkan"
+  },
+  "ass": [
+    "Penulis memakai filosofi positivist dan pendekatan quantitative mono-method. Persepsi profesional dianggap dapat diukur dan diuji secara statistik lewat kuesioner terstruktur.",
+    "Opsi jawaban diperlakukan sebagai data ordinal (misalnya 'Strongly agree', 'Agree', 'Neutral'). Jarak yang sama antar opsi tidak diasumsikan, tetapi jawaban tetap diberi skor numerik (4, 3, 2) untuk analisis.",
+    "Ukuran sampel 200 responden dianggap cukup untuk analisis statistik yang dipakai. Penulis menyatakan sampel itu memiliki 'statistical power' yang memadai.",
+    "Keberagaman responden (Amerika Utara, Timur Tengah, Asia; berbagai tingkat pengalaman) dianggap membuat hasil dapat digeneralisasi ke profesi Petroleum Engineering secara luas.",
+    "Mann-Whitney U dipilih dengan asumsi data reservoir management effectiveness bersifat ordinal dan tidak berdistribusi normal, sehingga tidak perlu asumsi normalitas atau varians sama.",
+    "Missing values yang jumlahnya 'sedikit' dianggap aman dihapus dengan list-wise deletion tanpa mengubah hasil.",
+    "Penulis mengasumsikan awareness dan familiarity dapat memengaruhi persepsi efektivitas nanotechnology, sehingga kedua variabel dijadikan prediktor dalam ordinal logistic regression."
+  ],
+  "al": [
+    "Penulis mengakui mungkin ada faktor lain (teknis, operasional, ekonomi) yang tidak diukur dalam studi ini dan bisa lebih memengaruhi persepsi efektivitas.",
+    "Penulis menyebut penggunaan nanotechnology di industri masih tahap awal, sehingga responden pengguna mungkin belum merasakan peningkatan kinerja nyata. Aplikasi jangka pendek dinilai tidak cukup memberi data keberhasilan yang andal.",
+    "Penulis menyatakan perlu studi jangka panjang untuk menilai keberlanjutan aplikasi nanotechnology pada oil recovery dan reservoir management.",
+    "Studi ini hanya mengukur persepsi profesional, bukan kinerja teknis aktual. Penulis sendiri menyebut bukti field-scale masih langka.",
+    "Desain cross-sectional hanya menangkap pandangan pada satu titik waktu.",
+    "Bagian limitations khusus tidak tersedia dalam teks yang diberikan karena teks terpotong di tengah Discussion. Batasan lain yang diakui penulis tidak disebutkan."
+  ],
+  "th": [
+    "Tidak ada hasil yang signifikan, dan chi-square (df = 4) tidak menyebut jumlah responden per sel. Mungkinkah statistical power atau expected cell count terlalu rendah untuk mendeteksi hubungan, sehingga 'tidak ada hubungan' sebenarnya berarti 'tidak terdeteksi'?",
+    "Bagian Results memuat pertanyaan riset tentang kecelakaan di 'geothermal division' dan menyebut 'patients' pada Mann-Whitney U. Narasi box plot dan scatter plot juga kontradiktif dengan angka yang dilaporkan. Seberapa andal pelaporan analisisnya, dan perlukah data mentah serta kuesioner diverifikasi sebelum menarik kesimpulan?",
+    "Purposive sampling lewat email dengan 200 responden, tanpa response rate dan tanpa rincian definisi 'awareness', 'familiarity', serta 'implementation', membatasi transferabilitas. Apakah hasilnya mewakili praktisi di berbagai konteks perusahaan atau negara, dan apakah persepsi benar-benar merefleksikan efektivitas teknis nanotechnology?",
+    "Tabel 3 memberi p-value yang sama (0,330) untuk awareness dan familiarity, padahal koefisiennya berbeda (0,2 vs -0,5). Dengan metrik yang dilaporkan hanya log-likelihood, apakah model ordinal logistic regression sudah ditampilkan dan diuji secara memadai (misalnya proportional odds assumption, standard error, odds ratio)?"
+  ],
+  "gl": [
+    [
+      "Enhanced Oil Recovery (EOR)",
+      "Teknik pemulihan minyak tahap lanjut untuk mengambil minyak yang tersisa di reservoir setelah metode konvensional seperti water flooding."
+    ],
+    [
+      "Wettability alteration",
+      "Perubahan sifat kebasahan permukaan batuan reservoir oleh nanoparticle agar minyak lebih mudah terdesak dan mengalir."
+    ],
+    [
+      "Interfacial tension",
+      "Tegangan antarmuka antara minyak dan air; penurunannya meningkatkan mobilitas dan efisiensi pendesakan minyak."
+    ],
+    [
+      "Nanofluid",
+      "Fluida berisi suspensi nanoparticle (misalnya SiO2, Al2O3, TiO2) untuk meningkatkan mobilitas hidrokarbon di dalam reservoir."
+    ],
+    [
+      "Nanosensor",
+      "Sensor berskala nano yang dirancang memantau suhu, tekanan, dan komposisi fluida reservoir secara real-time."
+    ],
+    [
+      "Mann-Whitney U test",
+      "Uji non-parametrik untuk membandingkan dua kelompok independen pada variabel ordinal tanpa asumsi distribusi normal."
+    ],
+    [
+      "Ordinal logistic regression",
+      "Model regresi untuk variabel dependen berkategori berurutan (misalnya Strongly agree, Agree, Neutral) dengan satu atau beberapa prediktor."
+    ],
+    [
+      "Spearman rank correlation",
+      "Ukuran asosiasi berbasis peringkat yang menilai hubungan monotonik antara dua variabel ordinal."
+    ]
+  ],
+  "qz": [
+    {
+      "q": "Apa hasil uji chi-square antara awareness nanotechnology dan persepsi efektivitas oil recovery?",
+      "o": [
+        "Tidak signifikan (statistik 2,34; df = 4; p = 0,674)",
+        "Signifikan positif (p < 0,05)",
+        "Signifikan negatif (p < 0,01)"
+      ],
+      "c": 0,
+      "e": "Chi-square bernilai 2,34 dengan 4 derajat kebebasan dan p = 0,674 (> 0,05), sehingga tidak ada hubungan signifikan antara awareness dan persepsi efektivitas oil recovery.",
+      "quote": "degrees of freedom and a p-value of 0.674"
+    },
+    {
+      "q": "Bagaimana sampel responden dipilih dalam studi ini?",
+      "o": [
+        "Probability sampling acak dari 500 profesional",
+        "Purposive sampling terhadap 200 profesional industri petroleum",
+        "Sensus seluruh perusahaan migas di Timur Tengah"
+      ],
+      "c": 1,
+      "e": "Kuesioner dikirim lewat email ke purposive sample (non-probability) berjumlah 200 profesional di bidang engineering, riset, dan manajemen.",
+      "quote": "emailed to a purposive sample of 200 professionals in engineering, research, and management"
+    },
+    {
+      "q": "Apa kesimpulan analisis Spearman antara awareness dan persepsi efektivitas oil recovery (r = -0,063; p = 0,372)?",
+      "o": [
+        "Korelasi positif kuat dan signifikan",
+        "Korelasi negatif kuat dan signifikan",
+        "Hubungan lemah dan tidak signifikan"
+      ],
+      "c": 2,
+      "e": "Nilai r = -0,063 sangat dekat nol dan p = 0,372 > 0,05. Hubungannya lemah (sedikit negatif) dan tidak signifikan secara statistik.",
+      "quote": "weak and non-significant relationship between awareness and oil recovery effectiveness"
+    },
+    {
+      "q": "Hasil Mann-Whitney U (U = 5133,00; p = 0,647) menunjukkan apa tentang pengguna dan non-pengguna nanotechnology?",
+      "o": [
+        "Tidak ada perbedaan signifikan persepsi efektivitas reservoir management",
+        "Pengguna menilai efektivitas jauh lebih tinggi",
+        "Non-pengguna menilai efektivitas jauh lebih tinggi"
+      ],
+      "c": 0,
+      "e": "Nilai p = 0,647 (> 0,05) berarti kedua kelompok tidak berbeda signifikan dalam menilai efektivitas reservoir management, sehingga penerapan praktis tidak otomatis meningkatkan penilaian.",
+      "quote": "The results in Table 2 are U = 5133.00 and p = 0.647"
+    }
+  ],
+  "cite": "Zakir, H., Bukhari, S., Islam, M. M., Khan, S. A., & Khalil, M. N. (2024). Nanotechnology In Petroleum Engineering: Improving Oil Recovery and Reservoir Management. *Nanotechnology Perceptions*. https://doi.org/10.62441/nano-ntp.vi.5088",
+  "related_works": [
+    {
+      "title": "Nanotechnology and Nonmaterial Applications in Oil Industries in Recent Years: A Review",
+      "year": "2024",
+      "doi": "10.53293/jasn.2024.7320.1284",
+      "url": "https://doi.org/10.53293/jasn.2024.7320.1284"
+    },
+    {
+      "title": "Estudo da aplicação de nanotecnologia na indústria de petróleo",
+      "year": "2019",
+      "doi": "",
+      "url": "https://app.uff.br/riuff/handle/1/15154"
+    }
+  ],
+  "token_usage": {
+    "call1_input": 945,
+    "call1_output": 4111,
+    "call1_cache_create": 20014,
+    "call1_cache_read": 0,
+    "call1_thinking": 0,
+    "call2_input": 933,
+    "call2_output": 4779,
+    "call2_cache_create": 0,
+    "call2_cache_read": 20014,
+    "call2_thinking": 0,
+    "total_input": 1878,
+    "total_output": 8890,
+    "total_tokens": 10768,
+    "estimated_cost_usd": 0.22
+  }
+}

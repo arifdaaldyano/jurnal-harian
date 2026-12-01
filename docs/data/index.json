@@ -1,5 +1,23 @@
 [
   {
+    "id": "10.62441/nano-ntp.vi.5088",
+    "date": "2026-12-01",
+    "t": "Nanoteknologi dalam Teknik Perminyakan: Persepsi Praktisi terhadap Peningkatan Perolehan Minyak dan Manajemen Reservoir",
+    "t_original": "Nanotechnology In Petroleum Engineering: Improving Oil Recovery and Reservoir Management",
+    "a": "Hussan Zakir dkk.",
+    "y": 2024,
+    "v": "Nanotechnology Perceptions",
+    "lic": "CC-BY",
+    "lvl": "Menengah",
+    "min": 14,
+    "topic": "Migas & LNG",
+    "topic_id": "oil_gas_lng",
+    "doi": "10.62441/nano-ntp.vi.5088",
+    "url": "https://nano-ntp.com/index.php/nano/article/download/5088/4033",
+    "source_mode": "full_text",
+    "one": "Studi survei terhadap 200 profesional industri perminyakan ini menguji apakah awareness, familiarity, dan pengalaman memakai nanoteknologi memengaruhi penilaian mereka atas efektivitasnya dalam enhanced oil recovery (EOR) dan manajemen reservoir. Keempat uji statistik (chi-square, Mann-Whitney U, ordinal logistic regression, Spearman) tidak menemukan hubungan signifikan (semua p > 0,05). Implikasinya, edukasi saja tidak cukup; industri butuh bukti uji lapangan skala besar, penurunan biaya, dan kajian dampak lingkungan."
+  },
+  {
     "id": 1,
     "date": "2026-11-15",
     "file": "sample-1.json",
