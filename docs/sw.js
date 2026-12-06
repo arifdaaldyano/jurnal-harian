@@ -1,5 +1,5 @@
 // Service Worker untuk Jurnal Harian
-const CACHE_NAME = 'jurnal-harian-v1';
+const CACHE_NAME = 'jurnal-harian-v2';
 const ASSETS = [
   './',
   './index.html',

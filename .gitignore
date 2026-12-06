@@ -21,3 +21,4 @@ data/raw_response_*.txt
 data/preview_summary.json
 data/email_preview.html
 data/latest_paper.json
+/index.html
