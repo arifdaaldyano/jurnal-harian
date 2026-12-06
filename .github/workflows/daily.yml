@@ -1,16 +1,11 @@
 name: Daily Energy Journal Pipeline
 
 on:
-  # Trigger manual dari tab Actions di GitHub
   workflow_dispatch:
 
-  # Jadwal otomatis setiap hari pukul 06:00 WIB (23:00 UTC hari sebelumnya).
-  # CATATAN: Baris schedule di bawah ini sengaja dinonaktifkan (dikomentari)
-  # hingga Anda mengonfigurasi Secrets di pengaturan repositori GitHub.
-  # Untuk mengaktifkannya, hapus tanda '#' pada 2 baris di bawah:
-  # schedule:
-  #   - cron: "0 23 * * *"
-
+  schedule:
+    - cron: "0 23 * * *"
+    
 permissions:
   contents: write
 
