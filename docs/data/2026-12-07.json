@@ -1,0 +1,203 @@
+{
+  "id": "10.5194/wes-10-361-2025",
+  "date": "2026-12-07",
+  "t": "Pengamatan Pemulihan Wake Farm Angin pada Wind Farm yang Beroperasi: Profil Fluks Momentum dari Lidar dan Sonic Anemometer",
+  "t_original": "Observations of wind farm wake recovery at an operating wind farm",
+  "a": "Raghavendra Krishnamurthy dkk.",
+  "authors_full": [
+    "Raghavendra Krishnamurthy",
+    "Rob Newsom",
+    "Colleen Kaul",
+    "Stefano Letizia",
+    "Mikhail Pekour",
+    "Nicholas Hamilton",
+    "Duli Chand",
+    "Donna Flynn",
+    "Nicola Bodini",
+    "Patrick Moriarty"
+  ],
+  "y": 2025,
+  "v": "Wind energy science",
+  "lic": "CC-BY",
+  "lvl": "Lanjut",
+  "min": 14,
+  "topic": "Renewable",
+  "topic_id": "renewable",
+  "doi": "10.5194/wes-10-361-2025",
+  "url": "https://doi.org/10.5194/wes-10-361-2025",
+  "landing_page_url": "https://doi.org/10.5194/wes-10-361-2025",
+  "pdf_url": null,
+  "source_mode": "full_text",
+  "one": "Studi ini mengestimasi profil fluks momentum vertikal ⟨u'w'⟩ di hulu (upwind) dan hilir (downwind) King Plains wind farm, Oklahoma, memakai scanning Doppler lidar dan sonic anemometer selama sekitar 6 bulan. Dampak wind farm terdeteksi hampir selalu hingga puncak atmospheric boundary layer (ABL), sekitar 22 RD di hilir pada semua kondisi stabilitas. Pemulihan wake dipengaruhi tinggi low-level jet (LLJ) dan gelombang gravitasi, sehingga pemodelan wake perlu mencakup seluruh kedalaman ABL, bukan hanya rotor layer.",
+  "prob": "Wake farm angin dapat memanjang beberapa kilometer pada kondisi stabil, dan dalam simulasi mesoscale bahkan lebih dari 50 km. Pemulihan wake terutama bergantung pada entrainment fluks momentum vertikal dari ABL. Di US Great Plains, kondisi stabil sering memicu LLJ yang memengaruhi performa dan daya wind farm. Defisit kecepatan di jarak jauh sangat kecil sehingga sulit diukur, jadi profil angin dan turbulence intensity saja kurang representatif untuk menilai disipasi wake. Penulis menyatakan belum ada studi observasional yang sistematis dan signifikan secara statistik atas profil fluks momentum vertikal di sekitar wind farm operasional pada berbagai kondisi atmosfer. Selain itu, formulasi internal boundary layer (IBL) berbasis large-eddy simulation (LES) belum divalidasi dengan data lapangan nyata.",
+  "method": "Data berasal dari kampanye AWAKEN di dan sekitar King Plains wind farm dekat Enid, Oklahoma (turbin GE 2,8 MW, hub-height 89 m, RD 127 m). Site A2 (inflow, ~40 RD di hulu) dan site H (outflow, ~22 RD di hilir) masing-masing dilengkapi scanning Doppler lidar. Fluks momentum dari lidar dihitung dari selisih varians radial velocity pada azimuth upwind dan downwind terdekat terhadap arah angin rata-rata (metode Eberhard dkk. dan Mann dkk.), dengan rata-rata 30 menit. Sonic anemometer permukaan dipakai untuk melengkapi profil di dekat permukaan. Akurasi algoritma divalidasi terhadap sonic 60 m. Analisis dibatasi pada arah angin selatan (166°–190°) dan dikelompokkan menurut stabilitas (panjang Obukhov), LLJ, shear/veer, kedalaman ABL (ceilometer), dan gelombang gravitasi. Tinggi IBL diestimasi dari selisih profil fluks momentum hulu dan hilir, lalu dibandingkan dengan model semi-empiris berbasis LES.",
+  "steps": [
+    "Memproses data sonic anemometer (de-spiking, rotasi koordinat 2-axis, eddy-correlation, jendela 30 menit) dan menghitung fluks momentum lidar dari varians radial velocity pada scan conical (half-angle 30°) dan scan PPI delapan titik (el 60°).",
+    "Memvalidasi fluks lidar (75 m) terhadap sonic (60 m) pada 8 Okt 2020–14 Jan 2021 di ARM SGP Central Facility, termasuk pada kondisi sangat stabil (10 m < L < 150 m).",
+    "Mengumpulkan profil hulu (A2) dan hilir (H) pada 17 Mar–10 Sep 2023 dengan rutin scan 20 menit six-beam profiling dan 10 menit vertical stare (profil angin 100–3000 m), hanya untuk arah angin 166°–190°.",
+    "Mengklasifikasikan data menurut stabilitas (L), tinggi LLJ (definisi Song dkk. 2005; 127–250 m dan 250–500 m), shear exponent α dan veer β (fit power-law dan linear dalam rotor layer 90–153 m), kedalaman ABL dari ceilometer di A1, serta satu kasus gelombang gravitasi.",
+    "Menentukan δIBL sebagai ketinggian saat fluks momentum hulu dan hilir berbeda ≤1% di atas wind farm.",
+    "Membandingkan δIBL observasi dengan model Eq. 2 (Willingham dkk.; C1 = 0,28) yang diberi input nyata (kecepatan hub-height lidar, u* dan z0 dari sonic, kurva thrust turbin, jarak antarturbin) pada kondisi stabil dengan LLJ."
+  ],
+  "find": [
+    "Validasi lidar–sonic: slope 0,85 dan R² ~78% untuk angin selatan semua kondisi, turun ke R² ~63% pada kondisi sangat stabil. Penyebabnya antara lain separasi 15 m vertikal dan ~250 m horizontal, sampling temporal lidar yang rendah, dan range gate 30 m, sehingga fluks lidar cukup andal untuk analisis median namun lebih berisik saat stabil.",
+    "Median δIBL dari selisih fluks momentum ≈ 780 m AGL, sedangkan selisih profil kecepatan angin menunjukkan ~600 m. Metode fluks momentum lebih sensitif terhadap pengaruh wind farm, dan dampak terdeteksi hingga puncak ABL.",
+    "Defisit fluks momentum masih terdeteksi 22 RD di hilir pada semua kelas stabilitas (stabil, netral, tidak stabil), dengan deviasi terbesar saat stabil (>50% waktu kondisi stabil). Pada kondisi stabil, puncak fluks momentum di 22 RD hilir berada ~0,36 RD di atas wind farm, lebih tinggi daripada ekspektasi LES (tepi atas rotor).",
+    "Saat LLJ, semakin tinggi ZLLJ maka transfer momentum ke wake makin besar, defisit kecepatan di 22 RD lebih kecil, dan pemulihan wake lebih cepat. Pada 127 m < ZLLJ < 250 m, jet nose di hilir bergeser ke atas hingga berada di ketinggian kira-kira sama dengan δIBL.",
+    "Pada kasus shear tinggi (0,5 < α < 2), defisit kecepatan dan momentum lebih besar daripada shear rendah/negatif. Pada shear negatif, kecepatan angin tampak hampir pulih ke free-stream, tetapi defisit fluks momentum masih terlihat, sehingga kriteria 99% kecepatan free-stream bisa menyesatkan.",
+    "Pada kasus gelombang gravitasi 24 Juli 2023 (LLJ ~220 m, amplitudo peak-to-peak ~600 m), defisit fluks momentum lebih dari tiga kali median kasus LLJ. Fluks momentum di atas LLJ bernilai positif (momentum ditransfer ke atas), dan wind farm mengubah bentuk serta intensitas LLJ. Median δ ceilometer (~540 m) lebih rendah daripada ketinggian konvergensi fluks hulu–hilir (~760 m)."
+  ],
+  "impl": "Hasil ini memberikan bukti observasional jangka panjang yang langka untuk validasi LES, parameterisasi wake wind farm, dan model mesoscale. Pemodelan perlu beresolusi vertikal tinggi hingga kedalaman ABL, tidak hanya rotor layer. Ukuran pemulihan wake yang hanya berbasis kecepatan angin dapat meremehkan sisa gangguan turbulensi. Tinggi LLJ dan gelombang gravitasi terbukti memodulasi pemulihan wake, yang relevan untuk layout, jarak antar-farm, dan estimasi daya di wilayah ber-LLJ seperti Great Plains.",
+  "lim": "Analisis hanya memakai satu wind farm (King Plains), satu rentang arah angin (166°–190°), dan periode Maret–September 2023, sehingga generalisasi terbatas. Fluks lidar memiliki ketidakpastian lebih besar pada kondisi stabil, dengan R² turun ke ~63%. Rata-rata 6 detik per beam dapat meremehkan varians, dan pengukuran dimulai ~100 m AGL, sehingga LLJ di bawah 127 m tidak dianalisis. Pemisahan efek stabilitas, LLJ, shear, dan veer sulit karena saling tumpang tindih. Kasus gelombang gravitasi hanya satu event, dan kasus veer berada dekat cut-in speed turbin sehingga defisit tidak teramati. Penulis mengakui ketidakpastian misklasifikasi stabilitas dan peran updraft/downdraft, dan menyatakan analisis sensitivitas model IBL tidak ditampilkan. Hasil kuantitatif perbandingan model IBL (Eq. 2) dengan observasi tidak tersedia dalam teks yang diberikan karena teks terpotong; penulis hanya menyebut perbandingan ini sebagai awal validasi.",
+  "why": "Mahasiswa dapat belajar cara kerja remote sensing (Doppler lidar) untuk mengukur turbulensi dan fluks momentum, serta menafsirkan pengaruh stabilitas atmosfer, LLJ, shear, dan veer terhadap wake dan produksi daya. Konsep IBL dan entrainment momentum membantu dalam siting, layout, estimasi losses wake, dan kontrol wind farm (misalnya yaw dengan memperhatikan veer). Studi ini juga menunjukkan pentingnya validasi lapangan atas model LES dan parameterisasi sebelum dipakai dalam perencanaan proyek.",
+  "d": {
+    "src": "Kampanye AWAKEN (DOE): scanning Doppler lidar di site A2 dan H, sonic anemometer Gill, profiling lidar jarak pendek, stasiun meteorologi, ceilometer Vaisala CL-31 di site A1, serta data King Plains wind farm (GE 2,8 MW). Validasi memakai lidar dan sonic 60 m di ARM SGP Central Facility.",
+    "n": "Jumlah total sampel studi utama tidak disebutkan; sampel 30 menit pada validasi ditampilkan di Gambar 1 tetapi angkanya tidak tertera dalam teks.",
+    "per": "Validasi: 8 Okt 2020–14 Jan 2021. Studi utama: 17 Mar–10 Sep 2023, arah angin selatan 166°–190°, berbagai kondisi stabilitas, LLJ, shear, veer, dan satu event gelombang gravitasi (24 Juli 2023, 03:30–04:00 UTC).",
+    "inp": "Radial velocity lidar dan varians per beam, komponen angin sonic (20 Hz atau lebih), panjang Obukhov L, arah dan kecepatan angin hub-height, shear exponent α, veer β, tinggi LLJ (ZLLJ) dan kecepatan jet nose, tinggi ABL dari ceilometer, u* dan z0 hulu, kurva thrust turbin, jarak antarturbin (Sx 3,15 RD; Sy 14,57 RD).",
+    "out": "Profil fluks momentum streamwise ⟨u'w'⟩ hulu dan hilir, profil kecepatan angin, tinggi internal boundary layer (δIBL), ketinggian puncak entrainment, defisit momentum dan kecepatan di 22 RD.",
+    "av": "Data: tidak disebutkan, kode: tidak disebutkan"
+  },
+  "ass": [
+    "Stress tensor dihitung dari fluktuasi kecepatan 30 menit dan diasumsikan stasioner secara statistik selama jendela rata-rata tersebut (tanpa detrending).",
+    "Efek volume pengukuran (measurement volume) lidar tidak dipertimbangkan karena disebut berdampak minimal pada pengukuran streamwise momentum flux (Mann et al., 2010).",
+    "Hanya arah angin selatan (166°–190°) yang dianalisis agar dampak wake dari wind farm tetangga (Breckinridge dan Armadillo Flats) minimal dan efek minimal 3 baris turbin terukur.",
+    "Internal boundary layer height (δIBL) didefinisikan sebagai ketinggian ketika momentum flux upwind dan downwind berada dalam 1% satu sama lain di atas wind farm.",
+    "Pada kondisi low-level jet (LLJ), tinggi ZLLJ diasumsikan sebagai puncak atmospheric boundary layer (δ) karena turbulensi di atas ZLLJ dianggap dapat diabaikan.",
+    "Kategori stabilitas diklasifikasikan berdasarkan Obukhov length di dekat permukaan, dengan anggapan bahwa itu cukup merepresentasikan kondisi atmosfer pada ketinggian hub.",
+    "Parameter hub-height (kecepatan, shear exponent α, arah, veer β) diestimasi dengan power-law fit dan linear veer model pada rotor layer (90–153 m).",
+    "Persamaan model δIBL (Eq. 2) memakai growth constant C1 = 0,28 yang diestimasi dari large-eddy simulation (LES)."
+  ],
+  "al": [
+    "Lidar momentum flux memiliki koefisien determinasi ~78% (slope 0,85) terhadap sonic anemometer, turun menjadi ~63% pada kondisi sangat stabil, akibat pemisahan vertikal 15 m dan horizontal ~250 m, sampling temporal rendah, dan averaging spasial range-gate 30 m.",
+    "Averaging 6 detik per beam dapat menyebabkan underestimasi variansi yang teramati lidar.",
+    "Stabilitas permukaan belum tentu representatif untuk ketinggian lebih tinggi, terutama saat transisi matahari terbit/terbenam; ada kemungkinan misklasifikasi stabilitas.",
+    "Sulit memisahkan efek berbagai proses (LLJ, stabilitas, ABL, kecepatan angin hub) terhadap wake recovery; terdapat confounding antara stabilitas permukaan dan tinggi LLJ.",
+    "Pengukuran lidar mulai dari ~100 m AGL, sehingga hanya LLJ di atas rotor layer (>127 m) yang dievaluasi.",
+    "Pada kasus veer positif/negatif, kecepatan angin median dekat cut-in turbin GE 2.8 MW sehingga tidak teramati momentum flux deficit.",
+    "Jumlah kasus shear rendah/negatif lebih sedikit dibanding kasus shear tinggi.",
+    "Median ABL height dari ceilometer (~540 m) tidak akurat memprediksi tinggi ABL; algoritma berbasis gradien backscatter aerosol belum tentu menunjukkan puncak boundary layer.",
+    "Efek updraft/downdraft pada wake di kondisi tidak stabil tidak dapat dievaluasi dan memerlukan LES resolusi tinggi.",
+    "Analisis gravity wave berbasis satu kasus (24 Juli 2023), sehingga klimatologi dan dampaknya pada performa wind farm belum diketahui.",
+    "Validasi model δIBL dengan observasi hanya dilakukan secara awal (tidak mendetail); sensitivitas terhadap z0,hi dan C tidak ditampilkan.",
+    "Data hanya dari satu wind farm (King Plains), periode 17 Maret–10 September 2023."
+  ],
+  "th": [
+    "Validasi lidar vs sonic hanya dilakukan di ARM SGP Central Facility pada Oktober 2020–Januari 2021, sementara analisis utama memakai data Maret–September 2023 di site A2 dan H dengan konfigurasi scan berbeda (six-beam dan vertical stare). Seberapa valid mentransfer akurasi tersebut ke profil momentum flux hingga ~1 km, terutama saat kondisi stabil ketika R² turun menjadi ~63% dan tanpa kuantifikasi ketidakpastian pada profil median?",
+    "Klaim bahwa efek wake terdeteksi 'hampir selalu' sampai puncak ABL didasarkan pada selisih median momentum flux upwind (A2, ~40 RD) dan downwind (H, ~22 RD) yang terpisah secara spasial dan tidak sepenuhnya simultan. Bagaimana variabilitas mesoskala, heterogenitas permukaan, dan kontribusi wind farm tetangga dapat membuat selisih ini bukan murni efek King Plains, dan apakah ada uji signifikansi statistik?",
+    "Kesimpulan tentang tinggi LLJ (faster recovery pada ZLLJ lebih tinggi) dikaitkan dengan stabilitas, kecepatan angin hub, dan shear yang saling berkorelasi (Gambar 6). Apakah pengondisian satu variabel cukup untuk menarik kesimpulan kausal, dan apa yang akan terjadi bila dilakukan analisis multivariat atau pencocokan kasus (matched sampling)?",
+    "Temuan gravity wave berasal dari satu episode 30 menit. Seberapa kuat klaim 'enhancement of wake recovery' bila tidak ada kontrol terhadap LLJ, veer 0,0375°/m, atau pemisahan kontribusi gelombang dari variabilitas turbulen biasa, dan apa kasus pembanding yang diperlukan?",
+    "Definisi δIBL dengan ambang 1% antara dua median profil yang bising sangat sensitif terhadap ketidakpastian pengukuran. Bagaimana robustnya nilai ~780 m terhadap pilihan ambang dan noise, dan apakah perbedaannya dengan estimasi dari kecepatan angin (~600 m) merupakan perbedaan fisik atau artefak metode?"
+  ],
+  "gl": [
+    [
+      "Momentum flux (⟨u'w'⟩)",
+      "Transport vertikal momentum horizontal oleh turbulensi; dalam konteks wind farm menentukan seberapa cepat wake mendapat kembali energi dari atmosfer di atasnya."
+    ],
+    [
+      "Wake recovery",
+      "Proses kembalinya kecepatan angin di belakang turbin atau wind farm ke kecepatan free-stream."
+    ],
+    [
+      "Low-level jet (LLJ)",
+      "Maksimum kecepatan angin (nose) di lapisan rendah atmosfer (<2 km, >10 m/s) dengan penurunan kecepatan di atasnya, sering muncul pada kondisi stabil malam hari di Great Plains."
+    ],
+    [
+      "Internal boundary layer (IBL)",
+      "Lapisan yang tumbuh ke arah downwind setelah perubahan mendadak kekasaran permukaan (misalnya wind farm), tempat aliran beradaptasi dengan kondisi permukaan baru."
+    ],
+    [
+      "Obukhov length (L)",
+      "Skala panjang yang menentukan stabilitas atmosfer dari friction velocity dan heat flux; dipakai untuk mengklasifikasikan kondisi stabil, netral, dan tidak stabil."
+    ],
+    [
+      "Doppler lidar (conical scan)",
+      "Instrumen penginderaan jauh berbasis laser yang mengukur kecepatan radial; variansi radial dari beam upwind dan downwind dipakai untuk mengestimasi momentum flux."
+    ],
+    [
+      "Gravity wave",
+      "Osilasi atmosfer akibat gradien densitas yang dapat memodulasi angin dan transfer momentum, teramati di atas lapisan batas stabil."
+    ],
+    [
+      "Wind shear dan veer",
+      "Shear: perubahan kecepatan angin terhadap ketinggian (dicirikan eksponen α); veer: perubahan arah angin terhadap ketinggian (β, derajat per meter)."
+    ]
+  ],
+  "qz": [
+    {
+      "q": "Mengapa penulis menyarankan pengukuran momentum flux, bukan hanya kecepatan angin dan intensitas turbulensi, untuk menilai wake wind farm?",
+      "o": [
+        "Karena deficit kecepatan kecil pada jarak downwind besar sehingga sulit digunakan sebagai indikator disipasi wake",
+        "Karena lidar tidak dapat mengukur kecepatan angin di atas 100 m",
+        "Karena momentum flux hanya dipengaruhi oleh turbin dan bukan atmosfer"
+      ],
+      "c": 0,
+      "e": "Teks menyatakan bahwa menilai wake hanya dari estimasi angin dan turbulensi tidak memberi gambaran disipasi wake yang baik karena deficit kecil di jarak jauh, sehingga momentum deficit lebih informatif.",
+      "quote": "measuring velocity deficits at larger downwind distances can get very challenging, due to small deficits"
+    },
+    {
+      "q": "Bagaimana hubungan tinggi low-level jet (ZLLJ) dengan wake recovery menurut observasi di King Plains?",
+      "o": [
+        "ZLLJ lebih tinggi menyebabkan wake recovery lebih lambat",
+        "ZLLJ lebih tinggi dikaitkan dengan transfer momentum lebih besar dan wake recovery lebih cepat",
+        "ZLLJ tidak memiliki pengaruh terhadap momentum flux"
+      ],
+      "c": 1,
+      "e": "Penulis menyimpulkan bahwa ZLLJ lebih tinggi berkaitan dengan momentum transfer lebih besar dalam wake dan velocity deficit lebih rendah pada 22 RD downwind.",
+      "quote": "the wake recovery is faster when the LLJ height is higher"
+    },
+    {
+      "q": "Bagaimana δIBL diestimasi dari observasi pada paper ini?",
+      "o": [
+        "Dari kink pada profil kecepatan angin saja",
+        "Dari tinggi ceilometer berdasarkan gradien backscatter",
+        "Dari ketinggian ketika momentum flux upwind dan downwind berada dalam 1% satu sama lain"
+      ],
+      "c": 2,
+      "e": "Mengikuti Stevens (2016), δIBL ditentukan dari selisih profil momentum flux upwind dan downwind (ambang 1%), memberi ~780 m, sedangkan metode kecepatan angin menghasilkan ~600 m.",
+      "quote": "The internal boundary layer height (δIBL) is the height when the upwind and downwind momentum flux estimates are within 1%"
+    },
+    {
+      "q": "Apa temuan terkait tinggi ABL (δ) dari ceilometer dibandingkan ketinggian tempat momentum flux upwind dan downwind menyatu?",
+      "o": [
+        "Median δ ceilometer (~540 m) lebih rendah daripada ketinggian konvergensi momentum flux (~760 m)",
+        "Median δ ceilometer sama persis dengan ketinggian konvergensi momentum flux",
+        "Median δ ceilometer lebih tinggi daripada 1000 m"
+      ],
+      "c": 0,
+      "e": "Penulis menemukan bahwa median δ ceilometer di bawah ketinggian tempat momentum flux di A2 dan H hampir sama, sehingga ceilometer tidak akurat memprediksi tinggi ABL dalam konteks ini.",
+      "quote": "The median δ (~540 m) at A1 from the ceilometer is below the height"
+    }
+  ],
+  "cite": "Krishnamurthy, R., Newsom, R., Kaul, C., Letizia, S., Pekour, M., Hamilton, N., Chand, D., Flynn, D., Bodini, N., & Moriarty, P. (2025). Observations of wind farm wake recovery at an operating wind farm. *Wind energy science*. https://doi.org/10.5194/wes-10-361-2025",
+  "related_works": [
+    {
+      "title": "From turbine-scale to wind farm-scale wake recovery: Understanding the transition",
+      "year": "2026",
+      "doi": "10.1063/5.0285347",
+      "url": "https://doi.org/10.1063/5.0285347"
+    },
+    {
+      "title": "Effect of low-level jet height on wind farm performance",
+      "year": "2021",
+      "doi": "10.1063/5.0026232",
+      "url": "https://doi.org/10.1063/5.0026232"
+    }
+  ],
+  "token_usage": {
+    "call1_input": 945,
+    "call1_output": 5216,
+    "call1_cache_create": 25246,
+    "call1_cache_read": 0,
+    "call1_thinking": 0,
+    "call2_input": 933,
+    "call2_output": 4299,
+    "call2_cache_create": 0,
+    "call2_cache_read": 25246,
+    "call2_thinking": 0,
+    "total_input": 1878,
+    "total_output": 9515,
+    "total_tokens": 11393,
+    "estimated_cost_usd": 0.2506
+  }
+}

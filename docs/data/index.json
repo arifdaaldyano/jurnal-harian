@@ -1,5 +1,23 @@
 [
   {
+    "id": "10.5194/wes-10-361-2025",
+    "date": "2026-12-07",
+    "t": "Pengamatan Pemulihan Wake Farm Angin pada Wind Farm yang Beroperasi: Profil Fluks Momentum dari Lidar dan Sonic Anemometer",
+    "t_original": "Observations of wind farm wake recovery at an operating wind farm",
+    "a": "Raghavendra Krishnamurthy dkk.",
+    "y": 2025,
+    "v": "Wind energy science",
+    "lic": "CC-BY",
+    "lvl": "Lanjut",
+    "min": 14,
+    "topic": "Renewable",
+    "topic_id": "renewable",
+    "doi": "10.5194/wes-10-361-2025",
+    "url": "https://doi.org/10.5194/wes-10-361-2025",
+    "source_mode": "full_text",
+    "one": "Studi ini mengestimasi profil fluks momentum vertikal ⟨u'w'⟩ di hulu (upwind) dan hilir (downwind) King Plains wind farm, Oklahoma, memakai scanning Doppler lidar dan sonic anemometer selama sekitar 6 bulan. Dampak wind farm terdeteksi hampir selalu hingga puncak atmospheric boundary layer (ABL), sekitar 22 RD di hilir pada semua kondisi stabilitas. Pemulihan wake dipengaruhi tinggi low-level jet (LLJ) dan gelombang gravitasi, sehingga pemodelan wake perlu mencakup seluruh kedalaman ABL, bukan hanya rotor layer."
+  },
+  {
     "id": "10.62441/nano-ntp.vi.5088",
     "date": "2026-12-01",
     "t": "Nanoteknologi dalam Teknik Perminyakan: Persepsi Praktisi terhadap Peningkatan Perolehan Minyak dan Manajemen Reservoir",
