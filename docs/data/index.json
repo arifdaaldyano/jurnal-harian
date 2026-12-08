@@ -1,5 +1,23 @@
 [
   {
+    "id": "10.30574/gjeta.2022.12.2.0137",
+    "date": "2026-12-08",
+    "t": "Pengaruh Mono-Ethylene Glycol (MEG) terhadap Pembentukan Hidrat pada Pipa Bawah Laut Lapangan Gas Laut Dalam Nigeria",
+    "t_original": "Effects of ethylene glycol on hydrate formation in subsea pipelines",
+    "a": "Chinomso Don-Ugbaga & Ebigenibo Genuine Saturday",
+    "y": 2022,
+    "v": "Global Journal of Engineering and Technology Advances",
+    "lic": "CC-BY",
+    "lvl": "Menengah",
+    "min": 14,
+    "topic": "Migas & LNG",
+    "topic_id": "oil_gas_lng",
+    "doi": "10.30574/gjeta.2022.12.2.0137",
+    "url": "https://doi.org/10.30574/gjeta.2022.12.2.0137",
+    "source_mode": "full_text",
+    "one": "Studi ini mensimulasikan flowline bawah laut sepanjang 10 km dan riser 200 m pada lapangan gas laut dalam Nigeria dengan PIPESIM. Tujuannya menentukan diameter pipa dan konsentrasi MEG minimum agar aliran tetap bebas hidrat. Hasilnya, diameter dalam 0,29 m dan MEG 30 wt% menjaga suhu di atas 30 °C dan menekan pembentukan hidrat hingga sekitar 8,9 °C, sehingga pendekatan ini layak dipertimbangkan untuk lapangan serupa di Nigeria."
+  },
+  {
     "id": "10.5194/wes-10-361-2025",
     "date": "2026-12-07",
     "t": "Pengamatan Pemulihan Wake Farm Angin pada Wind Farm yang Beroperasi: Profil Fluks Momentum dari Lidar dan Sonic Anemometer",

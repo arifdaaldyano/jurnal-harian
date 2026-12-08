@@ -1,0 +1,186 @@
+{
+  "id": "10.30574/gjeta.2022.12.2.0137",
+  "date": "2026-12-08",
+  "t": "Pengaruh Mono-Ethylene Glycol (MEG) terhadap Pembentukan Hidrat pada Pipa Bawah Laut Lapangan Gas Laut Dalam Nigeria",
+  "t_original": "Effects of ethylene glycol on hydrate formation in subsea pipelines",
+  "a": "Chinomso Don-Ugbaga & Ebigenibo Genuine Saturday",
+  "authors_full": [
+    "Chinomso Don-Ugbaga",
+    "Ebigenibo Genuine Saturday"
+  ],
+  "y": 2022,
+  "v": "Global Journal of Engineering and Technology Advances",
+  "lic": "CC-BY",
+  "lvl": "Menengah",
+  "min": 14,
+  "topic": "Migas & LNG",
+  "topic_id": "oil_gas_lng",
+  "doi": "10.30574/gjeta.2022.12.2.0137",
+  "url": "https://doi.org/10.30574/gjeta.2022.12.2.0137",
+  "landing_page_url": "https://doi.org/10.30574/gjeta.2022.12.2.0137",
+  "pdf_url": "https://gjeta.com/sites/default/files/GJETA-2022-0137.pdf",
+  "source_mode": "full_text",
+  "one": "Studi ini mensimulasikan flowline bawah laut sepanjang 10 km dan riser 200 m pada lapangan gas laut dalam Nigeria dengan PIPESIM. Tujuannya menentukan diameter pipa dan konsentrasi MEG minimum agar aliran tetap bebas hidrat. Hasilnya, diameter dalam 0,29 m dan MEG 30 wt% menjaga suhu di atas 30 °C dan menekan pembentukan hidrat hingga sekitar 8,9 °C, sehingga pendekatan ini layak dipertimbangkan untuk lapangan serupa di Nigeria.",
+  "prob": "Hidrat gas dapat membentuk sumbatan (plug) di pipa gas alam yang berbahaya bagi keselamatan dan operasi, dan risikonya meningkat seiring produksi air formasi. Industri disebut menghabiskan lebih dari setengah miliar dolar per tahun untuk pencegahan, misalnya injeksi metanol. MEG makin dipilih karena penekanan hidratnya lebih baik, kehilangan fase gas lebih rendah, dan lebih ramah operasi serta lingkungan, dan dapat diregenerasi. Penulis menyatakan penggunaan MEG di lapangan laut dalam Nigeria belum dilaporkan. Masalah spesifiknya adalah menentukan ukuran flowline dan jumlah MEG minimum agar fluida tetap di atas suhu aman pada seluruh skenario laju produksi.",
+  "method": "Penelitian memakai simulator flow assurance multifase PIPESIM pada kasus lapangan gas \"tipikal\". Fluida mengalir melalui flowline 10 km ke riser 200 m menuju fasilitas topside. Tiga diameter dalam (0,24; 0,29; 0,34 m) dan tiga laju produksi (turndown, normal, maksimum) dievaluasi terhadap tekanan outlet minimum 11 bara. Kecepatan erosi diperiksa dengan API RP 14E (C = 100) dan syarat erosional velocity ratio (EVR) < 1. Suhu pembentukan hidrat (HFT) diestimasi dengan grafik Katz pada 25 bara melalui kriteria Σ(y/K) = 1. Overall heat transfer coefficient (OHTC) dihitung dari neraca panas. Sensitivitas MEG 0, 10, 20, dan 30 wt% diuji terhadap profil suhu flowline dan riser. Slug dievaluasi dengan korelasi panjang slug rata-rata dan severe slugging number.",
+  "steps": [
+    "Menetapkan data masukan: suhu operasi 50–55 °C, tekanan kepala sumur 25 bara, laju 1640/2460/3280 sm3/hari, tebal dinding 0,013 m, kekasaran 0,025 mm, konduktivitas termal 45 W/m·°C, suhu ambien 5 °C, dan hydrate appearance temperature (HAT) 26 °C.",
+    "Sizing flowline dan analisis profil tekanan terhadap jarak untuk tiga diameter dalam, dengan syarat tekanan pengiriman di atas 11 bara pada semua skenario.",
+    "Erosion screening dengan API RP 14E (Vm* = 1,22·C/√ρm, C = 100), dengan kriteria EVR maksimum < 1.",
+    "Estimasi HFT dengan grafik Katz (K-value C1, C2, C3, iC4, nC4 pada 25 bara) dan perhitungan OHTC (U) dari laju alir massa, kapasitas panas campuran, luas permukaan luar, serta suhu masuk, keluar, dan seabed.",
+    "Sensitivitas MEG 0, 10, 20, dan 30 wt%. MEG minimum adalah konsentrasi yang menjaga suhu outlet di atas 30 °C (HAT 26 °C ditambah safety margin 4 °C).",
+    "Prediksi slug: panjang slug dikalikan luas penampang menjadi volume slug, dibandingkan dengan kapasitas slug catcher 8,5 m3. Severe slugging number (Πss < 1) dan pola aliran dievaluasi."
+  ],
+  "find": [
+    "Diameter dalam 0,29 m dan 0,34 m memenuhi tekanan outlet minimum 11 bara. Diameter 0,24 m gagal pada laju maksimum 3280 sm3/hari karena tekanan outlet di bawah 11 bara, sehingga disisihkan.",
+    "Diameter 0,24 m memiliki kecenderungan erosi tertinggi, sedangkan 0,29 dan 0,34 m memiliki rasio jauh lebih kecil (nilai EVR numerik tidak disebutkan). Diameter 0,29 m direkomendasikan.",
+    "HFT dari grafik Katz pada 25 bara adalah 11,4 °C, dan HAT adalah 26 °C. Dengan safety margin 4 °C, suhu aman ditetapkan 30 °C. OHTC pada 30 °C adalah 0,81 W/m²·°C, sedangkan pada 11,4 °C sebesar 2,60079 W/m²·°C.",
+    "Tanpa MEG, suhu turun di bawah HAT. MEG 10 wt% menghasilkan suhu tiba di platform sekitar 26 °C, dan 20 wt% sekitar 28 °C, keduanya belum memenuhi 30 °C. MEG 30 wt% memenuhi kriteria sehingga dipilih sebagai konsentrasi minimum. Laju 1640 sm3/hari, yang paling rentan kehilangan suhu, juga terpenuhi.",
+    "Kurva pembentukan hidrat bergeser ke kiri seiring kenaikan MEG, sehingga zona bebas hidrat meluas. Pada 30 wt%, hidrat tertekan hingga sekitar 8,9 °C (48 °F).",
+    "Volume slug rata-rata 7,01 m3 (1640 sm3/hari) dan 7,82 m3 (3280 sm3/hari), di bawah kapasitas slug catcher 8,5 m3. Severe slugging number 0,19–0,29 (< 1), sehingga severe slugging tidak terjadi. Pola aliran intermittent di hulu dan stabil di hilir."
+  ],
+  "impl": "Hidrat adalah risiko utama flow assurance di sistem bawah laut laut dalam. Penentuan konsentrasi MEG minimum berbasis simulasi membantu menyeimbangkan keselamatan aliran dengan biaya injeksi dan regenerasi MEG. Studi ini juga memberi kerangka kerja terpadu yang mencakup diameter pipa, erosi, isolasi termal (OHTC), konsentrasi inhibitor, dan slugging, serta contoh aplikasi MEG untuk konteks laut dalam Nigeria.",
+  "lim": "Studi hanya memodelkan satu kasus lapangan gas \"tipikal\" dengan simulator PIPESIM. Validasi dengan data lapangan atau eksperimen tidak disebutkan. Asumsi undulasi nol membuat terrain-induced slugging tidak dapat diuji secara realistis. Cakupan dibatasi pada pengaruh MEG dan parameter fluida/aliran, tanpa analisis ekonomi, sistem regenerasi MEG, atau efek garam dan korosi. Terdapat inkonsistensi internal: HAT disebut 30 °C di satu bagian dan 26 °C di bagian lain (30 °C adalah HAT ditambah margin 4 °C). Abstrak mengaitkan 11,4 °C dengan MEG 30 wt%, padahal teks menyebut 11,4 °C sebagai HFT Katz dan 8,9 °C sebagai hasil supresi 30 wt%. Panjang slug dan severe slugging number pada 3280 sm3/hari berbeda antara Tabel 1 (116 m; 0,29) dan Tabel 2 (135 m; 0,24). Rekomendasi laju optimum 3280 sm3/hari kurang didukung uraian eksplisit, dan komposisi gas serta nilai EVR tidak diberikan.",
+  "why": "Mahasiswa teknik perminyakan, subsea, dan energi dapat memakai studi ini sebagai contoh alur kerja flow assurance: sizing pipa dengan batas tekanan, erosion screening API RP 14E, HFT lewat Katz, perhitungan OHTC, sensitivitas inhibitor, dan evaluasi slug catcher. Studi ini juga melatih kritis membaca hasil simulasi, termasuk mengenali inkonsistensi data, sebelum diterapkan pada desain flowline dan strategi injeksi MEG di lapangan.",
+  "d": {
+    "src": "Simulasi PIPESIM pada kasus lapangan gas laut dalam Nigeria \"tipikal\" (data desain yang diasumsikan); grafik Katz untuk HFT; korelasi literatur untuk slug. Data lapangan atau eksperimen tidak disebutkan.",
+    "n": "Tidak ada dataset empiris. Skenario simulasi: 3 diameter dalam, 3 laju produksi, dan 4 konsentrasi MEG (0, 10, 20, 30 wt%).",
+    "per": "Flowline horizontal 10.000 m, riser 200 m, undulasi nol, suhu kepala sumur 50–55 °C, tekanan 25 bara, tekanan outlet minimum 11 bara, suhu ambien 5 °C. Periode waktu simulasi tidak disebutkan.",
+    "inp": "Diameter dalam (0,24/0,29/0,34 m), laju alir (1640/2460/3280 sm3/hari), tebal dinding 0,013 m, kekasaran 0,025 mm, konduktivitas termal 45 W/m·°C, wt% MEG, fraksi mol uap hidrokarbon, kapasitas panas, liquid holdup, kecepatan superficial gas dan cairan, densitas campuran.",
+    "out": "Profil tekanan dan suhu, EVR, HFT, OHTC, suhu outlet, panjang dan volume slug, severe slugging number, serta konsentrasi MEG minimum.",
+    "av": "Data: tidak disebutkan, kode: tidak disebutkan"
+  },
+  "ass": [
+    "Rate of undulations (undulasi) pipa diasumsikan 0, sehingga terrain induced slugging dinyatakan tidak akan terjadi dan hanya muncul intermittent flow.",
+    "Tekanan wellhead 25 bara dipakai sebagai tekanan konstan dalam estimasi hydrate formation temperature (HFT) memakai Katz chart.",
+    "Hydrate appearance temperature (HAT) sebesar 26 °C ditambah safety margin 4 °C, sehingga temperatur minimum aman di outlet ditetapkan 30 °C.",
+    "Laju alir terendah (1640 sm3/day) diasumsikan sebagai kasus dengan kecenderungan kehilangan temperatur terbesar, sehingga MEG 30 wt% yang memenuhi kasus ini dianggap memenuhi laju alir lainnya.",
+    "Konstanta C = 100 digunakan dalam rumus erosional velocity API RP 14E.",
+    "Data pipa diasumsikan tetap: ketebalan dinding 0,013 m, roughness 0,025 mm, konduktivitas termal 45 W/m°C, suhu lingkungan 5 °C, panjang flowline 10 km dan riser 200 m."
+  ],
+  "al": [
+    "Cakupan studi hanya efek MEG dan parameter fluida/aliran dari satu gas field tipikal terhadap kondisi pembentukan hydrate, dengan PIPESIM sebagai satu-satunya alat simulasi.",
+    "Penggunaan MEG di lapangan laut dalam Nigeria disebut belum dilaporkan sehingga tidak ada data lapangan Nigeria untuk pembanding.",
+    "Pemilihan diameter hanya berlaku untuk pipa flowline dan tidak memengaruhi lapisan lain.",
+    "Keterbatasan lain yang diakui secara eksplisit (misalnya validasi eksperimental, ketidakpastian model, dan analisis ekonomi) tidak disebutkan."
+  ],
+  "th": [
+    "Angka hydrate tidak konsisten antar bagian. Abstrak menyebut hydrate terbentuk pada 11,4 °C 'pada MEG minimum 30 wt%' dan ditekan hingga 8,9 °C. Bagian 3.3 menyebut 11,4 °C sebagai hasil Katz chart tanpa MEG. Gambar 11 menyebut hydrate terbentuk sekitar 30 °C. HAT juga ditulis 26 °C di satu tempat dan 30 °C di tempat lain. Bagaimana pembaca bisa memastikan temperatur mana yang benar-benar menjadi acuan desain, dan bagaimana hal ini memengaruhi kesimpulan bahwa 30 wt% MEG cukup?",
+    "Bagian 3.3 menyatakan U yang lebih rendah menghasilkan penurunan temperatur lebih kecil, tetapi U = 2,60 W/m²°C (pada HFT) dan U = 0,81 W/m²°C (pada 30 °C) disajikan tanpa penjelasan jelas tentang cara perhitungannya. Apakah nilai U 0,81 benar-benar diturunkan dari persamaan (3) atau dipakai sebagai target desain, dan bagaimana ini diverifikasi terhadap isolasi pipa nyata? Spesifikasi isolasi dan profil temperatur seabed juga tidak dirinci.",
+    "Hasil slugging tidak konsisten. Tabel 1 melaporkan panjang slug 116 m dan severe slugging number 0,29 untuk 3280 sm3/day, sedangkan Tabel 2 melaporkan 135 m dan 0,24 untuk laju yang sama. Selain itu, kondisi severe slugging di metode ditulis 'Π_ss < 1', padahal kesimpulannya adalah severe slugging tidak terjadi karena Π_ss < 1. Seberapa kuat kesimpulan bahwa kapasitas slug catcher 8,5 m³ memadai jika selisih margin dengan volume slug 7,82 m³ cukup kecil dan angka input tidak konsisten?",
+    "Seluruh analisis memakai satu simulator (PIPESIM) dan korelasi empiris (Katz chart, korelasi slug length) tanpa validasi terhadap data lapangan atau eksperimen. Apakah hasil ini dapat dipindahkan ke lapangan Nigeria lain dengan komposisi gas, kadar air, dan kedalaman berbeda, mengingat komposisi gas dan water cut tidak disebutkan?",
+    "Rentang laju alir 1640–3280 sm3/day sangat kecil untuk lapangan gas laut dalam dan satuan itu juga ambigu (konversi ke 'sbb/day' juga muncul). Apakah studi ini sudah merepresentasikan skenario produksi riil, termasuk perubahan water cut sepanjang umur lapangan, padahal paper mengklaim MEG menjaga fluida selama 'lifetime of the field'?",
+    "Pemilihan MEG hanya diuji pada 0, 10, 20, dan 30 wt% tanpa kajian biaya, regenerasi MEG, atau perbandingan dengan inhibitor lain, padahal pendahuluan menyatakan regenerasi MEG paling ekonomis. Apakah kesimpulan 'minimum' 30 wt% sudah cukup tanpa interpolasi di antara 20 dan 30 wt%?"
+  ],
+  "gl": [
+    [
+      "Hydrate",
+      "Padatan mirip es dari air dan molekul gas yang terbentuk pada tekanan tinggi dan suhu rendah, dan dapat menyumbat pipa."
+    ],
+    [
+      "Mono-Ethylene Glycol (MEG)",
+      "Thermodynamic hydrate inhibitor yang menekan suhu pembentukan hydrate dan dapat diregenerasi untuk digunakan kembali."
+    ],
+    [
+      "Hydrate Formation Temperature (HFT)",
+      "Suhu pada tekanan tertentu ketika hydrate mulai terbentuk, dalam paper ini diperkirakan dengan Katz chart sebesar 11,4 °C."
+    ],
+    [
+      "Overall Heat Transfer Coefficient (OHTC)",
+      "Ukuran laju perpindahan panas total dari fluida dalam flowline ke lingkungan; U lebih rendah berarti penurunan temperatur lebih kecil."
+    ],
+    [
+      "Erosional Velocity Ratio (EVR)",
+      "Rasio kecepatan aliran terhadap kecepatan erosi maksimum (API RP 14E); harus kurang dari 1 agar tidak terjadi erosi."
+    ],
+    [
+      "Slug catcher",
+      "Fasilitas penampung gelombang cairan (slug) sebelum first stage separator; kapasitas dalam studi ini 8,5 m³."
+    ],
+    [
+      "Severe slugging",
+      "Fenomena slug besar yang tidak stabil di riser; dievaluasi dengan severe slugging number dan pola aliran."
+    ],
+    [
+      "Flow assurance",
+      "Disiplin teknik untuk menjamin aliran hidrokarbon tetap lancar dari reservoir ke fasilitas, termasuk pencegahan hydrate."
+    ]
+  ],
+  "qz": [
+    {
+      "q": "Berapa konsentrasi MEG minimum yang dipilih untuk menjaga fluida di atas suhu aman 30 °C pada lapangan gas tipikal dalam studi ini?",
+      "o": [
+        "30 wt%",
+        "20 wt%",
+        "10 wt%"
+      ],
+      "c": 0,
+      "e": "Pada 10 wt% dan 20 wt% suhu di topside hanya sekitar 26 °C dan 28 °C sehingga tidak memenuhi syarat 30 °C. Hanya 30 wt% yang memenuhi.",
+      "quote": "This is therefore chosen as the minimum volume of MEG"
+    },
+    {
+      "q": "Mengapa flowline berdiameter dalam 0,24 m dikeluarkan dari analisis berikutnya?",
+      "o": [
+        "Karena biayanya paling mahal",
+        "Karena tekanan outlet jatuh di bawah 11 bara pada laju alir maksimum",
+        "Karena tidak tersedia di pasaran"
+      ],
+      "c": 1,
+      "e": "Pada laju alir maksimum 3280 sm3/day, tekanan outlet flowline 0,24 m berada di bawah 11 bara. Pipa ini juga punya kecenderungan erosi tertinggi.",
+      "quote": "This implies that the 0.24m flowline will be discarded in the remaining analysis."
+    },
+    {
+      "q": "Kriteria apa yang digunakan untuk memastikan flowline tidak mengalami masalah erosi?",
+      "o": [
+        "Severe slugging number harus lebih dari 1",
+        "Hydrate formation temperature harus di atas 30 °C",
+        "Erosional velocity ratio (EVR) maksimum harus kurang dari 1"
+      ],
+      "c": 2,
+      "e": "Kecepatan erosi maksimum dihitung dengan formula API RP 14E, lalu EVR harus di bawah 1 agar aliran aman dari erosi.",
+      "quote": "the maximum erosional velocity ratio, EVR must be less than one (1)"
+    },
+    {
+      "q": "Mengapa kapasitas slug catcher 8,5 m³ dinyatakan memadai oleh penulis?",
+      "o": [
+        "Karena lebih besar daripada volume slug rata-rata pada laju alir minimum dan maksimum",
+        "Karena volume slug dihitung nol akibat tidak ada undulasi",
+        "Karena severe slugging number lebih dari satu"
+      ],
+      "c": 0,
+      "e": "Volume slug rata-rata (7,01 m³ pada 1640 sm3/day dan 7,82 m³ pada 3280 sm3/day) lebih kecil dari 8,5 m³. Severe slugging number juga kurang dari satu.",
+      "quote": "slug catcher of 8.5m3 is adequate since it is greater"
+    }
+  ],
+  "cite": "Don-Ugbaga, C. & Saturday, E. G. (2022). Effects of ethylene glycol on hydrate formation in subsea pipelines. *Global Journal of Engineering and Technology Advances*. https://doi.org/10.30574/gjeta.2022.12.2.0137",
+  "related_works": [
+    {
+      "title": "Underinhibited Hydrate Formation and Transport Investigated Using a Single-Pass Gas-Dominant Flowloop",
+      "year": "2014",
+      "doi": "10.1021/ef501609m",
+      "url": "https://doi.org/10.1021/ef501609m"
+    },
+    {
+      "title": "Ethylene glycol injection for hydrate formation prevention in deepwater gas pipelines",
+      "year": "2019",
+      "doi": "10.1051/matecconf/201926802003",
+      "url": "https://doi.org/10.1051/matecconf/201926802003"
+    }
+  ],
+  "token_usage": {
+    "call1_input": 945,
+    "call1_output": 4611,
+    "call1_cache_create": 10210,
+    "call1_cache_read": 0,
+    "call1_thinking": 0,
+    "call2_input": 933,
+    "call2_output": 4882,
+    "call2_cache_create": 0,
+    "call2_cache_read": 10210,
+    "call2_thinking": 0,
+    "total_input": 1878,
+    "total_output": 9493,
+    "total_tokens": 11371,
+    "estimated_cost_usd": 0.1894
+  }
+}
