@@ -1,0 +1,189 @@
+{
+  "id": "10.1016/j.apenergy.2023.120747",
+  "date": "2026-12-09",
+  "t": "Pemodelan, scale-up, dan penilaian tekno-ekonomi absorber rotating packed bed (RPB) untuk penangkapan CO2 dari pembangkit CCGT 250 MWe",
+  "t_original": "Modelling, scale-up and techno-economic assessment of rotating packed bed absorber for CO2 capture from a 250 MWe combined cycle gas turbine power plant",
+  "a": "Olajide S. Otitoju dkk.",
+  "authors_full": [
+    "Olajide S. Otitoju",
+    "Eni Oko",
+    "Meihong Wang"
+  ],
+  "y": 2023,
+  "v": "Applied Energy",
+  "lic": "CC-BY",
+  "lvl": "Lanjut",
+  "min": 14,
+  "topic": "Pembangkit & Termal",
+  "topic_id": "thermal_power",
+  "doi": "10.1016/j.apenergy.2023.120747",
+  "url": "https://doi.org/10.1016/j.apenergy.2023.120747",
+  "landing_page_url": "https://doi.org/10.1016/j.apenergy.2023.120747",
+  "pdf_url": null,
+  "source_mode": "full_text",
+  "one": "Studi ini membangun dan memvalidasi rate-based model absorber RPB berbasis monoethanolamine (MEA) pekat di Aspen Custom Modeller, lalu men-scale-up-nya dengan prosedur iteratif baru untuk flue gas pembangkit CCGT 250 MWe. Hasilnya, volume absorber turun 4–13 kali dibanding packed bed (PB), CAPEX turun 3–53%, dan biaya penangkapan CO2 menjadi $6,5–9/tCO2 (PB: $15–24/tCO2). Implikasinya, RPB berpotensi mengurangi ukuran dan biaya post-combustion capture (PCC) skala besar.",
+  "prob": "Post-combustion carbon capture (PCC) dengan chemical absorption dinilai sebagai teknologi paling matang untuk dekarbonisasi sektor energi dan mudah di-retrofit. Namun absorber dan stripper packed bed (PB) berukuran sangat besar, sehingga footprint, biaya, dan time constant proses menjadi besar dan respons sistem lambat. Strategi proses seperti vapour recompression, split-flow, intercooling, dan solvent baru belum menuntaskan masalah ini. Penyebabnya antara lain keterbatasan mass transfer dan sulitnya mengoperasikan PB dengan MEA pekat yang viskos. RPB memakai percepatan sentrifugal untuk meningkatkan luas antarmuka gas-cair dan laju mass transfer, serta dapat beroperasi dengan MEA >55 wt%. Pengurangan ukuran RPB sebelumnya hanya dilaporkan pada rig kecil (kapasitas flue gas ≤0,66 kg/s). Belum ada studi yang mengkuantifikasi ukuran dan biaya RPB skala besar, atau menilai ekonominya untuk CCGT 250 MWe.",
+  "method": "Dikembangkan steady-state rate-based model absorber RPB di Aspen Custom Modeller (ACM) dengan neraca massa dan energi satu dimensi arah radial, yang diselesaikan dengan diskretisasi 20 elemen (21 node) metode backward finite difference orde pertama. Model memakai teori dua film, enhancement factor pseudo-first-order dengan kinetika termolekular, dan korelasi hidrodinamika khusus RPB. Termodinamika memakai eNRTL yang parameternya diperbarui untuk MEA pekat, bersama model speciation Gabrielsen. Model divalidasi terhadap data pilot Jassim dkk. dengan MEA 55 dan 75 wt%. Model kemudian di-scale-up untuk menangkap 90% CO2 dari flue gas CCGT 250 MWe dengan prosedur iteratif yang diusulkan (berbasis Area of Transfer Unit/ATU dan Number of Transfer Unit/NTU). Setelah itu dilakukan penilaian teknis dan ekonomi, termasuk perbandingan dengan absorber PB.",
+  "steps": [
+    "Membangun model absorber RPB di ACM: neraca massa dan energi gas-cair, koefisien perpindahan panas (analogi Chilton-Colburn) dan massa (Chen untuk gas, Tung-Mah untuk cair), luas antarmuka (Billet-Schulte), liquid holdup (Burns dkk.), pressure drop (Llerena-Chavez dan Larachi), serta daya motor (Singh dkk.).",
+    "Menyusun properti termofisik: eNRTL dengan parameter MEA pekat, Henry's constant dari korelasi Ying dkk. (analogi N2O), dan properti fisik (densitas, viskositas, kapasitas panas, tegangan permukaan, difusivitas) dari Aspen Properties atau korelasi MEA pekat.",
+    "Validasi terhadap data Jassim dkk.: 4 Case × 4 Run (16 run) pada RPB berdiameter dalam 0,156 m, diameter luar 0,396 m, tinggi aksial 0,025 m, packing expamet, dengan membandingkan CO2 capture level dan rich loading.",
+    "Scale-up iteratif: menghitung laju solven lean (Persamaan 23, absorption capacity 0,18 molCO2/molMEA), inner radius dari kecepatan liquid jet 4,5 m/s, tinggi aksial dari kecepatan gas flooding (korelasi Jassim, operasi ~80% flooding), lalu outer radius secara iteratif dari ATU×NTU.",
+    "Penilaian teknis absorber skala besar: sensitivitas terhadap lean loading (0,16–0,30), rotor speed (200–1200 RPM), laju alir lean MEA (260–440 kg/s), dan konsumsi daya motor.",
+    "Penilaian ekonomi: perhitungan capital cost, operating cost, total annual cost, dan CO2 capture cost RPB dibandingkan PB. Rincian metode costing tidak tersedia dalam teks yang diberikan."
+  ],
+  "find": [
+    "Model tervalidasi baik: CO2 capture level dan rich loading terprediksi dalam ±6%. Galat maksimum capture level 5,94% (Case 3 Run 2, 77 wt% MEA, 600 RPM), sedangkan galat rich loading 0–3,46%.",
+    "Dimensi absorber RPB skala besar (flue gas 1.281.600 kg/h, CO2 4,923 mol%): untuk 55 wt% MEA ri = 1,48 m, ro = 4,86 m, Z = 1,26 m, lean flow 368,48 kg/s, L/G 1,04. Untuk 75 wt% MEA ri = 1,47 m, ro = 4,61 m, Z = 1,19 m, lean flow 277,44 kg/s, L/G 0,78. Rasio Z/ro = 0,26, jauh di bawah batas rekomendasi 0,85. (perlu dicek)",
+    "Volume reduction factor RPB terhadap PB: 4–11 kali pada 55 wt% MEA dan 5–13 kali pada 75 wt% MEA. Artinya footprint absorber dapat diperkecil jauh.",
+    "Lean loading: capture level turun saat lean loading naik, dan penurunannya lebih tajam pada 55 wt% MEA. Pada 55 wt% capture level <90% di bawah lean loading 0,22 dan pada lean loading di atas 0,27. MEA 75 wt% menyerap lebih banyak CO2 di semua lean loading. Lean loading 0,25 dipilih untuk analisis lanjutan.",
+    "Rotor speed: capture level naik tajam sampai 600 RPM lalu plateau mulai 800 RPM. Pada 55 wt% MEA luas antarmuka naik 6% (1361,4 → 1446,95 m²/m³) dari 400 ke 600 RPM, tetapi hanya 1,3%, 0,99%, dan 0,82% pada kenaikan ke 800, 1000, dan 1200 RPM. Operasi di atas 600 RPM kurang ekonomis karena daya rotasi naik. Daya motor juga lebih rendah pada 75 wt% MEA.",
+    "Ekonomi: CAPEX RPB lebih rendah 3–53% dibanding PB, dan biaya penangkapan CO2 $6,5–9/tCO2 versus $15–24/tCO2 untuk PB."
+  ],
+  "impl": "Studi ini adalah salah satu yang pertama mengkuantifikasi ukuran dan biaya RPB pada skala pembangkit komersial, bukan rig laboratorium. Studi ini juga memakai L/G dan lean loading yang realistis (L/G 0,73–1,24 kg/kg, bukan 16–30 seperti pada studi pilot). Prosedur scale-up iteratif memakai ATU/NTU dan menghitung Ktot pada kondisi skala besar, bukan meminjam Ktot dari rig pilot. Hasilnya menunjukkan bahwa RPB dengan MEA pekat dapat menurunkan hambatan terbesar komersialisasi PCC, yaitu ukuran dan biaya peralatan.",
+  "lim": "Model divalidasi hanya pada data pilot kecil (0,156–0,396 m) dengan kondisi lean loading rendah, sedangkan data RPB industri tidak tersedia, sehingga ekstrapolasi ke skala 250 MWe bersifat prediktif. Model bersifat steady-state, satu dimensi, berasumsi gas ideal, tanpa heat loss, dengan aliran hanya radial dan reaksi di liquid film. Absorption capacity 0,18 molCO2/molMEA dipilih secara konservatif, dan diameter maksimum 10 m ditetapkan karena batasan komponen bergerak. Sebagian metode dan angka ekonomi (komponen CAPEX/OPEX, asumsi biaya) serta hasil lengkap tidak tercantum dalam teks yang diberikan, yang terpotong pada Bagian 5.1.4. Stripper RPB tidak dibahas dalam teks ini.",
+  "why": "Mahasiswa teknik dan ekonomi energi dapat memakai studi ini sebagai contoh alur lengkap dari pemodelan rate-based, validasi, scale-up, hingga tekno-ekonomi PCC untuk pembangkit gas. Studi ini memperlihatkan trade-off antara konsentrasi solven, L/G, rotor speed (energi parasitik), ukuran peralatan, dan biaya per ton CO2. Hasilnya berguna untuk topik retrofit CCS, desain proses intensifikasi, dan analisis kelayakan ekonomi teknologi rendah karbon.",
+  "d": {
+    "src": "Data eksperimen pilot RPB absorber dari Jassim dkk. [6] untuk validasi; kondisi flue gas CCGT 250 MWe dari referensi [51]; properti fisik dan termodinamika dari Aspen Properties dan korelasi literatur; simulasi di Aspen Custom Modeller.",
+    "n": "16 run eksperimen validasi (4 Case × 4 Run); dua konsentrasi MEA (55 dan 75 wt%).",
+    "per": "Validasi: MEA 55 dan 75 wt%, lean flow 0,35 dan 0,66 kg/s, flue gas 2,87 kmol/h pada 283,15 K, rotor 600 atau 1000 RPM, tekanan 1,01325 bar. Skala besar: flue gas 313,15 K, 1,01325 bar, lean temperature 313,15 K, target capture 90%.",
+    "inp": "Laju alir flue gas dan komposisi (CO2 4,923%, H2O 8,503%, N2 86,574%), konsentrasi MEA, lean loading, lean flow dan L/G, lean temperature, rotor speed (RPM), dimensi RPB (ri, ro, Z), porositas dan luas permukaan packing.",
+    "out": "CO2 capture level, rich loading, dimensi RPB (ri, ro, Z), volume reduction factor, daya motor, CAPEX, OPEX, total annual cost, CO2 capture cost.",
+    "av": "Data: tidak disebutkan, kode: tidak disebutkan"
+  },
+  "ass": [
+    "Model RPB absorber bekerja pada kondisi steady-state, fase gas dianggap ideal gas, dan aliran fluida hanya terjadi pada arah radial dengan neraca massa dan energi diferensial satu dimensi.",
+    "Fase uap hanya terdiri dari CO2, H2O, N2 dan MEA. Hanya keempat komponen ini yang diperhitungkan dalam perpindahan massa gas-liquid. Tidak ada heat loss.",
+    "Semua reaksi dianggap terjadi di liquid film dan diwakili oleh enhancement factor, yang dihitung dengan rezim pseudo-first-order dan model kinetika termolekular.",
+    "Spesiasi fase liquid memakai model sederhana Gabrielsen et al. Model ini menganggap seluruh CO2 yang terserap bereaksi menjadi carbamate pada rentang loading 0,02–0,48 molCO2/molMEA, sehingga ion HCO3−, OH− dan CO3 2− diabaikan.",
+    "Pada prosedur scale-up, ye dianggap dapat diabaikan sehingga NTU = ln(y2/y1). RPB dirancang beroperasi pada sekitar 80% flooding dan dengan Ujet 4,5 m/s.",
+    "Kapasitas absorpsi 0,18 molCO2/molMEA dipakai sebagai nilai konservatif untuk menghitung laju alir lean solvent. Diameter maksimum RPB skala besar dibatasi 10 m karena keterbatasan bagian mekanis yang bergerak.",
+    "Parameter eNRTL bawaan Aspen (valid untuk 30 wt% MEA) diperbarui untuk konsentrasi MEA tinggi (55–75 wt%)."
+  ],
+  "al": [
+    "Studi RPB untuk CO2 capture sebelumnya terbatas pada skala pilot dengan kapasitas flue gas 0,66 kg/s atau kurang. Data RPB skala industri minim, sehingga desain skala besar bergantung pada korelasi.",
+    "Data batas diameter luar maksimum RPB skala besar tidak tersedia di literatur. Batas 10 m dipilih secara konservatif.",
+    "Model divalidasi dengan data pilot Jassim et al. (diameter luar 0,396 m). Error relatif maksimum untuk CO2 capture level adalah 5,94% (Case 3, Run 2), dan model cenderung over-predict capture level pada sebagian besar run.",
+    "Kondisi eksperimen pilot (lean loading 0,0355–0,10; L/G 16–30 kg/kg; lean temperature 20 °C) disebut tidak praktis secara ekonomi. Analisis teknis skala besar memakai kondisi yang berbeda.",
+    "Penulis menyebut efek percepatan sentrifugal dapat menaikkan CO2 uptake, sehingga kapasitas absorpsi 0,18 yang dipakai mungkin terlalu konservatif.",
+    "Perincian hasil analisis ekonomi (capital cost, operating cost, total annual cost) tidak tersedia dalam potongan teks yang diberikan. Hanya ringkasan di abstrak yang tersedia: CAPEX lebih rendah 3–53% dan biaya capture $6,5–9/tCO2 vs $15–24/tCO2 untuk PB."
+  ],
+  "th": [
+    "Model divalidasi pada rig dengan diameter luar 0,396 m dan tinggi aksial 0,025 m, lalu diekstrapolasi ke RPB dengan ro sekitar 4,6–4,9 m dan Z sekitar 1,2 m. Apakah korelasi interfacial area, mass transfer, liquid holdup dan pressure drop masih andal pada skala dan laju alir yang ribuan kali lebih besar, dan adakah validasi independen untuk skala besar?",
+    "Validasi memakai lean loading rendah (sekitar 0,035–0,10) dan L/G tinggi, sedangkan analisis skala besar memakai lean loading 0,16–0,30 dan L/G 0,78–1,04. Seberapa jauh akurasi model terjaga di rezim operasi yang berbeda ini, dan bagaimana ketidakpastiannya memengaruhi ukuran RPB dan klaim volume reduction factor 4–13 kali?",
+    "Perbandingan CAPEX dan biaya capture dengan PB bergantung pada asumsi desain PB pembanding dan korelasi biaya RPB (rotor, motor, drive). Apakah hasil sensitif terhadap diameter maksimum 10 m, reliabilitas komponen berputar, dan biaya perawatan, serta apakah dampak stripper dan energi regenerasi sudah tercakup?",
+    "Efek konsentrasi MEA 55–75 wt% (viskositas, korosi, degradasi, kebutuhan paduan khusus) tidak terlihat dibahas dalam potongan teks. Apakah penghematan biaya tetap berlaku bila biaya material tahan korosi dan penanganan solvent pekat diperhitungkan penuh?",
+    "Teks menyebut L/G turun 'sebesar 75%' dari 1,04 ke 0,78 kg/kg, padahal penurunan itu sekitar 25%, dan konsentrasi MEA disebut '55–70 wt%' di satu bagian dan 55–75 wt% di bagian lain. Apakah ketidakkonsistenan kecil ini memengaruhi kepercayaan pada angka-angka lain?"
+  ],
+  "gl": [
+    [
+      "Rotating Packed Bed (RPB)",
+      "Kontaktor gas-liquid dengan packing annular yang diputar sehingga percepatan sentrifugal jauh melebihi gravitasi dan mempercepat perpindahan massa, sehingga ukuran lebih kecil daripada packed bed."
+    ],
+    [
+      "Rate-based model",
+      "Model yang menghitung perpindahan massa dan panas berdasarkan laju (kinetika dan koefisien transfer), bukan asumsi kesetimbangan tahap."
+    ],
+    [
+      "Enhancement factor",
+      "Faktor yang menyatakan peningkatan laju perpindahan massa CO2 di liquid film akibat reaksi kimia dengan MEA."
+    ],
+    [
+      "Area of a Transfer Unit (ATU) dan NTU",
+      "ATU adalah luas penampang per satu unit transfer, dan NTU adalah jumlah unit transfer. Keduanya dipakai untuk menentukan jari-jari luar RPB."
+    ],
+    [
+      "Lean loading dan rich loading",
+      "Rasio mol CO2 per mol MEA pada solvent sebelum (lean) dan sesudah (rich) absorber. Selisihnya adalah kapasitas absorpsi."
+    ],
+    [
+      "Flooding",
+      "Kondisi ketika liquid terbawa gas sehingga kontak terganggu. RPB dirancang beroperasi sekitar 80% dari flooding."
+    ],
+    [
+      "L/G ratio",
+      "Rasio laju alir massa solvent (liquid) terhadap flue gas (kg/kg). Nilai rendah mengurangi energi regenerasi dan ukuran RPB."
+    ],
+    [
+      "Volume reduction factor",
+      "Perbandingan volume absorber packed bed terhadap RPB untuk tugas pemisahan yang sama."
+    ]
+  ],
+  "qz": [
+    {
+      "q": "Korelasi mana yang dipakai penulis untuk memprediksi gas film mass transfer coefficient pada model RPB?",
+      "o": [
+        "Onda et al.",
+        "Chen",
+        "Tung dan Mah"
+      ],
+      "c": 1,
+      "e": "Korelasi Chen dipilih karena memperhitungkan geometri packing, end effects dan percepatan sentrifugal. Onda dikembangkan untuk PB, sedangkan Tung dan Mah dipakai untuk liquid film.",
+      "quote": "The correlation of Chen [29] was developed based on the two-film theory"
+    },
+    {
+      "q": "Pada persentase flooding berapa RPB skala besar dirancang beroperasi dalam prosedur scale-up?",
+      "o": [
+        "Sekitar 80%",
+        "Sekitar 50%",
+        "Sekitar 100%"
+      ],
+      "c": 0,
+      "e": "Karena kemampuan flooding yang lebih tinggi, RPB dirancang pada sekitar 80% flooding untuk menentukan kecepatan gas operasi dan tinggi aksial.",
+      "quote": "RPBs can be designed to operate at about 80% flooding"
+    },
+    {
+      "q": "Berapa laju alir lean solvent yang dihitung untuk 90% CO2 capture dengan 75 wt% MEA?",
+      "o": [
+        "368,48 kg/s",
+        "300 kg/s",
+        "277,44 kg/s"
+      ],
+      "c": 2,
+      "e": "Saat konsentrasi MEA naik dari 55 ke 75 wt%, laju alir lean solvent turun dari 368,48 ke 277,44 kg/s.",
+      "quote": "lean solvent flow rate reduced from 368.48 kg/s to 277.44 kg/s"
+    },
+    {
+      "q": "Mengapa penulis menilai operasi RPB di atas 600 RPM kurang ekonomis?",
+      "o": [
+        "Capture level turun tajam di atas 600 RPM",
+        "Capture level hampir tidak naik sementara energi rotasi bertambah",
+        "Terjadi flooding total di atas 600 RPM"
+      ],
+      "c": 1,
+      "e": "Capture level melandai sejak sekitar 800 RPM karena penambahan interfacial area kecil, sementara konsumsi energi rotasi terus naik.",
+      "quote": "less economical to operate the RPB absorber at rotor speed above 600 RPM"
+    }
+  ],
+  "cite": "Otitoju, O. S., Oko, E., & Wang, M. (2023). Modelling, scale-up and techno-economic assessment of rotating packed bed absorber for CO2 capture from a 250 MWe combined cycle gas turbine power plant. *Applied Energy*. https://doi.org/10.1016/j.apenergy.2023.120747",
+  "related_works": [
+    {
+      "title": "Configuration screening of combined stationary/rotating packed beds using MDEA/PZ mixture from a techno-economic perspective for enhanced CO2 capture",
+      "year": "2026",
+      "doi": "10.1016/j.seppur.2026.138171",
+      "url": "https://doi.org/10.1016/j.seppur.2026.138171"
+    },
+    {
+      "title": "Comparison of rotating packed bed and packed bed absorber in pilot plant and model simulation for CO 2 capture",
+      "year": "2016",
+      "doi": "10.1016/j.jtice.2016.08.046",
+      "url": "https://doi.org/10.1016/j.jtice.2016.08.046"
+    }
+  ],
+  "token_usage": {
+    "call1_input": 945,
+    "call1_output": 5076,
+    "call1_cache_create": 25427,
+    "call1_cache_read": 0,
+    "call1_thinking": 0,
+    "call2_input": 933,
+    "call2_output": 4571,
+    "call2_cache_create": 0,
+    "call2_cache_read": 25427,
+    "call2_thinking": 0,
+    "total_input": 1878,
+    "total_output": 9647,
+    "total_tokens": 11525,
+    "estimated_cost_usd": 0.2533
+  }
+}
