@@ -1,5 +1,23 @@
 [
   {
+    "id": "10.1016/j.enconman.2024.118445",
+    "date": "2026-12-11",
+    "t": "Kelayakan Tekno-Ekonomi Integrasi Sistem Penyimpanan Energi Hibrida Baterai–Hidrogen pada Gedung Akademik",
+    "t_original": "Techno-economic feasibility of integrating hybrid battery-hydrogen energy storage system into an academic building",
+    "a": "Aminhossein Jahanbin dkk.",
+    "y": 2024,
+    "v": "Energy Conversion and Management",
+    "lic": "CC-BY",
+    "lvl": "Menengah",
+    "min": 14,
+    "topic": "Tekno-Ekonomi",
+    "topic_id": "techno_economics",
+    "doi": "10.1016/j.enconman.2024.118445",
+    "url": "https://doi.org/10.1016/j.enconman.2024.118445",
+    "source_mode": "full_text",
+    "one": "Studi ini membandingkan enam skenario pasokan listrik untuk fasilitas uji BeTOP di Toronto: jaringan listrik (grid), PV saja, serta PV yang dipadukan dengan penyimpanan hidrogen gas bertekanan (GHS), metal hydride (MHS), dan/atau baterai (BESS). Simulasi dinamis TRNSYS yang dikopel dengan kode Fortran MHS, dilanjutkan optimasi multi-kriteria berbasis RSM, menunjukkan bahwa penyimpanan hidrogen menaikkan renewable factor hingga 22,6% (GHS) dan 14,4% (MHS) dibanding PV saja. Penambahan baterai menaikkannya lagi hingga 30,4% dan 20,3%, tetapi menurunkan produksi hidrogen, dan LCOE hasil optimasi (0,376–0,789 $/kWh) tetap lebih tinggi daripada PV saja (0,340 $/kWh)."
+  },
+  {
     "id": "10.1016/j.apenergy.2023.120747",
     "date": "2026-12-09",
     "t": "Pemodelan, scale-up, dan penilaian tekno-ekonomi absorber rotating packed bed (RPB) untuk penangkapan CO2 dari pembangkit CCGT 250 MWe",

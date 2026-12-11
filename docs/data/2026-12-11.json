@@ -1,0 +1,188 @@
+{
+  "id": "10.1016/j.enconman.2024.118445",
+  "date": "2026-12-11",
+  "t": "Kelayakan Tekno-Ekonomi Integrasi Sistem Penyimpanan Energi Hibrida Baterai–Hidrogen pada Gedung Akademik",
+  "t_original": "Techno-economic feasibility of integrating hybrid battery-hydrogen energy storage system into an academic building",
+  "a": "Aminhossein Jahanbin dkk.",
+  "authors_full": [
+    "Aminhossein Jahanbin",
+    "Leila Abdolmaleki",
+    "Umberto Berardi"
+  ],
+  "y": 2024,
+  "v": "Energy Conversion and Management",
+  "lic": "CC-BY",
+  "lvl": "Menengah",
+  "min": 14,
+  "topic": "Tekno-Ekonomi",
+  "topic_id": "techno_economics",
+  "doi": "10.1016/j.enconman.2024.118445",
+  "url": "https://doi.org/10.1016/j.enconman.2024.118445",
+  "landing_page_url": "https://doi.org/10.1016/j.enconman.2024.118445",
+  "pdf_url": null,
+  "source_mode": "full_text",
+  "one": "Studi ini membandingkan enam skenario pasokan listrik untuk fasilitas uji BeTOP di Toronto: jaringan listrik (grid), PV saja, serta PV yang dipadukan dengan penyimpanan hidrogen gas bertekanan (GHS), metal hydride (MHS), dan/atau baterai (BESS). Simulasi dinamis TRNSYS yang dikopel dengan kode Fortran MHS, dilanjutkan optimasi multi-kriteria berbasis RSM, menunjukkan bahwa penyimpanan hidrogen menaikkan renewable factor hingga 22,6% (GHS) dan 14,4% (MHS) dibanding PV saja. Penambahan baterai menaikkannya lagi hingga 30,4% dan 20,3%, tetapi menurunkan produksi hidrogen, dan LCOE hasil optimasi (0,376–0,789 $/kWh) tetap lebih tinggi daripada PV saja (0,340 $/kWh).",
+  "prob": "Sektor bangunan menyumbang porsi besar permintaan energi, dan sekitar 85% energi masih berasal dari bahan bakar fosil. Transisi menuju net-zero 2050 menuntut penetrasi energi terbarukan (RES) yang lebih besar, tetapi sifat intermiten RES membuat penyimpanan energi menjadi tantangan utama. Hidrogen hijau menjanjikan sebagai penyimpan jangka panjang, namun biaya investasi dan kebutuhan manajemennya tinggi; biaya hidrogen hijau disebut sekitar tiga kali hidrogen abu-abu. GHS punya kendala kapasitas volumetrik dan keselamatan bejana bertekanan tinggi. MHS lebih aman dan padat, tetapi lebih mahal dan perpindahan panas di dalam bed-nya buruk. Kajian literatur menunjukkan perilaku dinamis MHS dalam sistem hibrida berbasis RES serta analisis tekno-ekonominya masih jarang dikaji, terutama untuk bangunan skala kecil.",
+  "method": "Beban gedung BeTOP (sel uji satu lantai, ±43 m², Toronto) disimulasikan per jam dengan OpenStudio-EnergyPlus berdasarkan karakteristik selubung dan data operasi terpantau, lalu divalidasi dengan pengukuran eksperimen. Kinerja tiap skenario disimulasikan selama 8760 jam di TRNSYS: PV (Type 103a), elektroliser alkalin (Type 160a), fuel cell alkalin (Type 173a), tangki gas terkompresi (Type 164, persamaan van der Waals), baterai (Type 47), dan controller (Type 105). Tangki MHS berbahan MgH2 dimodelkan dengan kode Fortran terpisah yang mencakup kesetimbangan massa dan energi, kinetika adsorpsi/desorpsi, tekanan kesetimbangan, dan pertukaran panas air. Metrik yang dihitung adalah renewable factor (REF), life cycle cost (LCC), levelized cost of electricity (LCOE), dan emisi CO2. Optimasi menggunakan design of experiments, response surface method (RSM) dengan central composite design (CCD), di platform Design-Expert, untuk meminimalkan LCOE dan emisi CO2.",
+  "steps": [
+    "Memodelkan gedung BeTOP di OpenStudio-EnergyPlus dan menghitung beban listrik per jam (pemanasan, pendinginan, beban lain), lalu memvalidasinya dengan pengukuran suhu ruang selama satu minggu di bulan Juli.",
+    "Mendefinisikan enam skenario: S-0 (grid), S-1 (PV tanpa ESS), S-2 (PV+GHS), S-3 (PV+MHS), S-4 (PV+BESS+GHS), S-5 (PV+BESS+MHS).",
+    "Membangun model dinamis TRNSYS 8760 jam dengan data cuaca Type 15.6, ditambah kode Fortran untuk MHS (MgH2). Batas SOC penyimpanan hidrogen ditetapkan 10–90%.",
+    "Menghitung metrik tekno-ekonomi-lingkungan: Egrid, REF, LCC (umur 20 tahun, inflasi 3%, discount rate 5%), LCOE, dan emisi CO2 (faktor emisi 126 gCO2/kWh).",
+    "Menjalankan desain awal (preliminary design) lalu DOE berbasis CCD dengan enam variabel desain (jumlah panel PV, daya elektroliser, daya fuel cell, ukuran GHS, ukuran MHS, kapasitas BESS).",
+    "Membangun response surface (model orde kedua), menemukan kombinasi optimum tiap skenario, dan memverifikasinya dengan simulasi dinamis."
+  ],
+  "find": [
+    "Validasi model beban: beban listrik tahunan BeTOP sebesar 7.527 kWh (pemanasan 51,2%, beban lain 36,8%, pendinginan 12%). Simulasi suhu ruang menyimpang dari pengukuran dengan RMSD 0,28 °C dan selisih maksimum sedikit di bawah 4%, sehingga beban simulasi layak dipakai untuk analisis lanjutan.",
+    "Desain awal (18 panel PV, elektroliser 4,0 kW, fuel cell 5,0 kW, GHS 0,4 m³, MHS 0,02 m³, BESS 12 kWh) menghasilkan 8,55 MWh/tahun listrik PV dengan puncak 6,77 kW di Juni. PV saja menutup 12,4% beban di musim dingin dan 71,4% di musim panas, sehingga penyimpanan musiman diperlukan.",
+    "Penambahan penyimpanan hidrogen ke PV saja menaikkan REF tahunan 22,6% (GHS, S-2) dan 14,4% (MHS, S-3). Baterai menambah lagi 7,8% dan 5,9%, sehingga total 30,4% (S-4) dan 20,3% (S-5). S-4 memberi cakupan RES tertinggi: REF sedikit di atas 60% dan lima bulan berturut-turut tanpa listrik grid.",
+    "Mitigasi CO2 terbesar ada pada S-4, yaitu 0,56 ton/tahun dibanding skenario grid. PV saja hanya sekitar 0,29 ton/tahun, atau lebih dari 190% lebih rendah daripada S-4.",
+    "Baterai menurunkan produksi hidrogen karena menyerap sebagian kelebihan listrik PV. Pada Mei–Juni produksi hidrogen sekitar 1,5 kali lebih tinggi tanpa BESS. Total tahunan yang dilaporkan adalah 698,7 dan 392,4 m³ untuk sistem dengan dan tanpa BESS; urutannya ambigu dalam teks, tetapi konteks menunjukkan sistem tanpa BESS yang lebih tinggi.",
+    "Secara ekonomi, S-1 (PV saja) memiliki LCOE terendah, 0,340 $/kWh, meski REF-nya terendah. Setelah optimasi multi-kriteria, LCOE skenario hibrida berkisar 0,376–0,789 $/kWh dan emisi CO2 6,57–9,75 ton, dengan perbaikan hingga 46,2% (LCOE) dan 11,3% (CO2) dibanding desain awal."
+  ],
+  "impl": "Hasilnya menunjukkan trade-off nyata antara tingkat kemandirian energi terbarukan dan biaya. Hidrogen dan baterai menaikkan REF serta menurunkan emisi, tetapi LCOE-nya lebih tinggi daripada PV saja. Studi ini juga mengisi celah literatur dengan memodelkan MHS secara dinamis dalam sistem hibrida dan membandingkannya langsung dengan GHS dan BESS pada satu bangunan nyata. Kerangka optimasi RSM-CCD menghemat jumlah simulasi untuk menentukan ukuran komponen (sizing) yang seimbang antara biaya dan emisi, sehingga berguna sebagai referensi desain mikrogrid bangunan skala kecil.",
+  "lim": "Teks yang tersedia terpotong sebelum bagian lanjut hasil, sehingga detail optimasi per skenario (nilai variabel optimum, tabel LCOE dan REF tiap skenario) selain angka abstrak dan bagian awal hasil tidak dapat dirinci. Validasi eksperimen hanya mencakup suhu ruang rata-rata selama satu minggu di Juli, bukan kinerja subsistem hidrogen, yang divalidasi hanya melalui model. Studi dilakukan untuk satu lokasi (Toronto) dan satu bangunan kecil dengan beban 7.527 kWh/tahun. Asumsi ekonomi bersifat tetap: harga grid 0,129 $/kWh, faktor emisi 126 gCO2/kWh, dan biaya MHS 5.980 $/kW. Analisis sensitivitas terhadap parameter tersebut tidak disebutkan dalam teks yang tersedia. Ketersediaan data dan kode juga tidak disebutkan.",
+  "why": "Studi ini memberi contoh lengkap alur kerja tekno-ekonomi untuk mikrogrid. Alurnya meliputi pemodelan beban bangunan, simulasi dinamis sistem PV–elektroliser–tangki–fuel cell, perhitungan REF, LCC, dan LCOE, hingga optimasi multi-objektif berbasis RSM. Mahasiswa dapat belajar menentukan sizing komponen, membaca trade-off antara biaya dan dekarbonisasi, serta memahami mengapa hidrogen hijau dan baterai belum selalu kompetitif secara ekonomi. Persamaan yang disajikan (PV, elektroliser, fuel cell, van der Waals, kinetika MgH2, PWF, LCOE) juga dapat dijadikan dasar untuk membuat model sendiri.",
+  "d": {
+    "src": "Simulasi TRNSYS (dengan kode Fortran MHS) dan OpenStudio-EnergyPlus; data cuaca Toronto (Type 15.6); data pemantauan operasi BeTOP selama dua tahun; pengukuran eksperimen suhu ruang, suhu luar, dan radiasi surya di BeTOP; parameter biaya dari literatur.",
+    "n": "Simulasi 8760 jam per skenario untuk 6 skenario (S-0 sampai S-5); jumlah kasus DOE/CCD tidak disebutkan; pengukuran validasi selama satu minggu.",
+    "per": "Simulasi satu tahun penuh dengan umur sistem 20 tahun (BESS 10 tahun), inflasi 3%, discount rate 5%. Validasi eksperimen pada satu minggu di Juli. Lokasi Toronto, Kanada (43,65°N, 79,38°W), ASHRAE zona 6.",
+    "inp": "Enam variabel desain: jumlah panel PV (8–20), daya elektroliser (2,5–7,0 kW), daya fuel cell (3,0–7,5 kW), ukuran GHS (0,1–3,0 m³), ukuran MHS (0,02–0,125 m³), kapasitas BESS (5–20 kWh); ditambah data cuaca, beban gedung, parameter komponen, dan parameter biaya.",
+    "out": "LCOE ($/kWh), emisi CO2 (ton), renewable factor (REF), kebutuhan energi grid (Egrid), produksi hidrogen (m³), LCC, dan RMSD suhu ruang simulasi terhadap pengukuran.",
+    "av": "Data: tidak disebutkan, kode: tidak disebutkan"
+  },
+  "ass": [
+    "Umur sistem 20 tahun, inflation rate 3%, dan discount rate 5% untuk analisis ekonomi.",
+    "Biaya maintenance tahunan sistem hybrid diasumsikan 5% dari biaya awal, dan resale income 15% dari biaya awal.",
+    "Emission factor listrik grid sebesar 126 gCO2/kWh, berdasarkan carbon intensity pembangkitan listrik Kanada (2022).",
+    "Harga listrik grid 0,129 $/kWh dan umur BESS 10 tahun.",
+    "Tangki gaseous hydrogen dijaga konstan pada 20 °C, dengan tekanan maksimum 250 bar dan batas SOC penyimpanan H2 antara 10% dan 90%.",
+    "Elektrolisis menggunakan alkaline electrolyzer, dan fuel cell yang dipakai adalah alkaline fuel cell.",
+    "Material metal hydride yang dipilih adalah MgH2, dengan desain tangki dan metode heat exchange yang diadaptasi dari Kumar dkk.",
+    "Kondisi operasi BeTOP lab (setpoint 20 °C untuk pemanasan dan 24 °C untuk pendinginan, ±0,5 °C) diasumsikan berdasarkan data pemantauan rata-rata tahunan. Ventilasi aktif saat tingkat okupansi di atas 0,5.",
+    "Kapasitas baterai dimodelkan dengan charging efficiency 95%, regulator efficiency 85%, dan inverter efficiency 98%."
+  ],
+  "al": [
+    "Teks yang diberikan terpotong (berhenti di bagian Results, sekitar Fig. 8). Bagian limitations, conclusion, dan future work tidak tersedia, sehingga batasan eksplisit dari penulis tidak disebutkan.",
+    "Dalam teks tersedia, penulis hanya menegaskan trade-off bahwa penambahan BESS meningkatkan renewable factor tetapi menurunkan produksi hidrogen melalui elektrolisis.",
+    "Validasi model beban gedung hanya menggunakan pengukuran selama satu minggu di bulan Juli. Penulis tidak membahas keterbatasannya secara eksplisit."
+  ],
+  "th": [
+    "Menurut saya, validasi model beban hanya dilakukan untuk satu minggu musim panas dan hanya terhadap suhu ruangan rata-rata (RMSD 0,28 °C). Apakah itu cukup untuk meyakinkan akurasi beban pemanasan, yang menyumbang sekitar 51,2% beban tahunan di musim dingin Toronto?",
+    "Skenario PV tanpa storage (S-1) punya LCOE terendah (0,340 $/kWh), sedangkan skenario hybrid optimum berkisar 0,376–0,789 $/kWh. Sejauh mana kenaikan renewable factor sebesar 14–30% sepadan dengan kenaikan biaya, terutama karena kapasitas yang diteliti sangat kecil (beban 7.527 kWh/tahun)?",
+    "Emission factor grid Kanada yang rendah (126 gCO2/kWh) membuat pengurangan CO2 yang bisa dicapai sangat kecil (sekitar 0,56 ton/tahun pada S-4). Apakah kesimpulan dan ranking skenario akan sama jika diterapkan di wilayah dengan grid berintensitas karbon tinggi atau dengan harga listrik yang berbeda?",
+    "Optimisasi menggunakan RSM dengan CCD untuk enam design variable pada model second-order. Seberapa baik model kuadratik menangkap interaksi nonlinier dan perilaku dinamis sistem hybrid (misalnya kinetika metal hydride dan strategi kontrol), dan apakah metode global seperti genetic algorithm akan memberi hasil berbeda?",
+    "Biaya tangki MHS diasumsikan dalam $/kW (5.980 $/kW), sedangkan GHS dalam $/m³. Apakah perbandingan ekonomi kedua teknologi penyimpanan adil, dan seberapa sensitif hasil terhadap ketidakpastian biaya elektrolyzer, fuel cell, dan baterai?"
+  ],
+  "gl": [
+    [
+      "Renewable Energy Factor (REF)",
+      "Rasio beban (plus energi operasi sistem hybrid) yang dipenuhi sumber terbarukan, dihitung sebagai 1 dikurangi energi dari grid terhadap total kebutuhan."
+    ],
+    [
+      "Levelized Cost of Electricity (LCOE)",
+      "Biaya rata-rata per kWh listrik yang dihasilkan sistem selama masa pakainya, dengan memperhitungkan seluruh biaya dan degradation."
+    ],
+    [
+      "Metal Hydride Storage (MHS)",
+      "Penyimpanan hidrogen solid-state dalam material logam (di sini MgH2) yang menyerap dan melepaskan H2 secara reversibel dengan pelepasan atau kebutuhan panas."
+    ],
+    [
+      "Gaseous Hydrogen Storage (GHS)",
+      "Penyimpanan hidrogen terkompresi bertekanan tinggi dalam tangki, di studi ini hingga maksimum 250 bar."
+    ],
+    [
+      "Response Surface Method (RSM) / Central Composite Design (CCD)",
+      "Metode statistik untuk memodelkan hubungan faktor desain dan respons dengan sedikit simulasi. CCD menambahkan factorial points, center points, dan axial points untuk memperkirakan kelengkungan."
+    ],
+    [
+      "State of Charge (SOC)",
+      "Tingkat pengisian penyimpanan energi. Dalam studi ini batas SOC tangki hidrogen adalah 10% (bawah) dan 90% (atas)."
+    ],
+    [
+      "Present Worth Factor (PWF)",
+      "Faktor yang mengonversi biaya operasi tahunan menjadi nilai sekarang dengan memperhitungkan inflation rate, discount rate, dan umur sistem."
+    ],
+    [
+      "TRNSYS",
+      "Perangkat lunak simulasi dinamis sistem energi yang dipakai penulis (dengan kode Fortran untuk MHS) untuk simulasi 8760 jam."
+    ]
+  ],
+  "qz": [
+    {
+      "q": "Berapa peningkatan annual renewable factor ketika gaseous hydrogen storage ditambahkan ke skenario PV saja (S2)?",
+      "o": [
+        "14,4%",
+        "22,6%",
+        "30,4%"
+      ],
+      "c": 1,
+      "e": "Integrasi hydrogen storage ke skenario PV-alone meningkatkan REF sebesar 22,6% (GHS, S2) dan 14,4% (MHS, S3).",
+      "quote": "enhances the annual REF by 22.6 % and 14.4 %, respectively"
+    },
+    {
+      "q": "Bagaimana efek penambahan BESS pada hybrid system terhadap produksi hidrogen melalui elektrolisis?",
+      "o": [
+        "Menurunkannya, karena baterai menyimpan sebagian kelebihan listrik PV",
+        "Meningkatkannya secara signifikan",
+        "Tidak berpengaruh"
+      ],
+      "c": 0,
+      "e": "BESS menyimpan sebagian listrik berlebih dari PV, sehingga produksi hidrogen turun walaupun REF naik.",
+      "quote": "simulation results indicate that it reduces the level of hydrogen production via electrolysis"
+    },
+    {
+      "q": "Skenario mana yang memiliki LCOE terendah pada preliminary design, dan berapa nilainya?",
+      "o": [
+        "S4 (PV + BESS + GHS), 0,376 $/kWh",
+        "S0 (grid), 0,129 $/kWh",
+        "S1 (PV tanpa ESS), 0,340 $/kWh"
+      ],
+      "c": 2,
+      "e": "S1 punya Eren dan REF terendah, tetapi LCOE terendah, yaitu 0,340 $/kWh.",
+      "quote": "it has the lowest value of LCOE, namely 0.340 $/kWh"
+    },
+    {
+      "q": "Metode optimisasi apa yang dipakai penulis untuk menentukan ukuran optimal komponen hybrid system?",
+      "o": [
+        "Genetic algorithm murni",
+        "Response surface method (RSM) dengan central composite design",
+        "Linear programming"
+      ],
+      "c": 1,
+      "e": "Penulis memakai DOE dan RSM dengan CCD, diimplementasikan di platform Design-Expert, untuk mengurangi jumlah simulasi yang diperlukan.",
+      "quote": "the response surface method (RSM) is employed"
+    }
+  ],
+  "cite": "Jahanbin, A., Abdolmaleki, L., & Berardi, U. (2024). Techno-economic feasibility of integrating hybrid battery-hydrogen energy storage system into an academic building. *Energy Conversion and Management*. https://doi.org/10.1016/j.enconman.2024.118445",
+  "related_works": [
+    {
+      "title": "Dynamic energy flexibility and economic viability of solid-state hydrogen as a hybrid energy storage strategy for buildings",
+      "year": "2026",
+      "doi": "10.1016/j.est.2026.120950",
+      "url": "https://doi.org/10.1016/j.est.2026.120950"
+    },
+    {
+      "title": "Towards standalone commercial buildings in the Mediterranean climate using a hybrid metal hydride and battery energy storage system",
+      "year": "2024",
+      "doi": "10.1016/j.jobe.2024.110567",
+      "url": "https://doi.org/10.1016/j.jobe.2024.110567"
+    }
+  ],
+  "token_usage": {
+    "call1_input": 945,
+    "call1_output": 5375,
+    "call1_cache_create": 23612,
+    "call1_cache_read": 0,
+    "call1_thinking": 0,
+    "call2_input": 933,
+    "call2_output": 4681,
+    "call2_cache_create": 0,
+    "call2_cache_read": 23612,
+    "call2_thinking": 0,
+    "total_input": 1878,
+    "total_output": 10056,
+    "total_tokens": 11934,
+    "estimated_cost_usd": 0.2521
+  }
+}
