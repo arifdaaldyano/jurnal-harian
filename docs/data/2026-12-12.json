@@ -1,0 +1,188 @@
+{
+  "id": "10.30574/wjarr.2024.22.2.1506",
+  "date": "2026-12-12",
+  "t": "Analisis Flow Assurance pada Tahap FEED untuk Flowline dan Riser Bawah Laut: Studi Kasus Tieback Panjang di Teluk Guinea",
+  "t_original": "Flow assurance analysis in Front End Engineering Design (FEED) of Subsea Flowline and Riser",
+  "a": "Ipalibo Senibo George dkk.",
+  "authors_full": [
+    "Ipalibo Senibo George",
+    "Charles U. Orji",
+    "Ibiba Emmanuel Douglas"
+  ],
+  "y": 2024,
+  "v": "World Journal of Advanced Research and Reviews",
+  "lic": "CC-BY",
+  "lvl": "Menengah",
+  "min": 14,
+  "topic": "Offshore",
+  "topic_id": "offshore",
+  "doi": "10.30574/wjarr.2024.22.2.1506",
+  "url": "https://doi.org/10.30574/wjarr.2024.22.2.1506",
+  "landing_page_url": "http://dx.doi.org/10.30574/wjarr.2024.22.2.1506",
+  "pdf_url": "https://wjarr.com/sites/default/files/WJARR-2024-1506.pdf",
+  "source_mode": "full_text",
+  "one": "Studi ini memakai simulator steady-state PIPESIM untuk menganalisis flow assurance pada tieback bawah laut sepanjang sekitar 9,656 km yang mengalirkan gas kondensat dari manifold ke platform di Teluk Guinea. Hasilnya, diameter dalam 10,02 in dipilih sebagai ukuran paling ekonomis, risiko hidrat teridentifikasi pada kondisi turndown, dan severe slugging tidak menjadi masalah dalam batas desain. Implikasinya, simulasi pada tahap FEED dapat menentukan ukuran pipa serta kebutuhan mitigasi (ketebalan insulasi, injeksi metanol) sebelum biaya desain terkunci.",
+  "prob": "Menipisnya cadangan minyak yang mudah dijangkau mendorong industri E&P ke perairan dalam dan lingkungan ekstrem. Pada kondisi itu, sistem produksi bawah laut (SPS) harus mengalirkan fluida multifasa (minyak, gas, air) dalam jarak jauh. Perubahan tekanan, suhu, dan profil produksi yang cepat dapat memicu pembentukan wax, scale, dan hidrat, sehingga produksi turun dan downtime menjadi mahal. Selain itu, ada dilema antara CAPEX untuk solusi flow assurance yang kokoh dan OPEX operasional. Masalah spesifik studi ini adalah menentukan diameter flowline dan riser yang optimal, yang seragam di seluruh skenario dan memenuhi tekanan tiba minimal 400 psia serta batas erosional velocity, sekaligus mengevaluasi risiko hidrat dan slugging pada tahap FEED.",
+  "method": "Studi kasus mensimulasikan rencana pengembangan lapangan (FDP) gas kondensat baru. Empat sumur dikumpulkan oleh manifold bawah laut, lalu dialirkan lewat tieback horizontal dan riser fleksibel menuju platform yang sudah ada. Model PIPESIM dibangun dari sumber (manifold) ke sink (platform) memakai geometri flowline-riser, data termal insulasi, dan boundary condition. Sifat fluida dihitung dengan Multi-flash memakai equation of state Peng-Robinson untuk memperoleh phase envelope. Analisis sensitivitas dilakukan terhadap diameter dan laju alir, lalu dilanjutkan dengan prediksi hidrat dan indikator severe slugging.",
+  "steps": [
+    "Mengumpulkan data masukan: komposisi fluida (Tabel 1), laju produksi desain 14.000 STB/hari (minimum 8.000, maksimum 16.000), geometri flowline-riser, data termal dan insulasi, serta profil suhu lingkungan Teluk Guinea.",
+    "Menghitung PVT dengan Multi-flash PIPESIM (EOS Peng-Robinson) untuk membuat phase envelope, termasuk dew line, water line, dan hydrate line.",
+    "Membangun model base case source-sink: manifold sebagai source (1.500 psia, 176 °F, 14.000 STB/d liquid) dan platform sebagai sink. Tekanan dan suhu di sink dihitung dengan algoritma pressure traverse.",
+    "Menjalankan analisis sensitivitas diameter dalam 7,981; 10,02; dan 12 in terhadap tekanan outlet pada berbagai laju alir, lalu terhadap maximum erosional velocity ratio.",
+    "Memprediksi hidrat pada kasus turndown 8.000 STB/hari melalui profil tekanan-suhu (sub-cooling 0 °F), kemudian memvalidasinya dengan menumpangkan profil P/T pada phase envelope.",
+    "Menghitung severe slugging indicator pada 8.000, 14.000, dan 16.000 STB/hari, dengan kriteria severe slugging bila indikator ≤ 1."
+  ],
+  "find": [
+    "Ukuran 7,981 in gagal: tekanan outlet sekitar 1.080 psia hanya tercapai pada 8.000 STB/hari, dan batas 400 psia tidak terjaga di atas laju stabil 12.000 STB/hari. Angka ini di bawah kasus dasar (14.000) maupun maksimum (16.000).",
+    "Ukuran 10,02 in dan 12 in sama-sama memberi tekanan tiba di atas 400 psia. Karena pipa lebih besar lebih mahal, 10,02 in dipilih sebagai opsi paling ekonomis.",
+    "Analisis maximum erosional velocity ratio menunjukkan ID 7,981 in kembali berkinerja buruk dibanding 10,02 dan 12 in, sehingga memperkuat pemilihan 10,02 in (nilai numerik rasio tidak disebutkan).",
+    "Pada kasus turndown 8.000 STB/hari dengan sub-cooling 0 °F, tieback memasuki zona pembentukan hidrat pada jarak sekitar 14.256 ft pada tekanan sekitar 1.460 psia. Profil P/T memotong hydrate line pada phase envelope, sehingga risiko hidrat tinggi saat tekanan reservoir dan laju alir menurun. (perlu dicek)",
+    "Karena itu, insulasi setebal 0,25 in yang dispesifikasikan dinilai tidak optimal untuk semua kondisi operasi, dan ketebalan optimum perlu ditentukan.",
+    "Severe slugging indicator bernilai 1,223 (8.000 STB/d), 1,493 (14.000), dan 1,586 (16.000). Semuanya di atas 1, sehingga severe slugging bukan kekhawatiran utama, dengan margin terkecil pada turndown."
+  ],
+  "impl": "Keputusan FEED sangat memengaruhi efektivitas biaya proyek, sedangkan perubahan desain setelah tahap ini mahal. Studi ini menunjukkan bahwa model steady-state yang relatif sederhana sudah cukup untuk menyaring ukuran pipa, mengidentifikasi skenario kritis (turndown untuk hidrat), dan mengecualikan masalah yang kurang relevan (severe slugging). Hasilnya memberi dasar kuantitatif untuk menyeimbangkan CAPEX pipa dan insulasi dengan OPEX inhibitor kimia. Studi ini juga menunjukkan perlunya mengevaluasi kasus turndown, bukan hanya laju desain.",
+  "lim": "Seabed diasumsikan datar sehingga bathymetri nyata diabaikan, dan flowline pada base case tidak dikubur (burial depth 0 in). Analisis memakai simulator steady-state, sedangkan fenomena transien (shut-in, start-up, ramp-up, hydrate kinetics) memerlukan simulasi seperti OLGA dan tidak dilakukan. Model indikator slugging tidak dapat memprediksi panjang dan laju produksi slug. Wax dan scale disebut di latar belakang tetapi tidak dianalisis. Kuantifikasi injeksi metanol, ketebalan insulasi optimum, dan slug catcher hanya disebut sebagai pengembangan lanjutan. Dua variasi model untuk teknik mitigasi dijelaskan di metode, tetapi hasilnya tidak disajikan. Klaim material selection di abstrak tidak didukung pembahasan material yang rinci. Validasi terhadap data lapangan nyata tidak disebutkan.",
+  "why": "Paper ini memberi contoh alur kerja FEED yang bisa ditiru: menyiapkan boundary condition, menghitung phase envelope, melakukan sensitivity analysis diameter, lalu memeriksa kriteria tekanan tiba, erosional velocity, hidrat, dan slugging. Mahasiswa teknik perminyakan, kelautan, atau ekonomi energi dapat melihat langsung bagaimana trade-off CAPEX-OPEX diterjemahkan menjadi keputusan teknis, misalnya memilih 10,02 in dibanding 12 in. Studi ini juga mengajarkan bahwa kasus turndown dapat menjadi skenario terburuk untuk hidrat, hal yang relevan dalam praktik proyek deepwater, termasuk di Afrika Barat.",
+  "d": {
+    "src": "Data masukan studi kasus lapangan gas kondensat hipotetis/anonim ('Field X') di Teluk Guinea (komposisi fluida, FDP, geometri, data termal), disimulasikan dengan PIPESIM (Multi-flash, EOS Peng-Robinson). Data pelatihan diperoleh lewat Centre of Excellence in Marine & Offshore Engineering, Rivers State University.",
+    "n": "Tidak ada dataset statistik. Satu model tieback dengan 4 sumur, 3 ukuran pipa, 3 laju alir (8.000/14.000/16.000 STB/hari), dan flowline 31.680 ft (≈9,656 km).",
+    "per": "Simulasi steady-state pada kedalaman 1.600 ft, riser menuju platform 60 ft di atas MSL, seabed datar, tanpa burial. Skenario turndown 8.000 STB/hari dipakai untuk analisis hidrat.",
+    "inp": "Komposisi fluida (C1–C7+, H2O, CO2; metanol sebagai fluida injeksi), tekanan source 1.500 psia, suhu 176 °F, laju alir, ID dan wall thickness pipa, kekasaran (0,0018 in flowline; 0,00186 in riser), konduktivitas pipa 45 W/m.K, konduktivitas insulasi 0,2595 W/m.K, OD 11,25 in, konduktivitas tanah 1,84937 W/m.K, profil suhu lingkungan.",
+    "out": "Tekanan tiba di platform (batas ≥ 400 psia), maximum erosional velocity ratio, phase envelope dan profil P/T terhadap hydrate line, lokasi dan tekanan awal zona hidrat, severe slugging indicator.",
+    "av": "Data: tidak disebutkan, kode: tidak disebutkan"
+  },
+  "ass": [
+    "Dasar laut dianggap datar (flat seabed) sehingga bathymetry atau ketidakrataan dasar laut diabaikan, dan flowline sepanjang 9,656 km dimodelkan horizontal pada kedalaman 1600 ft.",
+    "Ukuran flowline dan riser harus seragam untuk semua skenario (misalnya ID 7,981 in untuk flowline berarti riser juga 7,981 in), dan batas erosional velocity tidak boleh terlampaui.",
+    "Pada base case, flowline tidak dikubur sama sekali (burial depth 0 in).",
+    "Hydrate akibat efek Joule-Thomson di hilir choke tidak dianalisis karena desain tidak memiliki choke.",
+    "Skenario turndown 8.000 STB/day dianggap mewakili fase umur reservoir ketika tekanan reservoir dan laju alir sama-sama menurun, sehingga dipakai sebagai kasus terburuk untuk prediksi hydrate.",
+    "Model PVT menggunakan equation of state Peng-Robinson sebagai model EOS yang di-tune untuk menghitung nilai K dan phase envelope.",
+    "Pilihan ukuran pipa yang optimal ditentukan dengan asumsi bahwa diameter lebih besar berarti CAPEX lebih tinggi, sehingga ukuran terkecil yang memenuhi syarat teknis dipilih."
+  ],
+  "al": [
+    "Spesifikasi operator tentang ukuran seragam flowline dan riser tidak memperhitungkan bahwa flowline biasanya mengalami pressure drop akibat gesekan yang lebih tinggi daripada riser.",
+    "Model severe slugging indicator hanya dapat menentukan onset severe slugging, tetapi tidak dapat memprediksi panjang slug maupun kecepatan produksi slug.",
+    "PIPESIM adalah simulator steady-state; situasi seperti shut-in, start-up, ramp-up, terrain-induced slugging, slug-tracking, dan hydrate kinetics memerlukan simulasi transient yang lebih rinci (misalnya OLGA).",
+    "Ketebalan insulasi 0,25 in yang dispesifikasikan tidak optimal untuk semua kondisi operasi, dan ketebalan optimum belum ditentukan.",
+    "Desain saat ini masih dapat dioptimalkan lebih lanjut, misalnya dengan mengkuantifikasi injeksi methanol untuk kontrol hydrate dan menambahkan slug catcher yang sesuai (fit-for-purpose)."
+  ],
+  "th": [
+    "Analisis hydrate hanya dilakukan pada kasus turndown 8.000 STB/day dan dengan sub-cooling 0 °F. Apakah pendekatan ini cukup, dan bagaimana hasilnya bila dibandingkan dengan base case 14.000 STB/day atau dengan margin sub-cooling yang lebih konservatif?",
+    "Dasar laut diasumsikan datar dan riser hanya dimodelkan secara sederhana. Seberapa besar asumsi ini dapat meremehkan risiko terrain-induced slugging dan memengaruhi nilai severe slugging indicator (1,223 hingga 1,586) pada kondisi nyata Gulf of Guinea?",
+    "Paper menggunakan simulator steady-state, tetapi mengakui bahwa shut-in, start-up, dan hydrate kinetics memerlukan simulasi transient. Apakah kesimpulan tentang kelayakan desain tetap kuat tanpa validasi transient, terutama untuk risiko hydrate saat shut-in?",
+    "Pemilihan ukuran 10,02 in didasarkan pada asumsi bahwa ukuran lebih besar selalu lebih mahal, tanpa analisis biaya kuantitatif. Apakah kesimpulan techno-economic tersebut dapat dipertanggungjawabkan tanpa perbandingan CAPEX/OPEX yang eksplisit?",
+    "Paper tidak menyajikan validasi model terhadap data lapangan atau pembanding lain, dan hanya satu kasus (Field X) yang diuji. Seberapa jauh hasilnya dapat digeneralisasi ke tieback lain dengan komposisi fluida, panjang, atau kondisi lingkungan berbeda?"
+  ],
+  "gl": [
+    [
+      "Flow assurance",
+      "Disiplin rekayasa yang memastikan aliran fluida hidrokarbon dari reservoir ke fasilitas pemrosesan berlangsung tanpa gangguan dan efisien."
+    ],
+    [
+      "FEED (Front End Engineering Design)",
+      "Tahap desain awal proyek yang keputusannya sangat memengaruhi efektivitas biaya pengembangan sistem."
+    ],
+    [
+      "Subsea tieback",
+      "Jalur flowline bawah laut yang menghubungkan manifold atau sumur bawah laut ke platform atau fasilitas yang sudah ada."
+    ],
+    [
+      "Hydrate",
+      "Padatan menyerupai es yang terbentuk dari air dan molekul gas (misalnya methane, ethane, propane) pada tekanan tinggi dan suhu rendah, dan dapat menyumbat pipa."
+    ],
+    [
+      "Severe slugging",
+      "Fenomena transien di riser pada sistem multiphase berupa aliran gas dan cairan bergantian dalam gumpalan besar; diprediksi lewat indicator number (≤ 1 berarti diharapkan terjadi)."
+    ],
+    [
+      "Erosional velocity",
+      "Batas kecepatan aliran dalam pipa yang tidak boleh dilampaui agar tidak terjadi erosi pada dinding pipa."
+    ],
+    [
+      "Phase envelope",
+      "Diagram tekanan-suhu yang menunjukkan batas fasa fluida, termasuk dew line, water line, dan hydrate line."
+    ],
+    [
+      "PIPESIM",
+      "Simulator multiphase flow steady-state yang digunakan untuk analisis flow assurance dan perhitungan pressure traverse."
+    ]
+  ],
+  "qz": [
+    {
+      "q": "Berapa tekanan kedatangan (arrival pressure) minimum di platform yang disyaratkan operator dalam studi kasus ini?",
+      "o": [
+        "400 psia",
+        "1.080 psia",
+        "1.500 psia"
+      ],
+      "c": 0,
+      "e": "Spesifikasi desain SPS menyatakan arrival pressure di platform tidak boleh turun di bawah 400 psia. Angka 1.080 psia adalah tekanan outlet untuk pipa 7,981 in pada 8.000 STB/day, sedangkan 1.500 psia adalah tekanan sumber di manifold.",
+      "quote": "the arrival pressure at the platform must not drop below 400 psia"
+    },
+    {
+      "q": "Mengapa ukuran flowline/riser 10,02 in dipilih sebagai ukuran optimum?",
+      "o": [
+        "Hanya 10,02 in yang memenuhi tekanan 400 psia",
+        "Memenuhi syarat teknis dan lebih murah daripada 12 in",
+        "Memiliki erosional velocity ratio terburuk sehingga paling aman"
+      ],
+      "c": 1,
+      "e": "Ukuran 10,02 in dan 12 in sama-sama memenuhi batas tekanan 400 psia, sehingga dipilih yang lebih kecil karena biaya (CAPEX) lebih rendah. Ukuran 7,981 in yang gagal memenuhi syarat.",
+      "quote": "the natural flowline/riser size selection would be the least of the duo"
+    },
+    {
+      "q": "Pada kasus turndown 8.000 STB/day, di sekitar jarak berapa tieback diprediksi memasuki wilayah pembentukan hydrate?",
+      "o": [
+        "Sekitar 1.584 ft",
+        "Sekitar 31.680 ft",
+        "Sekitar 14.256 ft"
+      ],
+      "c": 2,
+      "e": "Paper menyatakan pada sub-cooling 0 °F, tieback memasuki hydrate formation region di sekitar 14.256 ft dengan tekanan sekitar 1.460 psia.",
+      "quote": "would enter the hydrate formation region at an approximate distance of 14,256 ft"
+    },
+    {
+      "q": "Bagaimana hasil Severe Slugging Indicator pada tiga laju alir (8.000, 14.000, 16.000 STB/day)?",
+      "o": [
+        "Semua bernilai di atas 1 sehingga severe slugging bukan masalah utama",
+        "Semua bernilai kurang dari 1 sehingga severe slugging pasti terjadi",
+        "Hanya laju 16.000 STB/day yang bernilai kurang dari 1"
+      ],
+      "c": 0,
+      "e": "Severe slugging diperkirakan terjadi bila indicator ≤ 1. Nilainya 1,223; 1,493; dan 1,586, semuanya di atas 1; yang terdekat adalah turndown 8.000 STB/day (1,223).",
+      "quote": "none of the indication numbers were less-than/equal-to one"
+    }
+  ],
+  "cite": "George, I. S., Orji, C. U., & Douglas, I. E. (2024). Flow assurance analysis in Front End Engineering Design (FEED) of Subsea Flowline and Riser. *World Journal of Advanced Research and Reviews*. https://doi.org/10.30574/wjarr.2024.22.2.1506",
+  "related_works": [
+    {
+      "title": "Subsea System Engineering",
+      "year": "2018",
+      "doi": "10.1016/b978-0-12-812622-6.00012-9",
+      "url": "https://doi.org/10.1016/b978-0-12-812622-6.00012-9"
+    },
+    {
+      "title": "Emergence of Flow Assurance as a Technical Discipline Specific to Deepwater: Technical Challenges and Integration into Subsea Systems Engineering",
+      "year": "2001",
+      "doi": "10.4043/13123-ms",
+      "url": "https://doi.org/10.4043/13123-ms"
+    }
+  ],
+  "token_usage": {
+    "call1_input": 945,
+    "call1_output": 4465,
+    "call1_cache_create": 12741,
+    "call1_cache_read": 0,
+    "call1_thinking": 0,
+    "call2_input": 933,
+    "call2_output": 3255,
+    "call2_cache_create": 0,
+    "call2_cache_read": 12741,
+    "call2_thinking": 0,
+    "total_input": 1878,
+    "total_output": 7720,
+    "total_tokens": 9598,
+    "estimated_cost_usd": 0.173
+  }
+}

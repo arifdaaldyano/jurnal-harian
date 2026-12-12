@@ -1,5 +1,23 @@
 [
   {
+    "id": "10.30574/wjarr.2024.22.2.1506",
+    "date": "2026-12-12",
+    "t": "Analisis Flow Assurance pada Tahap FEED untuk Flowline dan Riser Bawah Laut: Studi Kasus Tieback Panjang di Teluk Guinea",
+    "t_original": "Flow assurance analysis in Front End Engineering Design (FEED) of Subsea Flowline and Riser",
+    "a": "Ipalibo Senibo George dkk.",
+    "y": 2024,
+    "v": "World Journal of Advanced Research and Reviews",
+    "lic": "CC-BY",
+    "lvl": "Menengah",
+    "min": 14,
+    "topic": "Offshore",
+    "topic_id": "offshore",
+    "doi": "10.30574/wjarr.2024.22.2.1506",
+    "url": "https://doi.org/10.30574/wjarr.2024.22.2.1506",
+    "source_mode": "full_text",
+    "one": "Studi ini memakai simulator steady-state PIPESIM untuk menganalisis flow assurance pada tieback bawah laut sepanjang sekitar 9,656 km yang mengalirkan gas kondensat dari manifold ke platform di Teluk Guinea. Hasilnya, diameter dalam 10,02 in dipilih sebagai ukuran paling ekonomis, risiko hidrat teridentifikasi pada kondisi turndown, dan severe slugging tidak menjadi masalah dalam batas desain. Implikasinya, simulasi pada tahap FEED dapat menentukan ukuran pipa serta kebutuhan mitigasi (ketebalan insulasi, injeksi metanol) sebelum biaya desain terkunci."
+  },
+  {
     "id": "10.1016/j.enconman.2024.118445",
     "date": "2026-12-11",
     "t": "Kelayakan Tekno-Ekonomi Integrasi Sistem Penyimpanan Energi Hibrida Baterai–Hidrogen pada Gedung Akademik",
