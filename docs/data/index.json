@@ -1,5 +1,23 @@
 [
   {
+    "id": "https://openalex.org/W7216415249",
+    "date": "2026-12-13",
+    "t": "Penggunaan Alkanolamin untuk Menghilangkan Gas Asam dari Gas Alam: Simulasi dan Peningkatan Unit Sweetening Gas di Pabrik Gas Mellitah (Studi Kasus Industri)",
+    "t_original": "Using Alkanolamines in Acid Gases Removal from Natural Gas: Simulation and Improvement of Sweetening Gas at Mellitah Gas Plant “An Industrial case study”",
+    "a": "عبدالسلام حسن سلامة dkk.",
+    "y": 2024,
+    "v": "Sebha University Conference Proceedings",
+    "lic": "CC-BY-NC-SA",
+    "lvl": "Menengah",
+    "min": 14,
+    "topic": "Bebas (Migas & LNG)",
+    "topic_id": "oil_gas_lng",
+    "doi": "",
+    "url": "https://sebhau.edu.ly/journal/sucp/article/download/3385/1459",
+    "source_mode": "full_text",
+    "one": "Studi ini mensimulasikan unit gas sweetening Pabrik Gas Mellitah (Libya) dengan Aspen HYSYS, lalu menguji penambahan DEA (1–2%) ke pelarut MDEA dalam lima skenario. Skenario dengan total amin 40% wt dan 1% DEA (Skenario 5) memberi kandungan CO2 sweet gas terendah (fraksi mol 0,0350) dan reboiler duty terendah (1,86×10^5 kW) pada laju alir amin tetap. Hasil ini menunjukkan blending MDEA/DEA dengan konsentrasi total lebih rendah berpotensi menghemat energi regenerasi, tetapi kadar CO2 sweet gas masih jauh di atas spesifikasi 2% mol."
+  },
+  {
     "id": "10.30574/wjarr.2024.22.2.1506",
     "date": "2026-12-12",
     "t": "Analisis Flow Assurance pada Tahap FEED untuk Flowline dan Riser Bawah Laut: Studi Kasus Tieback Panjang di Teluk Guinea",
