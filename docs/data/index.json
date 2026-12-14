@@ -1,5 +1,23 @@
 [
   {
+    "id": "10.52783/cana.v31.575",
+    "date": "2026-12-14",
+    "t": "Pemodelan Matematis Nonlinear Modul Surya Fotovoltaik Berbasis MATLAB/Simulink untuk Pembangkitan Daya",
+    "t_original": "Nonlinear Matlab/Simulink-Based Mathematical Modeling of Solar Photovoltaic Modules for Power Generation",
+    "a": "Chairma Lakshmi K R",
+    "y": 2024,
+    "v": "Communications on Applied Nonlinear Analysis",
+    "lic": "OPEN ACCESS",
+    "lvl": "Menengah",
+    "min": 14,
+    "topic": "Renewable",
+    "topic_id": "renewable",
+    "doi": "10.52783/cana.v31.575",
+    "url": "https://doi.org/10.52783/cana.v31.575",
+    "source_mode": "full_text",
+    "one": "Paper ini membangun model modul surya PV 100 W dengan pendekatan single-diode lima parameter (Rse dan Rsh) di MATLAB/Simulink (Simscape), lalu menguji pengaruh irradiance, suhu sel, series resistance, dan diode ideality factor terhadap kurva I-V dan P-V. Pada STC, model menghasilkan Voc 21,97 V, Isc 6,07 A, dan daya 100 W, sesuai datasheet. Irradiance dan suhu menjadi faktor paling dominan terhadap daya keluaran, tetapi sebagian klaim abstrak tidak didukung hasil di badan teks."
+  },
+  {
     "id": "https://openalex.org/W7216415249",
     "date": "2026-12-13",
     "t": "Penggunaan Alkanolamin untuk Menghilangkan Gas Asam dari Gas Alam: Simulasi dan Peningkatan Unit Sweetening Gas di Pabrik Gas Mellitah (Studi Kasus Industri)",

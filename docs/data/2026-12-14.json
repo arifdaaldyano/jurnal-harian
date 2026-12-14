@@ -1,0 +1,185 @@
+{
+  "id": "10.52783/cana.v31.575",
+  "date": "2026-12-14",
+  "t": "Pemodelan Matematis Nonlinear Modul Surya Fotovoltaik Berbasis MATLAB/Simulink untuk Pembangkitan Daya",
+  "t_original": "Nonlinear Matlab/Simulink-Based Mathematical Modeling of Solar Photovoltaic Modules for Power Generation",
+  "a": "Chairma Lakshmi K R",
+  "authors_full": [
+    "Chairma Lakshmi K R"
+  ],
+  "y": 2024,
+  "v": "Communications on Applied Nonlinear Analysis",
+  "lic": "OPEN ACCESS",
+  "lvl": "Menengah",
+  "min": 14,
+  "topic": "Renewable",
+  "topic_id": "renewable",
+  "doi": "10.52783/cana.v31.575",
+  "url": "https://doi.org/10.52783/cana.v31.575",
+  "landing_page_url": "https://doi.org/10.52783/cana.v31.575",
+  "pdf_url": "https://internationalpubls.com/index.php/cana/article/download/575/450",
+  "source_mode": "full_text",
+  "one": "Paper ini membangun model modul surya PV 100 W dengan pendekatan single-diode lima parameter (Rse dan Rsh) di MATLAB/Simulink (Simscape), lalu menguji pengaruh irradiance, suhu sel, series resistance, dan diode ideality factor terhadap kurva I-V dan P-V. Pada STC, model menghasilkan Voc 21,97 V, Isc 6,07 A, dan daya 100 W, sesuai datasheet. Irradiance dan suhu menjadi faktor paling dominan terhadap daya keluaran, tetapi sebagian klaim abstrak tidak didukung hasil di badan teks.",
+  "prob": "Array PV yang tersusun dari modul adalah elemen konversi daya utama pada sistem pembangkit surya. Karakteristik nonlinear array membuat penentuan kurva operasinya pada berbagai kondisi menjadi pekerjaan yang melelahkan dan mahal. Penulis menyebut MATLAB dan Simulink sudah menyediakan model panel surya standar. Namun model tersebut dinilai kurang cocok untuk sistem energi hibrida karena sifatnya yang intuitif dan perlunya penyesuaian parameter secara manual. Masalah yang diangkat adalah kebutuhan prosedur sistematis untuk memodelkan sel, modul, dan array PV yang akurat, tidak terlalu kompleks secara komputasi, dan dapat dipakai untuk merancang rangkaian elektronika daya serta kontrol ekstraksi energi. Motivasi lainnya adalah rugi daya akibat kondisi atmosfer yang cepat berubah.",
+  "method": "Penulis meninjau lima model listrik sel surya: ideal tiga parameter, single-diode empat parameter (dengan Rse), single-diode lima parameter (Rse dan Rsh), two-diode tujuh parameter, dan three-diode sembilan parameter. Model dibandingkan berdasarkan kompleksitas dan akurasi. Model single-diode lima parameter dipilih karena memuat rugi ohmik penting dan lebih sederhana secara komputasi. Model empat parameter dinilai kurang akurat, dan model two-diode serta three-diode dinilai terlalu kompleks. Model ini dibangun di MATLAB Simscape/Simulink dengan parameter dari datasheet modul polycrystalline 100 W. Kurva I-V dan P-V kemudian disimulasikan pada STC (1 kW/m², AM 1,5, 25 °C) dan divariasikan terhadap irradiance, suhu, series resistance, dan ideality factor N.",
+  "steps": [
+    "Mengkaji lima jenis model sel surya (3, 4, 5, 7, dan 9 parameter) beserta persamaan arus-tegangannya (Persamaan 1–5), mulai dari model ideal sampai three-diode.",
+    "Memilih model single-diode lima parameter (N, Id, Iph, Rse, Rsh), karena empat parameter kurang akurat, tujuh dan sembilan parameter lebih kompleks, dan model ini mudah diskalakan untuk desain elektronika daya dan kontrol.",
+    "Membangun model modul di MATLAB Simscape/Simulink dengan datasheet modul polycrystalline 100 W (36 sel, susunan 9×4; Pmpp 100 W; Voc 21,97 V; Isc 6,07 A; Vmp 17,46 V; Imp 5,73 A; efisiensi 12,88%).",
+    "Memverifikasi model pada STC dengan membandingkan Voc, Isc, dan daya keluaran terhadap spesifikasi datasheet.",
+    "Menjalankan studi parametrik: irradiance 1; 0,8; 0,6; 0,4; 0,2 kW/m²; suhu 25, 30, 35, 40, 50 °C; berbagai nilai series resistance; dan ideality factor N dari 1 sampai 1,75.",
+    "Menganalisis perubahan kurva I-V dan P-V, lalu menyimpulkan irradiance dan suhu sebagai faktor paling berpengaruh untuk dikaji lebih lanjut."
+  ],
+  "find": [
+    "Pada STC (1 kW/m², AM 1,5, 25 °C), model menghasilkan Voc 21,97 V, Isc 6,07 A, dan daya 100 W, identik dengan datasheet. Ini menunjukkan model single-diode lima parameter cukup andal untuk simulasi modul 100 W. Namun validasi hanya dibandingkan terhadap spesifikasi datasheet, bukan data pengukuran lapangan.",
+    "Saat irradiance turun, arus short-circuit, tegangan open-circuit, dan daya keluaran ikut turun, dan titik daya maksimum (MPP) bergeser. Abstrak menyebut penurunan dari 1 kW/m² ke 100 W/m², sedangkan badan teks hanya menampilkan 1 sampai 0,2 kW/m². Praktisnya, algoritma MPPT harus melacak pergeseran MPP ini.",
+    "Suhu sel terutama memengaruhi tegangan, sedangkan arus hampir konstan. Penulis menyebut tegangan sel turun 2,2 mV per kenaikan 1 °C, sehingga daya naik saat suhu turun dan turun saat suhu naik. Panel bekerja paling efisien pada hari dingin yang cerah dibanding hari panas yang cerah.",
+    "Series resistance berpengaruh besar terhadap pembangkitan daya: nilai Rse yang tinggi menyebabkan voltage drop dan mengurangi daya maksimum pada intensitas tinggi. Nilai Rse yang diuji tidak disebutkan.",
+    "Diode ideality factor N diuji pada 1–1,75 di STC. Keluaran di sekitar N ideal paling dekat dengan daya rating datasheet, sedangkan di bawah N = 1 terjadi kehilangan daya yang cukup besar.",
+    "Abstrak menyatakan perubahan shunt resistance dari 1000 Ω ke 0,1 Ω menurunkan daya secara nyata, dan tiga skenario cuaca (cerah, berawan sedang, mendung tebal) disimulasikan. Kedua hal ini tidak muncul sebagai hasil di badan teks."
+  ],
+  "impl": "Model PV yang akurat dan ringan secara komputasi menjadi dasar desain konverter, sistem kontrol, MPPT, dan integrasi PV ke sistem energi hibrida. Dengan memilih single-diode lima parameter yang mempertahankan rugi ohmik penting tetapi lebih sederhana daripada two-diode atau three-diode, studi ini menawarkan kompromi praktis antara fidelitas dan kecepatan simulasi. Hasil sensitivitasnya mengarahkan perhatian ke irradiance dan suhu sebagai penyebab utama fluktuasi daya, yang relevan bagi mitigasi rugi daya pada kondisi atmosfer yang cepat berubah.",
+  "lim": "Validasi hanya terhadap datasheet pada STC; perbandingan dengan data eksperimen sebenarnya baru dijanjikan untuk bab berikutnya. Studi hanya menggunakan satu modul polycrystalline 100 W. Metode estimasi lima parameter tidak dijelaskan rinci, dan metrik kesalahan kuantitatif tidak disebutkan. Nilai Rse, Rsh, dan Id yang dipakai juga tidak disebutkan. Ada inkonsistensi antara abstrak dan isi: rentang irradiance 100 W/m² vs 0,2 kW/m², analisis shunt resistance, dan skenario cuaca tidak dibahas di badan teks. Keterangan gambar tampak tertukar (Gambar 7/8 dan 13/14), dan urutan suhu pada teks tidak berurutan. Efek partial shading, array multi-modul, dan integrasi dengan MPPT atau konverter tidak dianalisis. Ketersediaan data dan kode tidak disebutkan.",
+  "why": "Mahasiswa dapat memakai paper ini sebagai contoh alur pemodelan PV: memilih model, mengisi parameter dari datasheet, menyimulasikan kurva I-V/P-V, dan melakukan sensitivity analysis. Temuan tentang efek irradiance, suhu, dan resistansi parasit membantu memahami penurunan performa panel di iklim tropis seperti Indonesia, dan mendasari desain MPPT, sizing inverter, serta estimasi yield. Paper ini juga melatih sikap kritis, misalnya mengecek konsistensi abstrak dengan hasil dan perlunya validasi dengan data lapangan.",
+  "d": {
+    "src": "Simulasi MATLAB Simscape/Simulink dengan parameter dari datasheet modul polycrystalline 100 W; tidak ada dataset eksternal atau data sensor yang disebutkan",
+    "n": "Satu modul 100 W (36 sel, susunan 9×4); jumlah titik data simulasi tidak disebutkan",
+    "per": "STC (1 kW/m², AM 1,5, 25 °C); irradiance 0,2–1 kW/m²; suhu 25–50 °C; ideality factor N 1–1,75; nilai series resistance tidak disebutkan",
+    "inp": "Irradiance, suhu sel, series resistance (Rse), shunt resistance (Rsh), diode ideality factor (N), serta parameter datasheet (Pmpp, Voc, Isc, Vmp, Imp, koefisien suhu α, β, γ)",
+    "out": "Kurva I-V dan P-V; tegangan, arus, dan daya keluaran modul; titik daya maksimum",
+    "av": "Data: tidak disebutkan, kode: tidak disebutkan"
+  },
+  "ass": [
+    "Model ideal tiga parameter dibangun dengan asumsi kondisi ideal: mekanisme transpor muatan dan resistansi internal material semikonduktor diabaikan.",
+    "Faktor idealitas dioda N dianggap 1 untuk dioda ideal dan 1 sampai 2 untuk dioda nyata. Pada studi sensitivitas, N divariasikan dari 1 sampai 1,75.",
+    "Model dua dioda disederhanakan menjadi model satu dioda dengan mengabaikan rekombinasi muatan di daerah muatan ruang (space charge region), sehingga waktu komputasi turun dan penyetelan parameter lebih mudah.",
+    "Kinerja panel diuji pada Standard Test Condition (iradiasi 1 kW/m2, air mass 1,5, suhu sel 25 °C) dengan datasheet modul polycrystalline 100 W sebagai acuan.",
+    "Model satu dioda lima parameter dengan Rse dan Rsh dianggap sudah memuat semua rugi ohmik penting. Penulis menilainya cukup akurat dan tidak serumit model dua atau tiga dioda.",
+    "Kesesuaian Voc, Isc, dan daya 100 W dengan datasheet dianggap cukup untuk menyatakan model sudah tervalidasi."
+  ],
+  "al": [
+    "Model empat parameter, dua dioda (tujuh parameter), dan tiga dioda (sembilan parameter) sengaja tidak dipakai. Alasannya: akurasi lebih rendah, komputasi lebih berat, atau kompleksitas lebih tinggi.",
+    "Cakupan analisis dipersempit pada irradiance dan suhu panel, karena keduanya dinilai paling berpengaruh terhadap daya keluaran. Parameter lain mendapat porsi lebih kecil.",
+    "Validasi eksperimental terhadap simulasi disebut akan dikerjakan pada bab berikutnya. Pada artikel ini validasi hanya berupa pembandingan dengan spesifikasi datasheet.",
+    "Model tiga dioda disebut lebih cocok untuk sel berukuran kecil, tetapi tidak dipakai dalam studi ini.",
+    "Bagian khusus tentang keterbatasan studi tidak disebutkan secara eksplisit di teks."
+  ],
+  "th": [
+    "Validasi hanya membandingkan Voc, Isc, dan daya maksimum model dengan datasheet pada STC. Apakah itu cukup, mengingat parameter model biasanya diekstraksi dari datasheet yang sama (berpotensi sirkular)? Bagaimana akurasi model pada titik operasi lain, misalnya di sekitar maximum power point atau pada irradiance rendah?",
+    "Abstrak menyebut tiga skenario cuaca (cerah, berawan sedang, mendung pekat) dan variasi shunt resistance dari 1000 Ω ke 0,1 Ω. Bagian hasil hanya menampilkan variasi irradiance 0,2–1 kW/m2, suhu, series resistance, dan N, tanpa skenario cuaca dan variasi Rsh yang jelas. Bagaimana pembaca bisa menilai klaim abstrak tersebut?",
+    "Metode ekstraksi atau nilai kelima parameter (Iph, Id, N, Rse, Rsh) tidak diuraikan, dan tidak ada perbandingan kuantitatif dengan model dua atau tiga dioda. Seberapa kuat alasan memilih model lima parameter, dan apakah hasilnya bisa direproduksi?",
+    "Teks menyebut tegangan turun 2,2 mV per kenaikan 1 °C, sedangkan datasheet mencantumkan koefisien β = -0,294 %/°C. Apakah kedua angka itu konsisten untuk modul 36 sel? Daftar suhu simulasi (50, 40, 30, 35, 25 °C) juga tidak berurutan, dan keterangan beberapa gambar (P-V dan I-V) tampak tertukar. Apakah ini memengaruhi keandalan interpretasi?",
+    "Judul dan kesimpulan menekankan kesesuaian untuk sistem energi hibrida dan pembangkitan daya, tetapi simulasi hanya mencakup satu modul 100 W tanpa partial shading, konverter, atau MPPT. Seberapa jauh hasilnya dapat ditransfer ke array besar atau sistem hibrida?"
+  ],
+  "gl": [
+    [
+      "Single-Diode Five-Parameter Model",
+      "Model sel surya satu dioda dengan lima parameter (N, Id, Iph, Rse, Rsh) yang memuat rugi seri dan arus bocor (shunt)."
+    ],
+    [
+      "Series Resistance (Rse)",
+      "Resistansi parasitik yang terhubung seri dengan sel. Nilai yang tinggi menyebabkan penurunan tegangan dan mengurangi daya maksimum."
+    ],
+    [
+      "Shunt Resistance (Rsh)",
+      "Resistansi paralel yang merepresentasikan arus bocor pada sel surya. Nilai yang kecil menurunkan daya keluaran secara nyata."
+    ],
+    [
+      "Diode Ideality Factor (N)",
+      "Parameter yang menggambarkan seberapa dekat perilaku dioda dengan dioda ideal. N = 1 untuk dioda ideal dan 1–2 untuk dioda nyata."
+    ],
+    [
+      "Standard Test Condition (STC)",
+      "Kondisi uji baku modul PV: iradiasi 1 kW/m2, air mass 1,5, dan suhu sel 25 °C."
+    ],
+    [
+      "Photocurrent (Iph)",
+      "Arus yang dibangkitkan sel surya akibat penyerapan cahaya matahari (efek fotovoltaik)."
+    ],
+    [
+      "Reverse Saturation Current (Id)",
+      "Arus jenuh balik dioda pada sambungan PN. Nilainya naik cepat saat suhu meningkat."
+    ],
+    [
+      "I-V dan P-V Curve",
+      "Kurva yang menggambarkan hubungan arus terhadap tegangan dan daya terhadap tegangan pada modul PV, dipakai untuk menentukan titik daya maksimum."
+    ]
+  ],
+  "qz": [
+    {
+      "q": "Mengapa model satu dioda empat parameter tidak dipilih dalam studi ini?",
+      "o": [
+        "Karena kurang akurat dibandingkan model satu dioda lima parameter",
+        "Karena memerlukan tiga dioda dan komputasi yang berat",
+        "Karena tidak memuat parameter photocurrent"
+      ],
+      "c": 0,
+      "e": "Penulis menyatakan model empat parameter (tanpa Rsh) kurang akurat dibanding model lima parameter, sehingga dikesampingkan.",
+      "quote": "less accurate than the single diode solar cell with five Parameters model"
+    },
+    {
+      "q": "Bagaimana pengaruh penurunan suhu sel terhadap daya keluaran modul PV menurut paper ini?",
+      "o": [
+        "Daya turun karena arus berkurang drastis",
+        "Daya naik karena tegangan meningkat, sedangkan arus hampir tetap",
+        "Daya tidak berubah karena suhu hanya memengaruhi arus"
+      ],
+      "c": 1,
+      "e": "Suhu terutama memengaruhi tegangan keluaran. Suhu yang lebih rendah menaikkan tegangan sehingga daya naik, sedangkan arus hampir konstan.",
+      "quote": "power output rises as the temperature decreases but decreases as the temperature rises"
+    },
+    {
+      "q": "Pada model dua dioda, arus mana yang merepresentasikan rekombinasi muatan di space charge layer?",
+      "o": [
+        "Iod",
+        "Iph",
+        "Iog"
+      ],
+      "c": 2,
+      "e": "Iod mewakili difusi muatan, sedangkan Iog mewakili rekombinasi muatan, masing-masing dikaitkan dengan satu dioda.",
+      "quote": "'Iod' for charge diffusion and 'Iog' for charge recombination"
+    },
+    {
+      "q": "Pada analisis pengaruh diode ideality factor, rentang nilai N yang disimulasikan adalah...",
+      "o": [
+        "1 sampai 1,75 pada STC",
+        "0,5 sampai 1 pada 50 °C",
+        "2 sampai 3 pada 0,2 kW/m2"
+      ],
+      "c": 0,
+      "e": "Studi memodelkan array PV untuk N dari 1 hingga 1,75 pada standard testing conditions, dan kehilangan daya besar terjadi di bawah N = 1.",
+      "quote": "N ranging from 1 to 1.75 under standard testing conditions"
+    }
+  ],
+  "cite": "R, C. L. K. (2024). Nonlinear Matlab/Simulink-Based Mathematical Modeling of Solar Photovoltaic Modules for Power Generation. *Communications on Applied Nonlinear Analysis*. https://doi.org/10.52783/cana.v31.575",
+  "related_works": [
+    {
+      "title": "Mathematical modeling of photovoltaic cell/module/arrays with tags in Matlab/Simulink",
+      "year": "2015",
+      "doi": "10.1186/s40068-015-0047-9",
+      "url": "https://doi.org/10.1186/s40068-015-0047-9"
+    },
+    {
+      "title": "Mathematical Modelling and Simulation of Photovoltaic Module Using MATLAB/SIMULINK",
+      "year": "2018",
+      "doi": "10.1109/icccnt.2018.8494167",
+      "url": "https://doi.org/10.1109/icccnt.2018.8494167"
+    }
+  ],
+  "token_usage": {
+    "call1_input": 945,
+    "call1_output": 4250,
+    "call1_cache_create": 14359,
+    "call1_cache_read": 0,
+    "call1_thinking": 0,
+    "call2_input": 933,
+    "call2_output": 4482,
+    "call2_cache_create": 0,
+    "call2_cache_read": 14359,
+    "call2_thinking": 0,
+    "total_input": 1878,
+    "total_output": 8732,
+    "total_tokens": 10610,
+    "estimated_cost_usd": 0.1948
+  }
+}
