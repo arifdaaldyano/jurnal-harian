@@ -2,10 +2,17 @@ name: Daily Energy Journal Pipeline
 
 on:
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Paksa jalankan ulang pipeline hari ini (abaikan cek idempotensi)"
+        required: false
+        default: false
+        type: boolean
 
   schedule:
-    - cron: "0 23 * * *"
-    
+    # 20:23 UTC = 03:23 WIB (Asia/Jakarta, UTC+7), menit off-peak agar keterlambatan ringan tetap tiba pagi hari
+    - cron: "23 20 * * *"
+
 permissions:
   contents: write
 
@@ -18,30 +25,102 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Cek Idempotensi & Mode Force (WIB / Asia/Jakarta)
+        id: cek_idempotensi
+        env:
+          IS_FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force == true }}
+        run: |
+          TODAY_WIB=$(TZ=Asia/Jakarta date +%Y-%m-%d)
+          echo "today_wib=${TODAY_WIB}" >> "$GITHUB_OUTPUT"
+
+          # Run terjadwal (schedule) tidak pernah boleh memakai force
+          FORCE_ACTIVE="false"
+          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ] && [ "${IS_FORCE}" = "true" ]; then
+            FORCE_ACTIVE="true"
+          fi
+          echo "force_flag=${FORCE_ACTIVE}" >> "$GITHUB_OUTPUT"
+
+          DOC_FILE="docs/data/${TODAY_WIB}.json"
+
+          if [ ! -f "${DOC_FILE}" ]; then
+            echo "[INFO] Publikasi untuk ${TODAY_WIB} WIB belum ada. Menjalankan pipeline penuh..."
+            echo "run_generate=true" >> "$GITHUB_OUTPUT"
+            echo "run_email=true" >> "$GITHUB_OUTPUT"
+          elif [ "${FORCE_ACTIVE}" != "true" ]; then
+            echo "[SKIP] Publikasi harian ${DOC_FILE} sudah ada (force=${FORCE_ACTIVE}). Melewati seluruh run hari ini."
+            echo "run_generate=false" >> "$GITHUB_OUTPUT"
+            echo "run_email=false" >> "$GITHUB_OUTPUT"
+          else
+            # force=true pada workflow_dispatch dan file hari ini sudah ada:
+            # Timpa hanya jika run sebelumnya belum selesai mengirim email; jika sudah terkirim, kirim ulang email tanpa panggil API.
+            EMAIL_SENT=$(python3 -c "import json, sys; d = json.load(open(sys.argv[1], encoding='utf-8')); print('true' if d.get('email_sent') is True else 'false')" "${DOC_FILE}" 2>/dev/null || echo "false")
+            if [ "${EMAIL_SENT}" = "true" ]; then
+              echo "[FORCE] ${DOC_FILE} sudah ada dan email sebelumnya sudah terkirim (email_sent=true)."
+              echo "[FORCE] Mengirim ulang email dari JSON tersimpan tanpa memanggil API."
+              echo "run_generate=false" >> "$GITHUB_OUTPUT"
+              echo "run_email=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "[FORCE] ${DOC_FILE} ada namun email sebelumnya belum selesai terkirim (email_sent=${EMAIL_SENT})."
+              echo "[FORCE] Menjalankan ulang pipeline dan menimpa ${DOC_FILE}..."
+              echo "run_generate=true" >> "$GITHUB_OUTPUT"
+              echo "run_email=true" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+
       - name: Setup Python
+        if: steps.cek_idempotensi.outputs.run_generate == 'true' || steps.cek_idempotensi.outputs.run_email == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: "pip"
 
       - name: Install Dependensi
+        if: steps.cek_idempotensi.outputs.run_generate == 'true' || steps.cek_idempotensi.outputs.run_email == 'true'
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
       - name: 1. Ambil Paper Harian (OpenAlex)
+        if: steps.cek_idempotensi.outputs.run_generate == 'true'
         run: |
-          python scripts/fetch_paper.py --output data/latest_paper.json
+          FORCE_ARG=""
+          if [ "${{ steps.cek_idempotensi.outputs.force_flag }}" = "true" ]; then
+            FORCE_ARG="--force"
+          fi
+          python scripts/fetch_paper.py ${FORCE_ARG} --output data/latest_paper.json
 
       - name: 2. Ringkas & Analisis Paper
+        if: steps.cek_idempotensi.outputs.run_generate == 'true'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           CLAUDE_MODEL: "claude-sonnet-5-5"
         run: |
+          FORCE_ARG=""
+          if [ "${{ steps.cek_idempotensi.outputs.force_flag }}" = "true" ]; then
+            FORCE_ARG="--force"
+          fi
           # Mode --live otomatis fallback ke --no-ai jika ANTHROPIC_API_KEY belum disetel di GitHub Secrets
-          python scripts/summarize.py --live --input data/latest_paper.json
+          python scripts/summarize.py --live ${FORCE_ARG} --input data/latest_paper.json
 
-      - name: 3. Kirim Email Ringkasan
+      - name: 3. Commit & Push Data Baru ke GitHub (Sebelum Email)
+        if: steps.cek_idempotensi.outputs.run_generate == 'true'
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add docs/data/ data/seen.json
+          # Commit hanya jika ada perubahan file; jika commit/push gagal, tetap lanjut kirim email dengan catatan log
+          if git diff --staged --quiet; then
+            echo "Tidak ada perubahan data baru untuk di-commit."
+          else
+            if git commit -m "chore(data): tambah publikasi paper harian (${{ steps.cek_idempotensi.outputs.today_wib }}) [skip ci]" && git push; then
+              echo "[OK] Commit & push ke repositori berhasil sebelum pengiriman email."
+            else
+              echo "[WARN] Commit atau push ke GitHub gagal! Tetap melanjutkan pengiriman email ringkasan (tautan website mungkin belum memuat naskah terbaru)."
+            fi
+          fi
+
+      - name: 4. Kirim Email Ringkasan
+        if: steps.cek_idempotensi.outputs.run_email == 'true'
         env:
           EMAIL_ADDRESS: ${{ secrets.EMAIL_ADDRESS }}
           EMAIL_APP_PASSWORD: ${{ secrets.EMAIL_APP_PASSWORD }}
@@ -49,17 +128,20 @@ jobs:
           SITE_URL: "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}"
         run: |
           # Otomatis melewati pengiriman SMTP jika secrets email belum disetel
-          python scripts/send_email.py
+          python scripts/send_email.py --input "docs/data/${{ steps.cek_idempotensi.outputs.today_wib }}.json"
 
-      - name: 4. Commit & Push Data Baru ke GitHub
+      - name: 5. Simpan Status Pengiriman Email ke GitHub
+        if: steps.cek_idempotensi.outputs.run_email == 'true'
         run: |
+          DOC_FILE="docs/data/${{ steps.cek_idempotensi.outputs.today_wib }}.json"
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add docs/data/ data/seen.json
-          # Commit hanya jika ada perubahan file
-          if git diff --staged --quiet; then
-            echo "Tidak ada perubahan data baru untuk di-commit."
-          else
-            git commit -m "chore(data): tambah publikasi paper harian [skip ci]"
-            git push
+          if [ -f "${DOC_FILE}" ]; then
+            git add "${DOC_FILE}"
+            if ! git diff --staged --quiet; then
+              if git commit -m "chore(data): catat status email terkirim (${{ steps.cek_idempotensi.outputs.today_wib }}) [skip ci]"; then
+                git pull --rebase origin HEAD || true
+                git push || echo "[WARN] Gagal push status email_sent ke GitHub (email sudah terkirim)."
+              fi
+            fi
           fi

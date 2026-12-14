@@ -1,11 +1,10 @@
 // Service Worker untuk Jurnal Harian
-const CACHE_NAME = 'jurnal-harian-v2';
+const CACHE_NAME = 'jurnal-harian-v3';
 const ASSETS = [
   './',
   './index.html',
   './archive.html',
-  './manifest.json',
-  './data/index.json'
+  './manifest.json'
 ];
 
 self.addEventListener('install', event => {
@@ -23,18 +22,34 @@ self.addEventListener('activate', event => {
 });
 
 self.addEventListener('fetch', event => {
+  if (event.request.method !== 'GET') return;
+
+  const url = new URL(event.request.url);
+  const isDataJson = (url.pathname.includes('/data/') && url.pathname.endsWith('.json')) ||
+                     url.pathname.endsWith('/index.json');
+
+  // Network-first untuk docs/data/*.json dan index.json (fallback ke cache hanya saat offline)
+  if (isDataJson) {
+    event.respondWith(
+      fetch(event.request)
+        .then(fetchRes => {
+          if (fetchRes && fetchRes.status === 200) {
+            const resClone = fetchRes.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put(event.request, resClone));
+          }
+          return fetchRes;
+        })
+        .catch(() => caches.match(event.request))
+    );
+    return;
+  }
+
+  // Cache-first untuk aset statis
   event.respondWith(
     caches.match(event.request).then(response => {
-      return response || fetch(event.request).then(fetchRes => {
-        // Cache data file jika berhasil diambil secara daring
-        if (event.request.url.includes('/data/') && fetchRes.status === 200) {
-          const resClone = fetchRes.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(event.request, resClone));
-        }
-        return fetchRes;
-      });
+      return response || fetch(event.request);
     }).catch(() => {
-      // Offline fallback
+      // Offline fallback untuk navigasi halaman
       return caches.match('./index.html');
     })
   );

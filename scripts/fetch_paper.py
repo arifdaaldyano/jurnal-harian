@@ -41,6 +41,30 @@ SEEN_PATH = REPO_ROOT / "data" / "seen.json"
 WEEKDAY_KEYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 
 
+def get_wib_now(now_utc: Optional[datetime.datetime] = None) -> datetime.datetime:
+    """
+    Mengembalikan waktu saat ini dalam zona waktu Asia/Jakarta (WIB, UTC+7).
+    Jika now_utc diberikan (untuk pengujian atau konsistensi), konversikan ke Asia/Jakarta.
+    """
+    try:
+        from zoneinfo import ZoneInfo
+        wib_tz = ZoneInfo("Asia/Jakarta")
+    except Exception:
+        # Fallback aman jika tzdata tidak tersedia (WIB selalu UTC+7 tanpa DST)
+        wib_tz = datetime.timezone(datetime.timedelta(hours=7), name="WIB")
+
+    if now_utc is None:
+        return datetime.datetime.now(wib_tz)
+    if now_utc.tzinfo is None:
+        now_utc = now_utc.replace(tzinfo=datetime.timezone.utc)
+    return now_utc.astimezone(wib_tz)
+
+
+def get_wib_today_str(now_utc: Optional[datetime.datetime] = None) -> str:
+    """Mengembalikan tanggal hari ini di Asia/Jakarta (WIB) format YYYY-MM-DD."""
+    return get_wib_now(now_utc).date().isoformat()
+
+
 def load_config() -> Dict[str, Any]:
     """Membaca berkas config.yaml."""
     if not CONFIG_PATH.exists():
@@ -98,10 +122,14 @@ def _resolve_sunday_topic(config: Dict[str, Any]) -> Dict[str, Any]:
     return {"id": chosen_id, "name": chosen_id, "display_id": f"Bebas ({chosen_id})", "keywords": [chosen_id + " energy"], "key": "sun"}
 
 
-def get_weekday_topic(config: Dict[str, Any], override_topic: Optional[str] = None) -> Dict[str, Any]:
+def get_weekday_topic(
+    config: Dict[str, Any],
+    override_topic: Optional[str] = None,
+    now_utc: Optional[datetime.datetime] = None
+) -> Dict[str, Any]:
     """
-    Menentukan topik hari ini berdasarkan hari dalam seminggu atau override manual.
-    0 = Senin (mon), 6 = Minggu (sun).
+    Menentukan topik hari ini berdasarkan hari dalam seminggu (Asia/Jakarta, UTC+7)
+    atau override manual. 0 = Senin (mon), 6 = Minggu (sun).
     Hari Minggu selalu dipetakan ke salah satu dari 5 bidang utama yang dipilih acak.
     """
     topics = config.get("topics", {})
@@ -121,8 +149,10 @@ def get_weekday_topic(config: Dict[str, Any], override_topic: Optional[str] = No
                 return t
         print(f"[WARN] Topik '{override_topic}' tidak ditemukan di config.yaml, memakai hari ini.")
 
-    today_idx = datetime.datetime.now().weekday()
+    wib_now = get_wib_now(now_utc)
+    today_idx = wib_now.weekday()
     day_key = WEEKDAY_KEYS[today_idx]
+    print(f"[INFO] Waktu WIB (Asia/Jakarta): {wib_now.strftime('%Y-%m-%d %H:%M:%S %Z')} -> hari '{day_key}'")
 
     # Hari Minggu (weekday 6): pilih acak salah satu dari 5 bidang utama
     if day_key == "sun":
@@ -650,7 +680,7 @@ def fetch_energy_paper(topic_data: Dict[str, Any], config: Dict[str, Any], seen_
         "full_text_type": working_ft_info.get("full_text_type") if working_ft_info else None,
         "full_text_file": working_ft_info.get("full_text_file") if working_ft_info else None,
         "full_text_char_len": working_ft_info.get("full_text_char_len") if working_ft_info else 0,
-        "fetched_at": datetime.datetime.now().isoformat()
+        "fetched_at": get_wib_now().isoformat()
     }
 
     return paper_metadata
@@ -661,7 +691,14 @@ def main():
     parser.add_argument("--dry-run", action="store_true", help="Jalankan fetch tanpa mencatat ID ke data/seen.json")
     parser.add_argument("--topic", type=str, help="Override topik harian (misal: renewable, oil_gas_lng, ml_energy, dsb)")
     parser.add_argument("--output", type=str, default="data/latest_paper.json", help="Path untuk menyimpan metadata JSON")
+    parser.add_argument("--force", action="store_true", help="Paksa ambil ulang meski docs/data hari ini sudah ada (jika diizinkan workflow)")
     args = parser.parse_args()
+
+    today_wib = get_wib_today_str()
+    today_doc = REPO_ROOT / "docs" / "data" / f"{today_wib}.json"
+    if not args.dry_run and not args.force and today_doc.exists():
+        print(f"[SKIP] Publikasi harian {today_doc} sudah ada. Pengambilan paper hari ini ({today_wib} WIB) dilewati.")
+        return
 
     print("[*] Memulai pengambilan paper OpenAlex...")
     config = load_config()

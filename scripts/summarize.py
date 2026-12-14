@@ -42,9 +42,32 @@ load_dotenv()
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DOCS_DATA_DIR = REPO_ROOT / "docs" / "data"
 
+
+def get_wib_now(now_utc: Optional[datetime.datetime] = None) -> datetime.datetime:
+    """
+    Mengembalikan waktu saat ini dalam zona waktu Asia/Jakarta (WIB, UTC+7).
+    """
+    try:
+        from zoneinfo import ZoneInfo
+        wib_tz = ZoneInfo("Asia/Jakarta")
+    except Exception:
+        wib_tz = datetime.timezone(datetime.timedelta(hours=7), name="WIB")
+
+    if now_utc is None:
+        return datetime.datetime.now(wib_tz)
+    if now_utc.tzinfo is None:
+        now_utc = now_utc.replace(tzinfo=datetime.timezone.utc)
+    return now_utc.astimezone(wib_tz)
+
+
+def get_wib_today_str(now_utc: Optional[datetime.datetime] = None) -> str:
+    """Mengembalikan tanggal hari ini di Asia/Jakarta (WIB) format YYYY-MM-DD."""
+    return get_wib_now(now_utc).date().isoformat()
+
+
 SAMPLE_MOCK_PAPER = {
     "id": "mock-2026-001",
-    "date": datetime.date.today().isoformat(),
+    "date": get_wib_today_str(),
     "t": "Surrogate Model Berbasis Machine Learning untuk Optimasi Komposisi Refrigeran LNG",
     "t_original": "Machine Learning-Based Surrogate Modeling for LNG Refrigerant Composition Optimization",
     "a": "Penulis Contoh dkk.",
@@ -272,7 +295,7 @@ def build_no_ai_summary(paper_meta: Dict[str, Any]) -> Dict[str, Any]:
     """
     print("[INFO] Menyusun ringkasan mode --no-ai (tanpa AI)...")
     abstract_text = paper_meta.get("abstract", "Abstrak tidak tersedia.")
-    today_str = datetime.date.today().isoformat()
+    today_str = get_wib_today_str()
 
     return {
         "id": paper_meta.get("doi") or paper_meta.get("id", f"paper-{today_str}"),
@@ -281,7 +304,7 @@ def build_no_ai_summary(paper_meta: Dict[str, Any]) -> Dict[str, Any]:
         "t_original": paper_meta.get("title", "Tanpa Judul"),
         "a": paper_meta.get("authors", "Penulis"),
         "authors_full": paper_meta.get("authors_full", []),
-        "y": paper_meta.get("year", datetime.date.today().year),
+        "y": paper_meta.get("year", get_wib_now().year),
         "v": paper_meta.get("venue", "Jurnal Ilmiah"),
         "lic": paper_meta.get("license", "OPEN ACCESS"),
         "lvl": "Menengah",
@@ -619,8 +642,8 @@ Kembalikan HANYA format JSON valid tanpa kata pengantar dengan struktur skema pe
     raw_findings = res1.get("key_findings", [])
     verified_findings = check_numbers_in_text(raw_findings, source_text)
 
-    # Susun data gabungan
-    today_str = datetime.date.today().isoformat()
+    # Susun data gabungan (tanggal sesuai WIB Asia/Jakarta)
+    today_str = get_wib_today_str()
     d_info = res1.get("data_and_features", {})
     av_str = f"Data: {d_info.get('data_available', 'tidak disebutkan')}, kode: {d_info.get('code_available', 'tidak disebutkan')}"
 
@@ -711,7 +734,7 @@ def summarize_paper(paper_meta: Dict[str, Any], mode: str) -> Dict[str, Any]:
     if mode == "mock":
         print("[MODE] --mock aktif: Mengembalikan data sampel realistis tanpa koneksi API.")
         mock_data = SAMPLE_MOCK_PAPER.copy()
-        mock_data["date"] = datetime.date.today().isoformat()
+        mock_data["date"] = get_wib_today_str()
         return mock_data
 
     # Cek kunci API untuk mode live
@@ -845,6 +868,7 @@ def main():
     parser.add_argument("--dry-run", action="store_true", help="Jalankan lokal tanpa memperbarui berkas arsip permanen")
     parser.add_argument("--input", type=str, default="data/latest_paper.json", help="Path berkas metadata masukan dari fetch_paper.py")
     parser.add_argument("--output-date", type=str, default=None, help="Tanggal terbit (format YYYY-MM-DD), default hari ini")
+    parser.add_argument("--force", action="store_true", help="Timpa JSON hari ini jika email sebelumnya belum selesai terkirim")
 
     args = parser.parse_args()
 
@@ -856,9 +880,27 @@ def main():
     elif args.mock:
         mode = "mock"
 
-    today_str = args.output_date or datetime.date.today().isoformat()
+    today_str = args.output_date or get_wib_today_str()
+    target_doc = DOCS_DATA_DIR / f"{today_str}.json"
+    if not args.dry_run and target_doc.exists():
+        if not args.force:
+            print(f"[SKIP] Publikasi harian {target_doc} sudah ada. Peringkasan dilewati agar tidak duplikat.")
+            return
+        # Jika --force diberikan, periksa apakah email pada run sebelumnya sudah terkirim
+        prev_email_sent = False
+        try:
+            with open(target_doc, "r", encoding="utf-8") as tf:
+                prev_data = json.load(tf)
+                prev_email_sent = prev_data.get("email_sent") is True
+        except Exception:
+            prev_email_sent = False
 
-    print(f"[*] Menjalankan peringkasan dengan mode: --{mode} (dry-run: {args.dry_run})")
+        if prev_email_sent:
+            print(f"[SKIP] Publikasi harian {target_doc} sudah ada dan email sebelumnya sudah terkirim (email_sent=true). Gunakan JSON tersimpan untuk mengirim ulang email tanpa memanggil API.")
+            return
+        print(f"[FORCE] Publikasi harian {target_doc} ada namun email sebelumnya belum terkirim. Menjalankan ulang dan menimpa JSON...")
+
+    print(f"[*] Menjalankan peringkasan dengan mode: --{mode} (tanggal WIB: {today_str}, dry-run: {args.dry_run}, force: {args.force})")
 
     paper_meta = {}
     if mode != "mock":
@@ -871,6 +913,7 @@ def main():
 
     result = summarize_paper(paper_meta, mode)
     result["date"] = today_str
+    result["email_sent"] = False
 
     print("\n" + "=" * 60)
     print("HASIL PERINGKASAN:")

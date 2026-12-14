@@ -26,6 +26,7 @@ import sys
 import json
 import smtplib
 import argparse
+import datetime
 from pathlib import Path
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
@@ -39,6 +40,21 @@ load_dotenv()
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = REPO_ROOT / "data"
 PREVIEW_HTML_PATH = DATA_DIR / "email_preview.html"
+
+
+def get_wib_now() -> datetime.datetime:
+    """Mengembalikan waktu saat ini dalam zona waktu Asia/Jakarta (WIB, UTC+7)."""
+    try:
+        from zoneinfo import ZoneInfo
+        wib_tz = ZoneInfo("Asia/Jakarta")
+    except Exception:
+        wib_tz = datetime.timezone(datetime.timedelta(hours=7), name="WIB")
+    return datetime.datetime.now(wib_tz)
+
+
+def get_wib_timestamp_str() -> str:
+    """Format waktu kirim WIB yang jelas untuk footer email."""
+    return get_wib_now().strftime("%Y-%m-%d %H:%M:%S WIB")
 
 
 def get_website_url(paper_id: Optional[Any] = None) -> str:
@@ -74,6 +90,7 @@ def generate_email_content(paper: Dict[str, Any]) -> tuple[str, str, str]:
     one_sentence = paper.get("one") or "Ringkasan inti naskah ilmiah hari ini."
     findings = paper.get("find") or []
     top3_findings = findings[:3] if findings else ["Temuan utama selengkapnya dapat dibaca pada naskah asli."]
+    sent_wib = get_wib_timestamp_str()
 
     # 1. Plain-text version
     text_findings = "\n".join([f"  * {f}" for f in top3_findings])
@@ -97,6 +114,7 @@ TAUTAN:
 
 {'-' * 50}
 Catatan: Ringkasan otomatis, cek ke artikel asli.
+Waktu kirim: {sent_wib}
 """
 
     # 2. Responsive HTML version (tema selaras navy & lime)
@@ -169,6 +187,7 @@ Catatan: Ringkasan otomatis, cek ke artikel asli.
         <div style="padding-top:18px;border-top:1px solid #22304a;font-size:12px;color:#64748b;line-height:1.5;">
           <p style="margin:0;">⚠️ <em>Ringkasan otomatis, cek ke artikel asli.</em></p>
           <p style="margin:4px 0 0 0;">Email ini dikirimkan otomatis oleh bot Jurnal Harian sebagai sarana studi literatur sains energi terbuka.</p>
+          <p style="margin:6px 0 0 0;font-size:11px;color:#475569;">Waktu kirim: {sent_wib}</p>
         </div>
       </td>
     </tr>
@@ -333,7 +352,18 @@ def main():
         return
 
     # Kirim jika variabel ada, jika tidak otomatis fallback ke pratinjau saja
-    send_via_gmail_smtp(subject, plain_text, html_content)
+    sent = send_via_gmail_smtp(subject, plain_text, html_content)
+    if sent and input_file and input_file.exists():
+        try:
+            docs_data_dir = (REPO_ROOT / "docs" / "data").resolve()
+            if input_file.resolve().parent == docs_data_dir and input_file.name != "index.json":
+                paper_data["email_sent"] = True
+                paper_data["email_sent_at"] = get_wib_timestamp_str()
+                with open(input_file, "w", encoding="utf-8") as f:
+                    json.dump(paper_data, f, indent=2, ensure_ascii=False)
+                print(f"[OK] Status email_sent=true disimpan ke: {input_file}")
+        except Exception as e:
+            print(f"[WARN] Gagal mencatat email_sent ke {input_file}: {e}")
 
 
 if __name__ == "__main__":
